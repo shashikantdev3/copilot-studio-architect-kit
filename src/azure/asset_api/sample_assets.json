@@ -1,0 +1,10 @@
+[
+  {"asset_tag": "FHW-104233", "device_type": "Rugged tablet", "model": "Field Tab 10", "owner_email": "aino.virtanen@fernhollow.example", "region": "North", "purchase_date": "2024-03-12", "status": "In use"},
+  {"asset_tag": "FHW-104871", "device_type": "Work phone", "model": "Phone S5", "owner_email": "aino.virtanen@fernhollow.example", "region": "North", "purchase_date": "2022-06-01", "status": "In use"},
+  {"asset_tag": "FHW-110402", "device_type": "Laptop", "model": "Book 14", "owner_email": "malik.osei@fernhollow.example", "region": "Central", "purchase_date": "2023-01-20", "status": "In use"},
+  {"asset_tag": "FHW-112958", "device_type": "Rugged tablet", "model": "Field Tab 10", "owner_email": "ines.carvalho@fernhollow.example", "region": "Coast", "purchase_date": "2022-11-30", "status": "In repair"},
+  {"asset_tag": "FHW-115320", "device_type": "Laptop", "model": "Book 14", "owner_email": "ines.carvalho@fernhollow.example", "region": "Coast", "purchase_date": "2025-09-02", "status": "In use"},
+  {"asset_tag": "FHW-118044", "device_type": "Rugged tablet", "model": "Field Tab 12", "owner_email": "", "region": "Central", "purchase_date": "2025-05-15", "status": "Loan pool"},
+  {"asset_tag": "FHW-120771", "device_type": "Work phone", "model": "Phone S6", "owner_email": "tomas.lindqvist@fernhollow.example", "region": "South", "purchase_date": "2026-02-10", "status": "In use"},
+  {"asset_tag": "FHW-121190", "device_type": "Laptop", "model": "Book 16", "owner_email": "tomas.lindqvist@fernhollow.example", "region": "South", "purchase_date": "2021-10-05", "status": "Due for replacement"}
+]

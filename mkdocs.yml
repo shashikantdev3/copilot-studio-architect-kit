@@ -1,0 +1,46 @@
+site_name: Copilot Studio Architect Kit
+site_description: A hands-on path from your first agent to a governed multi-agent solution on Power Platform and Azure.
+site_url: https://shashikantdev3.github.io/copilot-studio-architect-kit/
+repo_url: https://github.com/shashikantdev3/copilot-studio-architect-kit
+edit_uri: edit/main/
+docs_dir: site-src
+
+theme:
+  name: material
+  features:
+    - navigation.sections
+    - navigation.top
+    - search.suggest
+    - content.code.copy
+
+markdown_extensions:
+  - admonition
+  - tables
+  - toc:
+      permalink: true
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: index.md
+  - Costs and licences: COSTS-AND-LICENCES.md
+  - Modules:
+      - 00 Setup: modules/00-setup/README.md
+      - 01 First agent: modules/01-first-agent/README.md
+      - 02 Knowledge grounding: modules/02-knowledge-grounding/README.md
+      - 03 Topics and prompts: modules/03-topics-and-prompts/README.md
+  - Architecture:
+      - Overview: docs/architecture/README.md
+      - Governance design: docs/architecture/governance.md
+      - Licensing and cost model: docs/architecture/cost-model.md
+      - Threat model: docs/architecture/threat-model.md
+      - Decisions (ADRs): docs/architecture/adr/README.md
+  - Challenges: docs/challenges.md
+  - Glossary: docs/glossary.md
+  - Interview prep: docs/interview-prep.md
+  - Research notes: docs/research-notes.md
+  - Verification: docs/verification.md
+  - Contributing: CONTRIBUTING.md

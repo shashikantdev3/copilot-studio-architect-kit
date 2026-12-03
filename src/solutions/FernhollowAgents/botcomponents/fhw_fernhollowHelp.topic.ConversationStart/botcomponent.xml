@@ -1,0 +1,11 @@
+<botcomponent schemaname="fhw_fernhollowHelp.topic.ConversationStart">
+  <componenttype>9</componenttype>
+  <description>Runs when a conversation starts and welcomes the user.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Conversation Start</name>
+  <parentbotid>
+    <schemaname>fhw_fernhollowHelp</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

@@ -1,0 +1,19 @@
+{
+  "$kind": "BotConfiguration",
+  "channels": [
+    { "$kind": "ChannelDefinition", "channelId": "MsTeams" }
+  ],
+  "settings": { "GenerativeActionsEnabled": true },
+  "gPTSettings": { "$kind": "GPTSettings", "defaultSchemaName": "fhw_fernhollowHelp.gpt.default" },
+  "publishOnImport": false,
+  "isLightweightBot": false,
+  "aISettings": {
+    "$kind": "AISettings",
+    "useModelKnowledge": false,
+    "isFileAnalysisEnabled": true,
+    "isSemanticSearchEnabled": false,
+    "contentModeration": "High",
+    "optInUseLatestModels": true
+  },
+  "recognizer": { "$kind": "GenerativeAIRecognizer" }
+}

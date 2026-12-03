@@ -1,0 +1,31 @@
+# Packed solutions and build output (CI and setup rebuild them from source)
+out/
+*.zip
+!src/data/*.zip
+
+# Deployment settings with real IDs (only the template is committed)
+deployment-settings.json
+deployment-settings.*.json
+!deployment-settings.template.json
+
+# azd and Azure
+.azure/
+local.settings.json
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+
+# Node
+node_modules/
+
+# Docs site
+site/
+
+# OS and editors
+.DS_Store
+Thumbs.db
+.vscode/*
+!.vscode/extensions.json

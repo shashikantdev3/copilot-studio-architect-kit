@@ -1,0 +1,10 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnConversationStart
+  id: main
+  actions:
+    - kind: SendActivity
+      id: sendMessage_fhwStart
+      activity:
+        text:
+          - Hi, I am Fernhollow Help. Ask me about leave, overtime, devices, access or buying things for work. I answer from Fernhollow policies and always tell you which one.

@@ -1,0 +1,127 @@
+# Checks everything that can be checked without a Power Platform tenant or Azure credentials.
+# Runs on every pull request (including forks, which get no secrets) and on main.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-checks:
+    name: Repo checks (labels, secrets, env URLs, style)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cost labels, secrets, environment URLs, house style
+        run: python scripts/check_repo.py
+      - name: Knowledge index dry run
+        run: python scripts/index_knowledge.py --dry-run
+
+  data-files:
+    name: Data files parse (YAML, JSON, XML, CSV)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m pip install --quiet pyyaml
+      - name: Parse every data file
+        run: |
+          python - <<'PY'
+          import csv, glob, json, sys, xml.dom.minidom
+          import yaml
+          problems = []
+          def check(pattern, loader):
+              for f in glob.glob(pattern, recursive=True):
+                  try:
+                      loader(f)
+                  except Exception as e:
+                      problems.append(f"{f}: {e}")
+          check("src/solutions/**/*.xml", xml.dom.minidom.parse)
+          check("src/**/*.json", lambda f: json.load(open(f, encoding="utf-8")))
+          check("infra/*.json", lambda f: json.load(open(f, encoding="utf-8")))
+          check("src/solutions/**/botcomponents/*/data", lambda f: yaml.safe_load(open(f, encoding="utf-8")))
+          check("azure.yaml", lambda f: yaml.safe_load(open(f, encoding="utf-8")))
+          check(".github/**/*.yml", lambda f: yaml.safe_load(open(f, encoding="utf-8")))
+          rows = list(csv.DictReader(open("eval/test-set.csv", encoding="utf-8")))
+          ids = [r["id"] for r in rows]
+          if len(ids) != len(set(ids)):
+              problems.append("eval/test-set.csv: duplicate ids")
+          if any(None in r or len(r) != 7 for r in rows):
+              problems.append("eval/test-set.csv: a row has the wrong number of columns")
+          print("\n".join(problems) or f"All data files parse. Test set: {len(rows)} questions.")
+          sys.exit(1 if problems else 0)
+          PY
+
+  python-tests:
+    name: Asset API unit tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: python -m pip install --quiet pytest ruff
+      - run: ruff check src/azure scripts
+      - run: python -m pytest -q src/azure/asset_api/tests
+
+  solution-pack:
+    name: Solutions pack (pac solution pack)
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        solution: [FernhollowCore, FernhollowAgents]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Pack ${{ matrix.solution }}
+        uses: microsoft/powerplatform-actions/pack-solution@v1
+        with:
+          solution-folder: src/solutions/${{ matrix.solution }}
+          solution-file: out/${{ matrix.solution }}.zip
+          solution-type: Unmanaged
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.solution }}-unmanaged
+          path: out/${{ matrix.solution }}.zip
+          retention-days: 14
+
+  bicep:
+    name: Bicep build
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Bicep (az bicep)
+        run: |
+          az bicep install
+          az bicep build --file infra/main.bicep --stdout > /dev/null
+          echo "infra/main.bicep builds."
+
+  markdown:
+    name: Markdown lint and links
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Markdown lint
+        uses: DavidAnson/markdownlint-cli2-action@v19
+        with:
+          globs: "**/*.md"
+      - name: Link check
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: --config lychee.toml --no-progress "./**/*.md"
+          fail: true

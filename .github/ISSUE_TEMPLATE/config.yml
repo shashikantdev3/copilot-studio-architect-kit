@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/shashikantdev3/copilot-studio-architect-kit/discussions
+    about: Ask questions or share what you built in GitHub Discussions.
+  - name: Security problem
+    url: https://github.com/shashikantdev3/copilot-studio-architect-kit/security/advisories/new
+    about: Report security problems privately, not in a public issue.

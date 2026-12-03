@@ -1,0 +1,19 @@
+{
+  "properties": {
+    "connectionParameters": {
+      "api_key": {
+        "type": "securestring",
+        "uiDefinition": {
+          "displayName": "Function key",
+          "description": "The function key of the Fernhollow asset API. Get it with the command in modules/04-tools.",
+          "tooltip": "Stored in the connection, never in the solution.",
+          "constraints": { "tabIndex": 2, "clearText": false, "required": "true" }
+        }
+      }
+    },
+    "iconBrandColor": "#2E6B5E",
+    "capabilities": [],
+    "publisher": "Fernhollow (training sample)",
+    "stackOwner": "copilot-studio-architect-kit"
+  }
+}

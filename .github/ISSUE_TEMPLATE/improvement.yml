@@ -1,0 +1,20 @@
+name: Improvement
+description: Suggest a better explanation, a missing step, an outdated fact or a new challenge idea.
+labels: ["docs"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What should change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why
+      description: If a fact is out of date, add the learn.microsoft.com link and the page date.
+  - type: dropdown
+    id: help
+    attributes:
+      label: Will you send the PR?
+      options: ["Yes", "Maybe, with some help", "No, just reporting"]

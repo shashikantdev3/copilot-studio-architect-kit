@@ -1,0 +1,22 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnEscalate
+  id: main
+  intent:
+    displayName: Escalate
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Talk to a person
+      - Speak to someone
+      - I want a human
+      - Contact the service desk
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_fhwEscalate
+      activity:
+        text:
+          - "I am sorry I could not solve this. You can reach a person here: IT service desk (Monday to Friday, 07:00 to 19:00, or the on-call number for lost devices and outages), HR through the HR portal, and Procurement through a procurement request."
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_fhwEscalate

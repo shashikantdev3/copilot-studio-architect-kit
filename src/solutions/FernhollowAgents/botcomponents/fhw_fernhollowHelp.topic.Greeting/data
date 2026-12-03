@@ -1,0 +1,23 @@
+kind: AdaptiveDialog
+beginDialog:
+  kind: OnRecognizedIntent
+  id: main
+  intent:
+    displayName: Greeting
+    includeInOnSelectIntent: false
+    triggerQueries:
+      - Hi
+      - Hello
+      - Hey
+      - Good morning
+      - Good afternoon
+
+  actions:
+    - kind: SendActivity
+      id: sendMessage_fhwGreet
+      activity:
+        text:
+          - Hello! I am Fernhollow Help. I can answer questions about IT, HR and procurement policies, and help you raise a request. What do you need?
+
+    - kind: CancelAllDialogs
+      id: cancelAllDialogs_fhwGreet

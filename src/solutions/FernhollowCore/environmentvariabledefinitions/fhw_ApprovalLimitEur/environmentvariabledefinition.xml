@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="fhw_ApprovalLimitEur">
+  <defaultvalue>500</defaultvalue>
+  <description default="Purchases above this value (EUR, excluding VAT) need Procurement approval as well as the line manager. Matches the purchasing policy.">
+    <label description="Purchases above this value (EUR, excluding VAT) need Procurement approval as well as the line manager. Matches the purchasing policy." languagecode="1033" />
+  </description>
+  <displayname default="Approval limit (EUR)">
+    <label description="Approval limit (EUR)" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000001</type>
+</environmentvariabledefinition>

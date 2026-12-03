@@ -1,0 +1,28 @@
+name: Bug
+description: Something in the repo does not work (script, solution import, docs, CI).
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What did you run, what did you expect, and what happened instead? Paste the exact error.
+    validations:
+      required: true
+  - type: input
+    id: where
+    attributes:
+      label: Module or file
+      placeholder: modules/00-setup, scripts/setup.ps1, ...
+  - type: textarea
+    id: environment
+    attributes:
+      label: Your setup
+      description: Operating system, pac version (pac help), azd version, environment type (managed developer, sandbox, trial). Never paste URLs, IDs or keys.
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Privacy
+      options:
+        - label: I removed environment URLs, tenant IDs, keys and personal data from this issue.
+          required: true

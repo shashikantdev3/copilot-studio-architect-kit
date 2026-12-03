@@ -1,0 +1,11 @@
+<botcomponent schemaname="fhw_fernhollowHelp.gpt.default">
+  <componenttype>15</componenttype>
+  <description>Fernhollow Help answers employee questions about IT, HR and procurement policies, and helps people raise requests.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Fernhollow Help</name>
+  <parentbotid>
+    <schemaname>fhw_fernhollowHelp</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

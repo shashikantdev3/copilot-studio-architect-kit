@@ -1,0 +1,11 @@
+<botcomponent schemaname="fhw_fernhollowHelp.topic.Escalate">
+  <componenttype>9</componenttype>
+  <description>Use this topic when the user asks to talk to a person, a human or a team, or is upset or frustrated.</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Escalate</name>
+  <parentbotid>
+    <schemaname>fhw_fernhollowHelp</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

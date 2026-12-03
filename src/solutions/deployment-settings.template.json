@@ -1,0 +1,7 @@
+{
+  "EnvironmentVariables": [
+    { "SchemaName": "fhw_ApprovalLimitEur", "Value": "500" },
+    { "SchemaName": "fhw_AssetApiBaseUrl", "Value": "https://REPLACE-WITH-FUNCTION-HOST.azurewebsites.net/api" }
+  ],
+  "ConnectionReferences": []
+}

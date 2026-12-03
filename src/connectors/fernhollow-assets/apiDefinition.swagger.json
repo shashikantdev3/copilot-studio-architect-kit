@@ -1,0 +1,87 @@
+{
+  "swagger": "2.0",
+  "info": {
+    "title": "Fernhollow Assets",
+    "description": "Look up Fernhollow devices by asset tag or owner, including warranty status. Training sample; all data is fictional.",
+    "version": "1.0.0",
+    "contact": { "name": "copilot-studio-architect-kit" }
+  },
+  "host": "REPLACE-WITH-FUNCTION-HOST.azurewebsites.net",
+  "basePath": "/api",
+  "schemes": ["https"],
+  "consumes": [],
+  "produces": ["application/json"],
+  "securityDefinitions": {
+    "api_key": { "type": "apiKey", "in": "header", "name": "x-functions-key" }
+  },
+  "security": [{ "api_key": [] }],
+  "paths": {
+    "/assets/{asset_tag}": {
+      "get": {
+        "operationId": "GetAsset",
+        "summary": "Get one asset",
+        "description": "Returns one device by its asset tag (FHW- followed by 6 digits), with its owner, status and whether it is still under the 3-year warranty.",
+        "parameters": [
+          {
+            "name": "asset_tag",
+            "in": "path",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Asset tag",
+            "description": "The asset tag on the sticker, for example FHW-104233. Six digits on their own also work."
+          }
+        ],
+        "responses": {
+          "200": { "description": "The asset", "schema": { "$ref": "#/definitions/Asset" } },
+          "400": { "description": "The tag is not in the right format" },
+          "404": { "description": "No asset with that tag" }
+        }
+      }
+    },
+    "/assets": {
+      "get": {
+        "operationId": "ListAssetsForOwner",
+        "summary": "List assets for an owner",
+        "description": "Returns all devices assigned to one employee, found by their work email address.",
+        "parameters": [
+          {
+            "name": "owner",
+            "in": "query",
+            "required": true,
+            "type": "string",
+            "x-ms-summary": "Owner email",
+            "description": "The employee's work email address."
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The owner's assets",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "value": { "type": "array", "items": { "$ref": "#/definitions/Asset" } }
+              }
+            }
+          },
+          "400": { "description": "The owner parameter is missing" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "Asset": {
+      "type": "object",
+      "properties": {
+        "asset_tag": { "type": "string", "x-ms-summary": "Asset tag" },
+        "device_type": { "type": "string", "x-ms-summary": "Device type" },
+        "model": { "type": "string", "x-ms-summary": "Model" },
+        "owner_email": { "type": "string", "x-ms-summary": "Owner email" },
+        "region": { "type": "string", "x-ms-summary": "Region" },
+        "purchase_date": { "type": "string", "format": "date", "x-ms-summary": "Purchase date" },
+        "status": { "type": "string", "x-ms-summary": "Status" },
+        "warranty_end": { "type": "string", "format": "date", "x-ms-summary": "Warranty end" },
+        "under_warranty": { "type": "boolean", "x-ms-summary": "Under warranty" }
+      }
+    }
+  }
+}

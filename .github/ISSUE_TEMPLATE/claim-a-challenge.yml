@@ -1,0 +1,43 @@
+name: Claim a challenge
+description: Tell others you are building a challenge from a module's CHALLENGES.md.
+title: "Challenge C00.0: <short title>"
+labels: ["challenge"]
+body:
+  - type: input
+    id: challenge
+    attributes:
+      label: Challenge ID and title
+      description: Copy it from the module's CHALLENGES.md, for example "C02.1 Use SharePoint as knowledge".
+    validations:
+      required: true
+  - type: dropdown
+    id: cost
+    attributes:
+      label: Cost label (from the challenge)
+      multiple: true
+      options: [free-tier, trial, payg, needs-licence, needs-admin]
+    validations:
+      required: true
+  - type: textarea
+    id: plan
+    attributes:
+      label: Your plan
+      description: Two to five lines. Which approach will you take? Any design choice worth an ADR?
+    validations:
+      required: true
+  - type: dropdown
+    id: environment
+    attributes:
+      label: Where will you build it?
+      options:
+        - Managed developer environment
+        - Sandbox environment
+        - Trial environment
+        - Not sure yet
+  - type: checkboxes
+    id: rules
+    attributes:
+      label: Rules
+      options:
+        - label: I will not include real organization, customer or people names, internal documents, or any secrets.
+          required: true

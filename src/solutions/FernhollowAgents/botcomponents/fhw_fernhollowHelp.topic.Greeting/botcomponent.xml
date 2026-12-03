@@ -1,0 +1,11 @@
+<botcomponent schemaname="fhw_fernhollowHelp.topic.Greeting">
+  <componenttype>9</componenttype>
+  <description>Use this topic only when the user greets the agent without asking anything else, for example "hi" or "good morning".</description>
+  <iscustomizable>0</iscustomizable>
+  <name>Greeting</name>
+  <parentbotid>
+    <schemaname>fhw_fernhollowHelp</schemaname>
+  </parentbotid>
+  <statecode>0</statecode>
+  <statuscode>1</statuscode>
+</botcomponent>

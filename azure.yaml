@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/Azure/azure-dev/main/schemas/v1.0/azure.yaml.json
+
+name: copilot-studio-architect-kit
+metadata:
+  template: copilot-studio-architect-kit@0.1.0
+
+infra:
+  provider: bicep
+  path: infra
+
+services:
+  assetapi:
+    project: ./src/azure/asset_api
+    language: python
+    host: function
+
+hooks:
+  postprovision:
+    posix:
+      shell: sh
+      run: python3 -m pip install --quiet -r scripts/requirements-azure.txt && python3 scripts/index_knowledge.py
+      continueOnError: false
+    windows:
+      shell: pwsh
+      run: python -m pip install --quiet -r scripts/requirements-azure.txt; python scripts/index_knowledge.py
+      continueOnError: false

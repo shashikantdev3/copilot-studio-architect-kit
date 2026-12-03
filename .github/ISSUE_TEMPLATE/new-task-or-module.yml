@@ -1,0 +1,30 @@
+name: New task or module
+description: Propose a new task, module or alternative implementation. Agree the scope here before you build.
+labels: ["new-module"]
+body:
+  - type: input
+    id: module
+    attributes:
+      label: Module
+      placeholder: "07 MCP tools, or new"
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What the learner will be able to do afterwards
+    validations:
+      required: true
+  - type: dropdown
+    id: cost
+    attributes:
+      label: Cost label
+      multiple: true
+      options: [free-tier, trial, payg, needs-licence, needs-admin]
+    validations:
+      required: true
+  - type: textarea
+    id: sources
+    attributes:
+      label: Official sources
+      description: learn.microsoft.com links (with page dates) that the task will follow.

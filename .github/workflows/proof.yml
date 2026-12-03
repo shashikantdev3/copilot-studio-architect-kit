@@ -1,0 +1,134 @@
+# Real-environment proof. The maintainer starts it by hand (Actions > Real environment proof > Run workflow).
+# It never runs on pull requests. It uses OpenID Connect (no stored secrets) and needs one-time setup:
+# see docs/verification.md, part B.
+#
+# What it does:
+#   Power Platform: pack, Solution Checker, import Core and Agents, confirm the agent exists.
+#   Azure (optional): azd up with the chosen profile, smoke test the asset API, then azd down.
+name: Real environment proof
+
+on:
+  workflow_dispatch:
+    inputs:
+      run_power_platform:
+        description: "Import the solutions into the proof environment"
+        type: boolean
+        default: true
+      run_azure:
+        description: "Run azd up, a smoke test and azd down"
+        type: boolean
+        default: true
+      azure_profile:
+        description: "azd profile"
+        type: choice
+        options: [free, payg]
+        default: free
+      keep_azure:
+        description: "Skip azd down (remember to tear down yourself)"
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  power-platform:
+    if: inputs.run_power_platform
+    runs-on: ubuntu-latest
+    environment: proof   # add required reviewers to this GitHub environment
+    env:
+      PP_ENVIRONMENT_URL: ${{ vars.PP_ENVIRONMENT_URL }}
+      PP_APP_ID: ${{ vars.PP_APP_ID }}
+      PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@v1
+      - name: Put pac on PATH
+        run: |
+          PAC_DIR="$(dirname "$(find "$HOME" /opt -name pac -type f -perm -u+x 2>/dev/null | head -n 1)")"
+          echo "$PAC_DIR" >> "$GITHUB_PATH"
+      - name: Sign in with GitHub OIDC
+        run: pac auth create --githubFederated --applicationId "$PP_APP_ID" --tenant "$PP_TENANT_ID" --environment "$PP_ENVIRONMENT_URL"
+      - name: Pack
+        run: |
+          mkdir -p out
+          for s in FernhollowCore FernhollowAgents; do
+            pac solution pack --zipfile "out/$s.zip" --folder "src/solutions/$s" --packagetype Unmanaged
+          done
+      - name: Solution Checker
+        continue-on-error: true
+        run: |
+          for s in FernhollowCore FernhollowAgents; do
+            pac solution check --path "out/$s.zip" --outputDirectory "out/checker-$s" || echo "Checker failed for $s"
+          done
+      - name: Import
+        run: |
+          cp src/solutions/deployment-settings.template.json deployment-settings.json
+          pac solution import --path out/FernhollowCore.zip --settings-file deployment-settings.json --publish-changes
+          pac solution import --path out/FernhollowAgents.zip --publish-changes
+      - name: Confirm the agent exists
+        run: pac copilot list | tee out/copilot-list.txt | grep -i "Fernhollow Help"
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Power Platform proof"
+            echo "- Commit: \`${GITHUB_SHA::7}\`"
+            echo "- Date (UTC): $(date -u +%Y-%m-%d)"
+            echo "- Job status: ${{ job.status }}"
+            echo "- Copy the results into docs/verification.md (part C)."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: power-platform-proof
+          path: out/
+          retention-days: 30
+
+  azure:
+    if: inputs.run_azure
+    runs-on: ubuntu-latest
+    environment: proof
+    env:
+      AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
+      AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
+      AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
+      AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
+      AZURE_ENV_NAME: proof-${{ github.run_number }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: Azure/setup-azd@v2
+      - name: Sign in with GitHub OIDC
+        run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
+      - name: azd up
+        run: |
+          azd env new "$AZURE_ENV_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --location "$AZURE_LOCATION" --no-prompt
+          azd env set DEPLOYMENT_PROFILE "${{ inputs.azure_profile }}"
+          azd up --no-prompt
+      - name: Smoke test
+        run: |
+          BASE="$(azd env get-value ASSET_API_BASE_URL)"
+          for i in 1 2 3 4 5 6; do
+            if curl -fsS "$BASE/health" | tee health.json; then break; fi
+            sleep 20
+          done
+          grep -q '"status": "ok"' health.json
+      - name: azd down
+        if: always() && !inputs.keep_azure
+        run: azd down --force --purge --no-prompt
+      - name: Summary
+        if: always()
+        run: |
+          {
+            echo "## Azure proof"
+            echo "- Profile: ${{ inputs.azure_profile }}"
+            echo "- Commit: \`${GITHUB_SHA::7}\`"
+            echo "- Date (UTC): $(date -u +%Y-%m-%d)"
+            echo "- Job status: ${{ job.status }}"
+            echo "- Torn down: ${{ !inputs.keep_azure }}"
+          } >> "$GITHUB_STEP_SUMMARY"

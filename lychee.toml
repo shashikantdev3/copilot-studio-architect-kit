@@ -1,0 +1,11 @@
+# Link check settings used by CI.
+max_retries = 3
+timeout = 30
+accept = [200, 206, 429]
+exclude = [
+  "^https://github.com/<you>",
+  "crm\.dynamics\.com",
+  "^https://shashikantdev3.github.io",
+  "localhost",
+  "^https://www.microsoft.com/en-us/copilot/pricing"
+]
