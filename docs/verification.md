@@ -32,6 +32,11 @@ This page says what has been **proven**, how, and when. It also lists what still
 | 20 | Evaluation set run and recorded | Copilot Studio evaluation or test pane | **Not yet proven** | | | |
 | 21 | Solution Checker results | `pac solution check` in the proof workflow | **Not yet run** | | | |
 | 22 | Proof workflow signs in with OIDC (`pac --githubFederated`, `azd` federated) | Manual workflow run | **Not yet proven** | | | |
+| 23 | `render_connector.py` writes the connector with the real host | Local run with `--base-url`, and with `azd` after a deploy | Passed locally with `--base-url` and the two error paths; the `azd` path is not yet run | 2026-12-03 | not committed yet | local run |
+| 24 | Module 04: custom connector imports from `out/connector/` and GetAsset works as a tool | Real run | **Not yet proven** | | | |
+| 25 | Module 04: agent flow reads `fhw_ApprovalLimitEur` and responds within 100 seconds | Real run | **Not yet proven** | | | |
+| 26 | Module 04: whether a Copilot Studio trial alone can run a custom connector tool (task 5 label) | Real run on a trial | **Not yet proven** | | | |
+| 27 | Module 04: what the REST API tool (preview) creates in the solution | Real run | **Not yet proven** | | | |
 
 ## B. One-time setup for the proof workflow (maintainer)
 

@@ -6,6 +6,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 
 - **Cost:** `free-tier`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 Write `scripts/doctor.ps1` and `scripts/doctor.sh`. They check everything a learner needs before setup:
 
@@ -26,6 +27,7 @@ They print a clear next step for each missing item.
 
 - **Cost:** `free-tier`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Add a `.devcontainer/` that installs the .NET SDK, `pac`, `azd`, Python 3.11 and Node. Then a learner can run module 00 from GitHub Codespaces with device-code sign-in.
 
@@ -41,6 +43,7 @@ Add a `.devcontainer/` that installs the .NET SDK, `pac`, `azd`, Python 3.11 and
 
 - **Cost:** `needs-admin`
 - **Difficulty:** advanced
+- **Level:** `senior`
 
 Extend both setup scripts with an option to sign in as a service principal (application user), so the import can run unattended.
 
@@ -58,6 +61,7 @@ The secret must come from an environment variable or federated sign-in, never a 
 
 - **Cost:** `free-tier`
 - **Difficulty:** starter
+- **Level:** `senior`
 
 Write `docs/plans/<your-handle>-team-plan.md` for a made-up team of 8 makers and 300 users. Include:
 
@@ -79,6 +83,7 @@ No real organization names.
 
 - **Cost:** `trial`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Running setup a second time should upgrade the solutions cleanly and skip steps that are already done. Add a `-WhatIf` (PowerShell) and `--dry-run` (bash) mode that prints what would happen without changing anything.
 

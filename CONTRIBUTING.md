@@ -24,6 +24,7 @@ By contributing you agree to the [code of conduct](CODE_OF_CONDUCT.md) and to li
 - **A challenge:**
   - Every module ends with a `CHALLENGES.md`. Pick one and open a **Claim a challenge** issue.
   - Several people can do the same challenge. Claiming just tells others you are on it.
+  - Each challenge has a **Cost**, a **Difficulty** and a **Level** (`architect`, `senior` or `principal`). Level says what kind of decision it trains; see [role levels](docs/role-levels.md).
 - **A fix or improvement:** open a **Bug** or **Improvement** issue first, unless it is a typo.
 - **A new task or module:** open a **New task or module** issue and agree the scope first.
 

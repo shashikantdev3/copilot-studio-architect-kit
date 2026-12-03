@@ -6,6 +6,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 
 - **Cost:** `trial`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 What to build and what it teaches.
 

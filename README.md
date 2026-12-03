@@ -88,6 +88,8 @@ Every task and challenge has a label:
 | `needs-licence` | Needs a paid licence (premium Power Platform, Copilot Studio or Microsoft 365 Copilot) |
 | `needs-admin` | Needs a Power Platform, Entra or Teams admin |
 
+Challenges also have a **Level**: `architect`, `senior` or `principal`. See [Role levels](docs/role-levels.md) for what each level decides, the evidence that proves it and what interviews probe. The [capstone](docs/capstone.md) has one tier per level.
+
 ---
 
 ## Learning path
@@ -98,7 +100,7 @@ Every task and challenge has a label:
 | 01 | [First agent](modules/01-first-agent/README.md) | instructions, model choice, generative orchestration, harnesses | `trial` | 2 h | AB-620, APL-6006 |
 | 02 | [Knowledge grounding and RAG](modules/02-knowledge-grounding/README.md) | files, websites, SharePoint, Dataverse, Azure AI Search, RAG concepts | `trial` | 3 h | AB-620, APL-6006 |
 | 03 | [Topics, variables and prompt engineering](modules/03-topics-and-prompts/README.md) | topics, Power Fx, prompt tool, content moderation | `trial` | 3 h | AB-620 |
-| 04 | Tools | connectors, agent flows, REST API tool, custom connector to an Azure Function | `needs-licence` | 4 h | AB-620, AB-410 |
+| 04 | [Tools](modules/04-tools/README.md) | connectors, agent flows, REST API tool, custom connector to an Azure Function | `needs-licence` | 4 h | AB-620, AB-410 |
 | 05 | Dataverse data model and security | tables, relationships, security roles | `needs-licence` | 3 h | AB-410 |
 | 06 | Automation and human in the loop | approvals, autonomous agents, event triggers | `needs-licence` | 4 h | AB-620 |
 | 07 | MCP tools in Copilot Studio | MCP servers, Streamable HTTP, auth, governance | `needs-licence` | 3 h | AB-620 |
@@ -110,7 +112,7 @@ Every task and challenge has a label:
 | 13 | Responsible AI and security | moderation, prompt injection, threat detection, transcripts, Purview | `needs-licence` `needs-admin` | 3 h | AB-100 |
 | 14 | ALM | solutions, source format, environment variables, connection references, Pipelines, GitHub Actions | `needs-licence` `needs-admin` | 4 h | AB-620, AB-100 |
 | 15 | Governance | data policies, Managed Environments, inventory, Agent 365, a light CoE | `needs-admin` | 3 h | AB-100 |
-| 16 | Architecture practice | licensing and cost estimate, harness choice, design review, interview scenarios | `free-tier` | 4 h | AB-100 |
+| 16 | [Architecture practice](modules/16-architecture-practice/README.md) (planned) | licensing and cost estimate, harness choice, design review, interview scenarios | `free-tier` | 4 h | AB-100 |
 
 Modules without a link are being written, one at a time. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 

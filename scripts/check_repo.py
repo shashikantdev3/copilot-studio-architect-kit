@@ -2,7 +2,7 @@
 
 Checks:
   1. labels      every task in a module README and every challenge has a cost label;
-                 every challenge also has a difficulty and a "done when"
+                 every challenge also has a difficulty, a level and a "done when"
   2. secrets     nothing in the repo looks like a secret or key
   3. env-urls    no Dataverse environment URL is hard-coded under src/
   4. style       no em dashes in Markdown (house style: plain, simple English)
@@ -20,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COST_LABELS = {"free-tier", "trial", "payg", "needs-licence", "needs-admin"}
 DIFFICULTIES = {"starter", "intermediate", "advanced"}
+LEVELS = {"architect", "senior", "principal"}  # docs/role-levels.md
 SKIP_DIRS = {".git", "node_modules", "out", "site", "site-src", ".venv", "__pycache__", ".azure"}
 TEXT_SUFFIXES = {".md", ".py", ".ps1", ".sh", ".json", ".yml", ".yaml", ".bicep", ".xml", ".csv", ".txt", ""}
 
@@ -103,6 +104,9 @@ def check_labels() -> list[str]:
             diff = re.search(r"\*\*Difficulty:\*\*\s*`?([a-z]+)`?", body)
             if not diff or diff.group(1) not in DIFFICULTIES:
                 errors.append(f"{rel(challenges)}: '{name}' needs **Difficulty:** starter, intermediate or advanced")
+            level = re.search(r"\*\*Level:\*\*\s*`?([a-z]+)`?", body)
+            if not level or level.group(1) not in LEVELS:
+                errors.append(f"{rel(challenges)}: '{name}' needs **Level:** architect, senior or principal")
             if "**Done when:**" not in body:
                 errors.append(f"{rel(challenges)}: '{name}' needs a **Done when:** line")
     return errors

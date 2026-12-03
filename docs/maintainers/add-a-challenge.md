@@ -12,6 +12,7 @@ Challenges are open-ended features that learners build in their fork. They live 
 
    - **Cost:** `trial`
    - **Difficulty:** starter
+   - **Level:** `architect`
 
    What to build, in two or three sentences. Say what the learner will learn, not how to click.
 
@@ -26,7 +27,8 @@ Challenges are open-ended features that learners build in their fork. They live 
 3. Use only these values:
    - **Cost:** one or more of `free-tier`, `trial`, `payg`, `needs-licence`, `needs-admin`.
    - **Difficulty:** `starter`, `intermediate` or `advanced`.
-4. Add a row for it to [docs/challenges.md](../challenges.md).
+   - **Level:** `architect`, `senior` or `principal`. Pick by the kind of decision, not the amount of work ([role levels](../role-levels.md)).
+4. Add a row for it to [docs/challenges.md](../challenges.md), with its Cost, Difficulty and Level.
 5. Run `python scripts/check_repo.py labels`. It must say `ok`.
 
 ## A task

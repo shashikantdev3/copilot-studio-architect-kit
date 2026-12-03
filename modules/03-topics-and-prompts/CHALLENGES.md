@@ -6,6 +6,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 
 - **Cost:** `trial`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Turn your module 03 topic and prompt into part of the reference solution. Add 5 routing questions to the eval set, for example "My laptop screen is cracked" should use the topic, and "What is the laptop replacement cycle?" should not.
 
@@ -21,6 +22,7 @@ Turn your module 03 topic and prompt into part of the reference solution. Add 5 
 
 - **Cost:** `trial`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 Create `eval/prompts/extract-request-fields.csv` with at least 15 inputs and the expected JSON fields. Include:
 
@@ -43,6 +45,7 @@ Run it and record the results.
 
 - **Cost:** `trial`
 - **Difficulty:** advanced
+- **Level:** `architect`
 
 Build the field extraction two ways:
 
@@ -68,6 +71,7 @@ Record the choice in a new ADR.
 
 - **Cost:** `trial`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Ask the user's region (North, Central, Coast, South) once per conversation. Store it in a global variable, and use it in later answers, for example "your nearest office for a loan tablet". Do not ask again if the user already said it.
 

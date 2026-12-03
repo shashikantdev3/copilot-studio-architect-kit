@@ -18,6 +18,14 @@ body:
       options: [free-tier, trial, payg, needs-licence, needs-admin]
     validations:
       required: true
+  - type: dropdown
+    id: level
+    attributes:
+      label: Level (from the challenge)
+      description: See docs/role-levels.md.
+      options: [architect, senior, principal]
+    validations:
+      required: true
   - type: textarea
     id: plan
     attributes:

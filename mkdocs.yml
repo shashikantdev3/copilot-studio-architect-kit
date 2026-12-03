@@ -32,12 +32,16 @@ nav:
       - 01 First agent: modules/01-first-agent/README.md
       - 02 Knowledge grounding: modules/02-knowledge-grounding/README.md
       - 03 Topics and prompts: modules/03-topics-and-prompts/README.md
+      - 04 Tools: modules/04-tools/README.md
+      - 16 Architecture practice (planned): modules/16-architecture-practice/README.md
   - Architecture:
       - Overview: docs/architecture/README.md
       - Governance design: docs/architecture/governance.md
       - Licensing and cost model: docs/architecture/cost-model.md
       - Threat model: docs/architecture/threat-model.md
       - Decisions (ADRs): docs/architecture/adr/README.md
+  - Role levels: docs/role-levels.md
+  - Capstone: docs/capstone.md
   - Challenges: docs/challenges.md
   - Glossary: docs/glossary.md
   - Interview prep: docs/interview-prep.md

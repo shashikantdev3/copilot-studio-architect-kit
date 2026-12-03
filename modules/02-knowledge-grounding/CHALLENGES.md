@@ -6,6 +6,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 
 - **Cost:** `trial`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Move the HR policies to a SharePoint site you control, and use SharePoint knowledge instead of uploaded files. Then prove that permissions work:
 
@@ -24,6 +25,7 @@ Move the HR policies to a SharePoint site you control, and use SharePoint knowle
 
 - **Cost:** `trial`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 Import [eval/test-set.csv](../../eval/test-set.csv) into Copilot Studio's agent evaluation. You will need to convert it to the format it wants. Run it and record the result.
 
@@ -41,6 +43,7 @@ Add a small script `eval/to_copilot_studio.py` that does the conversion, so othe
 
 - **Cost:** `needs-licence`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Create a small `Vendor` table in the FernhollowCore solution with 10 fictional vendors:
 
@@ -63,6 +66,7 @@ Add it as Dataverse knowledge, so the agent can answer "Is vendor V-014 approved
 
 - **Cost:** `trial`
 - **Difficulty:** advanced
+- **Level:** `senior`
 
 Pick one way of writing the knowledge files that might affect retrieval quality:
 
@@ -83,6 +87,7 @@ Run the same 21 policy questions on both versions and compare the scores.
 
 - **Cost:** `free-tier`
 - **Difficulty:** starter
+- **Level:** `senior`
 
 Design how Fernhollow keeps knowledge correct:
 

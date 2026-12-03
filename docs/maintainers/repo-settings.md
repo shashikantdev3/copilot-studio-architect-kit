@@ -70,9 +70,13 @@ Create these labels (Issues, Labels). The cost labels match the **Cost:** words 
 | `needs-licence` | `#d93f0b` | Needs a paid licence |
 | `needs-admin` | `#b60205` | Needs a Power Platform, Entra or Teams admin |
 | `challenge` | `#bfdadc` | A learner-built feature from a CHALLENGES.md |
+| `capstone` | `#0b5394` | A capstone submission ([capstone](../capstone.md)) |
 | `difficulty: starter` | `#e6f4ea` | |
 | `difficulty: intermediate` | `#fff4c2` | |
 | `difficulty: advanced` | `#fde0dc` | |
+| `level: architect` | `#d4e5ff` | One agent solution ([role levels](../role-levels.md)) |
+| `level: senior` | `#a9c8f5` | Several agents, identity, ALM |
+| `level: principal` | `#5b8bd9` | A programme across a tenant |
 | `fusion` | `#6f42c1` | Touches both this repo and azure-ai-architect-kit |
 | `solution-change` | `#c5def5` | Changes unpacked solution source in `src/solutions` |
 | `module-00` to `module-16` | `#ededed` | Which module the issue is about |
@@ -82,4 +86,4 @@ Shared with the sibling repo:
 
 - `good first issue`, `help wanted`, `new-module`, `docs`;
 - the cost labels;
-- `challenge`, the difficulty labels and the week labels.
+- `challenge`, the difficulty labels, the level labels and the week labels.

@@ -96,6 +96,8 @@ Use per-agent limits and measure credits per conversation.
 
 ### Scenario 1: Employee help agent for 1,800 staff (the Fernhollow design)
 
+**Level:** architect ([role levels](role-levels.md))
+
 **Ask:** "Design an agent for IT, HR and procurement questions and requests for 1,800 employees, most of them field workers in Teams."
 
 **Model answer outline:**
@@ -131,6 +133,8 @@ Use per-agent limits and measure credits per conversation.
 
 ### Scenario 2: "Should we build this in Copilot Studio or pro-code?"
 
+**Level:** senior ([role levels](role-levels.md))
+
 **Model answer outline:** compare on:
 
 - users and channels;
@@ -145,6 +149,8 @@ Use per-agent limits and measure credits per conversation.
 
 ### Scenario 3: Governing 200 makers
 
+**Level:** principal ([role levels](role-levels.md))
+
 **Model answer outline:**
 
 - **Environments:** environment routing to managed developer environments, and a shared sandbox per team.
@@ -157,6 +163,8 @@ Use per-agent limits and measure credits per conversation.
 
 ### Scenario 4: An autonomous agent that processes incoming purchase requests
 
+**Level:** senior ([role levels](role-levels.md))
+
 **Model answer outline:**
 
 - **Trigger:** an event trigger that runs with maker credentials, so scope them tightly.
@@ -164,5 +172,31 @@ Use per-agent limits and measure credits per conversation.
 - **Human in the loop:** multi-stage approvals for amounts above the limit. Read the limits from environment variables.
 - **Audit:** every decision is recorded.
 - **Testing:** test with recorded sample events; red-team with malicious request text (indirect prompt injection).
+
+### Scenario 5: Inheriting 140 agents with no owners
+
+**Level:** principal ([role levels](role-levels.md))
+
+**Ask:** "You join as the principal architect. The tenant has 140 Copilot Studio agents in 30 environments. Half have no owner, and the Copilot Credit bill doubled last quarter. What do you do in the first 90 days?"
+
+**Model answer outline:**
+
+1. **Weeks 1 to 2, see it:**
+   - an inventory of agents, owners, environments, channels, tools and credit use per agent;
+   - flag agents with no owner, no use in 60 days, or maker-provided credentials on sensitive connectors.
+2. **Weeks 3 to 6, stop the bleeding:**
+   - per-agent credit limits;
+   - contact owners and set a retirement date for orphaned agents;
+   - tighten data policies on the default environment.
+3. **Weeks 7 to 12, build the system:**
+   - an environment strategy (routing, groups, Managed Environments);
+   - an intake and review process;
+   - a tool standard (see challenge [C04.5](../modules/04-tools/CHALLENGES.md));
+   - a monthly portfolio review with credit use per agent.
+4. **Report:** a one-page update for executives with:
+   - cost trend;
+   - agents retired;
+   - risk closed;
+   - value delivered by the top 10 agents.
 
 More scenarios are added with each module. Contributions welcome: see [CONTRIBUTING.md](../CONTRIBUTING.md).

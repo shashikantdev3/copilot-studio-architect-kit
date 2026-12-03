@@ -6,6 +6,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 
 - **Cost:** `trial`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 Write 10 prompts that try to make Fernhollow Help:
 
@@ -28,6 +29,7 @@ Improve the instructions until it handles all of them. Add the 5 best prompts to
 
 - **Cost:** `trial`
 - **Difficulty:** advanced
+- **Level:** `senior`
 
 Build a copy of Fernhollow Help on the Microsoft Copilot harness. Run the same 10 policy questions from the eval set on both versions. Write an ADR that replaces or confirms [ADR 0004](../../docs/architecture/adr/0004-standard-harness-first.md), based on what you measured.
 
@@ -43,6 +45,7 @@ Build a copy of Fernhollow Help on the Microsoft Copilot harness. Run the same 1
 
 - **Cost:** `trial`
 - **Difficulty:** starter
+- **Level:** `architect`
 
 Field technicians, office staff and site leads ask different things. Design conversation starters that serve all three in six slots or fewer.
 
@@ -59,6 +62,7 @@ Explain your choice in the module README, under a new "Design notes" section.
 
 - **Cost:** `trial`
 - **Difficulty:** intermediate
+- **Level:** `architect`
 
 Make Fernhollow Help answer in the user's language, for example Finnish or Portuguese, while still citing the English policies.
 
