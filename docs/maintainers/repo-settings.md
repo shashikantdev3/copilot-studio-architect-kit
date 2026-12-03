@@ -49,6 +49,7 @@ Settings, General, Pull Requests:
 - [ ] **Pages:** Settings, Pages, Source: **GitHub Actions**.
 - [ ] **Discussions:** turn on. Create the categories Q&A, Show and tell, and Ideas.
 - [ ] **Private vulnerability reporting:** Settings, Security.
+- [ ] **Dependabot:** alerts and security updates are repo settings. Version updates come from `.github/dependabot.yml` (monthly: one PR for all actions, one for pip minor and patch updates). Create the `dependencies` label first.
 - [ ] **Actions, Fork pull request workflows:** require approval for first-time contributors.
 - [ ] **Environments:** create `proof`, with yourself as a required reviewer (see [verification.md, part B](../verification.md#b-one-time-setup-for-the-proof-workflow-maintainer)).
 
@@ -64,6 +65,7 @@ Create these labels (Issues, Labels). The cost labels match the **Cost:** words 
 | `docs` | `#0075ca` | Documentation only |
 | `bug` | `#d73a4a` | Something does not work |
 | `ci` | `#5319e7` | Workflows and checks |
+| `dependencies` | `#0366d6` | Dependabot version updates |
 | `free-tier` | `#0e8a16` | Needs no licence and no spend beyond free tiers |
 | `trial` | `#c2e0c6` | Works on a Copilot Studio or Power Platform trial |
 | `payg` | `#fbca04` | Uses pay-as-you-go Azure or Copilot Credits |
