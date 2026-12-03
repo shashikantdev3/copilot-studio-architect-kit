@@ -1,0 +1,7 @@
+Request number,Title,Category,Urgency,Asset tag,Vendor code,Amount EUR,Requested by,Status
+REQ-0001,Tablet does not charge,IT,Urgent,FHW-104233,,0,aino.virtanen@fernhollow.example,New
+REQ-0002,Access to the finance reporting app,IT,Normal,,,0,malik.osei@fernhollow.example,New
+REQ-0003,4 torque wrenches for the North site,Procurement,Normal,,V-005,2400,aino.virtanen@fernhollow.example,Needs approval
+REQ-0004,Buy a replacement for a laptop due for replacement,Procurement,Low,FHW-121190,V-001,1350,tomas.lindqvist@fernhollow.example,Needs approval
+REQ-0005,Correct my overtime hours for last week,HR,Normal,,,0,ines.carvalho@fernhollow.example,New
+REQ-0006,Replacement safety harness,Procurement,Urgent,,V-012,320,ines.carvalho@fernhollow.example,New

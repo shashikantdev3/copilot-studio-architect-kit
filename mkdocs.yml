@@ -33,9 +33,12 @@ nav:
       - 02 Knowledge grounding: modules/02-knowledge-grounding/README.md
       - 03 Topics and prompts: modules/03-topics-and-prompts/README.md
       - 04 Tools: modules/04-tools/README.md
+      - 05 Dataverse and security: modules/05-dataverse-and-security/README.md
+      - 06 Automation and human in the loop: modules/06-automation-and-human-in-the-loop/README.md
       - 16 Architecture practice (planned): modules/16-architecture-practice/README.md
   - Architecture:
       - Overview: docs/architecture/README.md
+      - Data model and security: docs/architecture/data-model.md
       - Governance design: docs/architecture/governance.md
       - Licensing and cost model: docs/architecture/cost-model.md
       - Threat model: docs/architecture/threat-model.md

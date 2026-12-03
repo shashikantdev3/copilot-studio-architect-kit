@@ -61,4 +61,24 @@ Several people can do the same challenge. Merged work is listed under "Done by".
 | C04.4 | Credentials matrix and threat model delta | `free-tier` | intermediate | senior | |
 | C04.5 | A tool standard for a whole programme | `free-tier` | intermediate | principal | |
 
+## Module 05: Dataverse data model and security
+
+| ID | Challenge | Cost | Difficulty | Level | Done by |
+|---|---|---|---|---|---|
+| C05.1 | Tables and roles in the reference solution | `trial` | intermediate | architect | |
+| C05.2 | A model-driven app for the service desk | `trial` | starter | architect | |
+| C05.3 | Does Dataverse knowledge respect security roles? | `needs-admin` | intermediate | senior | |
+| C05.4 | Business units for the four regions | `trial` | advanced | senior | |
+| C05.5 | A data standard for agents across a programme | `free-tier` | intermediate | principal | |
+
+## Module 06: Automation and human in the loop
+
+| ID | Challenge | Cost | Difficulty | Level | Done by |
+|---|---|---|---|---|---|
+| C06.1 | Approval and triage in the reference solution | `needs-licence` | intermediate | architect | |
+| C06.2 | A weekly summary for the service desk | `needs-licence` | starter | architect | |
+| C06.3 | Multistage approval with an AI pre-check | `needs-licence` | advanced | senior | |
+| C06.4 | Red-team the triage agent | `needs-licence` | intermediate | senior | |
+| C06.5 | An autonomy policy for a programme | `free-tier` | intermediate | principal | |
+
 More modules and challenges are added one module at a time.

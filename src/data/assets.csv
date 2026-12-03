@@ -1,0 +1,9 @@
+Asset tag,Device type,Model,Owner email,Region,Purchase date,Status
+FHW-104233,Rugged tablet,Field Tab 10,aino.virtanen@fernhollow.example,North,2024-03-12,In use
+FHW-104871,Work phone,Phone S5,aino.virtanen@fernhollow.example,North,2022-06-01,In use
+FHW-110402,Laptop,Book 14,malik.osei@fernhollow.example,Central,2023-01-20,In use
+FHW-112958,Rugged tablet,Field Tab 10,ines.carvalho@fernhollow.example,Coast,2022-11-30,In repair
+FHW-115320,Laptop,Book 14,ines.carvalho@fernhollow.example,Coast,2025-09-02,In use
+FHW-118044,Rugged tablet,Field Tab 12,,Central,2025-05-15,Loan pool
+FHW-120771,Work phone,Phone S6,tomas.lindqvist@fernhollow.example,South,2026-02-10,In use
+FHW-121190,Laptop,Book 16,tomas.lindqvist@fernhollow.example,South,2021-10-05,Due for replacement

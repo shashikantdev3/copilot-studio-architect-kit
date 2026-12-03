@@ -15,7 +15,7 @@ This page says what has been **proven**, how, and when. It also lists what still
 | 3 | Knowledge split into search documents | `index_knowledge.py --dry-run` | Passed locally (27 sections) | 2026-12-03 | not committed yet | local run |
 | 4 | Solution XML, JSON and CSV files parse | Python parsers, local and CI | Passed locally; YAML only in CI | 2026-12-03 | not committed yet | local run |
 | 5 | Setup and teardown scripts parse | PowerShell parser, `bash -n` | Passed locally | 2026-12-03 | not committed yet | local run |
-| 6 | Both solutions pack | `pac solution pack` (pac 2.16.1, Windows, portable copy); also in CI | Passed locally: both zips contain the bot, 4 bot components and 2 environment variable definitions. CI not yet run | 2026-12-03 | not committed yet | local run |
+| 6 | Both solutions pack | `pac solution pack` (pac 2.16.1, Windows, portable copy); also in CI | Passed locally: both zips contain the bot, 4 bot components and 2 environment variable definitions. A third variable, `fhw_ProcurementApprovers` (module 06), was added later in the same format; it is packed only by CI so far | 2026-12-03 | not committed yet | local run |
 | 7 | Bicep builds and lints | `bicep build` and `bicep lint` (Bicep 0.49.2, portable copy); also `az bicep build` in CI | Passed locally: no errors, no warnings. CI not yet run. This proves syntax and types, not that Azure accepts the deployment | 2026-12-03 | not committed yet | local run |
 | 8 | Markdown lint and links | markdownlint, lychee in CI | **Not yet run** | | | |
 | 9 | Docs site builds | MkDocs in CI | **Not yet run** | | | |
@@ -37,6 +37,15 @@ This page says what has been **proven**, how, and when. It also lists what still
 | 25 | Module 04: agent flow reads `fhw_ApprovalLimitEur` and responds within 100 seconds | Real run | **Not yet proven** | | | |
 | 26 | Module 04: whether a Copilot Studio trial alone can run a custom connector tool (task 5 label) | Real run on a trial | **Not yet proven** | | | |
 | 27 | Module 04: what the REST API tool (preview) creates in the solution | Real run | **Not yet proven** | | | |
+| 28 | Sample data in `src/data` agrees with the asset API data and the approval rule | `pytest` (`test_sample_data.py`), local and CI | Passed locally | 2026-12-03 | not committed yet | local run |
+| 29 | Module 05: the CSVs import into the three tables with the table **Import data** command, lookups mapped | Real run | **Not yet proven** | | | |
+| 30 | Module 05: security roles limit an Employee-only user to their own requests | Real run with a second test user | **Not yet proven** | | | |
+| 31 | Module 05: whether Dataverse knowledge answers respect the chatting user's roles (C05.3) | Real run with two test users | **Not yet proven** | | | |
+| 32 | FernhollowCore packs and imports with the third variable `fhw_ProcurementApprovers` | CI pack, then a real import | **Not yet proven** (XML parses locally; same format as the two packed variables) | | | |
+| 33 | Module 06: approval after "Respond to the agent" updates the row and emails the requester | Real run | **Not yet proven** | | | |
+| 34 | Module 06: Request for information form reaches the requester and the flow resumes | Real run | **Not yet proven** | | | |
+| 35 | Module 06: Dataverse trigger with a Status = New filter starts the triage agent, and the credits charged per run | Real run, then the credit usage report | **Not yet proven** | | | |
+| 36 | Module 06: whether event triggers work on a Copilot Studio trial (task 4 label) | Real run on a trial | **Not yet proven** | | | |
 
 ## B. One-time setup for the proof workflow (maintainer)
 
