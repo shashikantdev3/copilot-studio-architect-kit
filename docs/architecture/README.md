@@ -7,6 +7,7 @@ This page describes the reference solution the way an architect would present it
 ## 1. The business problem
 
 Fernhollow Wind Services maintains onshore wind farms. It has about 1,800 employees:
+
 - most are field technicians who work from vans and turbine sites;
 - the rest work in four regional offices.
 
@@ -19,16 +20,19 @@ Fernhollow Wind Services maintains onshore wind farms. It has about 1,800 employ
 | Procurement | "I need a new torque wrench", "Is this supplier approved?" | Paper forms, no tracking |
 
 **Goal:** one agent that employees reach from Teams or Microsoft 365 Copilot. It should:
+
 - answer policy questions with sources;
 - take requests;
 - check assets;
 - start approvals.
 
 It must also:
+
 - be governed: known owners, data policies, ALM, audit;
 - cost less per request than a human reply.
 
 **Success measures** (used in [eval](../../eval/README.md) and module 12):
+
 - at least 85% of policy questions answered correctly, with a source;
 - 0 answers that invent a policy;
 - requests created with all required fields in at least 95% of cases.
@@ -92,6 +96,7 @@ flowchart LR
 ```
 
 **When each part appears:**
+
 - **First build:**
   - the orchestrator agent with instructions and topics;
   - policy files as knowledge;
@@ -102,21 +107,25 @@ flowchart LR
 ## 4. Main flows
 
 **Policy question (module 02):**
+
 1. The employee asks "How many days of leave can I carry over?"
 2. Generative orchestration picks knowledge.
 3. The agent answers with a citation to `hr-leave-policy.md`.
 
 **Raise an IT request (modules 03, 04, 05):**
+
 1. The "Raise a request" topic collects category, description and urgency.
 2. An agent flow writes a Request row in Dataverse.
 3. The agent replies with the request number.
 
 **Purchase over the approval limit (module 06):**
+
 1. The procurement agent checks the vendor (Dataverse) and the amount.
 2. Above the limit in the `fhw_ApprovalLimit` environment variable, a flow runs a multi-stage approval: line manager, then procurement.
 3. The requester is told the outcome.
 
 **Asset check (module 04):**
+
 1. "Is my tablet still under warranty?"
 2. The custom connector calls the asset lookup API with the asset tag.
 3. The agent answers from the result.

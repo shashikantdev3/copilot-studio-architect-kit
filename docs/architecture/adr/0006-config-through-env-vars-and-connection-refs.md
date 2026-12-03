@@ -16,6 +16,7 @@ The same solution must import into many learners' environments, and later into t
 ## Decision
 
 Option 2. **Rules:**
+
 - No URL, ID, limit or email address is hard-coded in `src/`.
 - Every value lives in an environment variable with the `fhw_` prefix and a safe default.
 - Every connector use goes through a connection reference.

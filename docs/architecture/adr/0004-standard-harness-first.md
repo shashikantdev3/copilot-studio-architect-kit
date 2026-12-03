@@ -13,6 +13,7 @@ Since November 2026, Copilot Studio has three runtimes, called "harnesses":
 - **Customer Conversation harness:** contact-centre work.
 
 **Status:**
+
 - Most feature docs describe the standard harness.
 - Upgrading to the Microsoft Copilot harness is labelled preview. We could not confirm that it is GA (see [research notes, 6.1](../../research-notes.md#61-the-big-change-harnesses)).
 - AB-620 and the APL-6006 Applied Skill have moved to the Microsoft Copilot harness.
@@ -25,6 +26,7 @@ Since November 2026, Copilot Studio has three runtimes, called "harnesses":
 ## Decision
 
 Option 1:
+
 - Build the reference solution on the standard harness.
 - Teach the harness choice in module 01.
 - Offer Microsoft Copilot harness versions as challenges.

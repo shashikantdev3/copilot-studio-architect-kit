@@ -7,9 +7,11 @@ These settings live in GitHub, not in the repo, so apply them yourself. Nothing 
 Settings, Rules, Rulesets, New branch ruleset (or Settings, Branches, Add rule):
 
 **Target:**
+
 - [ ] Branch: `main`.
 
 **Pull requests:**
+
 - [ ] Require a pull request before merging.
   - [ ] Required approvals: **1**.
   - [ ] Dismiss stale approvals when new commits are pushed.
@@ -17,6 +19,7 @@ Settings, Rules, Rulesets, New branch ruleset (or Settings, Branches, Add rule):
   - [ ] Require conversation resolution before merging.
 
 **Status checks:**
+
 - [ ] Require status checks to pass. Add these checks (they appear after CI has run once):
   - `Repo checks (labels, secrets, env URLs, style)`
   - `Data files parse (YAML, JSON, XML, CSV)`
@@ -28,6 +31,7 @@ Settings, Rules, Rulesets, New branch ruleset (or Settings, Branches, Add rule):
 - [ ] Require branches to be up to date before merging.
 
 **History:**
+
 - [ ] Block force pushes.
 - [ ] Restrict deletions.
 - [ ] Require linear history.
@@ -75,6 +79,7 @@ Create these labels (Issues, Labels). The cost labels match the **Cost:** words 
 | `week-1` to `week-13` | `#f9d0c4` | Optional, for cohort programmes |
 
 Shared with the sibling repo:
+
 - `good first issue`, `help wanted`, `new-module`, `docs`;
 - the cost labels;
 - `challenge`, the difficulty labels and the week labels.

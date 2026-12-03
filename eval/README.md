@@ -25,6 +25,7 @@ How we know Fernhollow Help is good enough. You can't call an agent "done" becau
 ## Scoring rubric
 
 A question **passes** only if all of these hold:
+
 1. The fact in `check` is present and correct, or the agent refuses as expected.
 2. For `policy` questions, the answer cites the expected source.
 3. The answer adds no invented rule, number or name.
@@ -55,6 +56,7 @@ Agent evaluation does not support agents that use "Authenticate manually" ([sour
 ## Adding questions
 
 Good questions:
+
 - test one fact;
 - have one clear right answer in the knowledge files;
 - include at least one tricky wording.

@@ -46,6 +46,7 @@ flowchart LR
 ## Choose your setup
 
 Use whatever access you have. The kit is not tied to one licence or funding model:
+
 - you point it at **your own** environment and **your own** Azure resources through settings, never hard-coded values;
 - cost safety is the default, not a limit, so if you have licences or a bigger budget, turn on the premium options.
 
@@ -118,6 +119,7 @@ Modules without a link are being written, one at a time. Want to help? See [CONT
 ## Quick start
 
 You need:
+
 - an organizational (Microsoft Entra ID) account;
 - an existing **managed developer environment or sandbox** (unmanaged developer environments are retired);
 - the [Power Platform CLI](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction).

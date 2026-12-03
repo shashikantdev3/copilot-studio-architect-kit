@@ -5,6 +5,7 @@
 | `free-tier` `trial` `needs-licence` | 2 h | AB-620 (ALM basics) | 0 |
 
 **What you will be able to do:**
+
 - explain which licence and environment you need for Copilot Studio work, and who has to give them to you;
 - import the Fernhollow Help reference solution into your environment with one script;
 - deploy and remove the Azure parts with `azd`;
@@ -37,14 +38,17 @@ To run the API itself, install [Azure Functions Core Tools](https://learn.micros
 ## 1. The idea in plain words
 
 **Environments:**
+
 - Copilot Studio agents live in a **Power Platform environment**: a container for agents, flows, data (Dataverse) and settings.
 - A tenant can have many environments: one for each developer, shared sandboxes, test and production.
 
 **Solutions:**
+
 - You never copy an agent by hand from one environment to another. You put it in a **solution**, a package you can export, keep in Git and import somewhere else.
 - This repo keeps the solutions as readable source files in `src/solutions`. A script packs them and imports them into your environment.
 
 **Azure:**
+
 - Some parts of the reference solution run in **Azure**: a small API and a search index.
 - `azd up` creates them and `azd down` removes them, so you only pay while you use them.
 
@@ -61,6 +65,7 @@ To run the API itself, install [Azure Functions Core Tools](https://learn.micros
 | ~~Unmanaged developer environment~~ | Retired | | No new ones since 15 Nov 2026; existing ones suspended 15 Dec 2026, deleted from 15 Jan 2027 |
 
 **Things an architect must know:**
+
 - **Managed Environments licensing.**
   - Turning on Managed Environments means every active user needs a premium licence, or a pay-as-you-go meter.
   - From February 2027, unlicensed users are blocked from opening apps.
@@ -131,6 +136,7 @@ flowchart LR
 | Azure subscription you may use? | |
 
 **Verify:**
+
 - You can name one environment that is not the default and not production.
 - You have at least System Customizer in it.
 - If not, go to Task 2.
@@ -157,6 +163,7 @@ flowchart LR
 3. Fork and clone this repo.
 
 **Verify:**
+
 - `pac help` prints the version.
 - `azd version` prints a version.
 
@@ -181,6 +188,7 @@ On macOS or Linux:
 **If you cannot open a browser** (Codespaces, WSL), add `-DeviceCode` (PowerShell) or `--device-code` (bash).
 
 **Verify:**
+
 - The script ends with "Done with the automated part".
 - In Copilot Studio, **Fernhollow Help** is in your agents list.
 - **Solutions** shows FernhollowCore and FernhollowAgents.
@@ -194,6 +202,7 @@ On macOS or Linux:
 3. In the test pane, ask: "How many leave days can I carry over?"
 
 **Verify:**
+
 - The answer says **5 days**, used by **31 March**.
 - It cites `hr-leave-policy.md`.
 
@@ -222,10 +231,12 @@ On macOS or Linux:
    ```
 
 **Notes:**
+
 - Pick a region that has Azure AI Search and Flex Consumption, for example `swedencentral`.
 - If you already have a free search service in this subscription, run `azd env set AZURE_SEARCH_SKU basic`. This costs money, so tear it down the same day.
 
 **Verify:**
+
 - Opening `<ASSET_API_BASE_URL>/health` in a browser returns `{"status": "ok", ...}`.
 - The postprovision step printed "Indexed 27 of 27 sections".
 

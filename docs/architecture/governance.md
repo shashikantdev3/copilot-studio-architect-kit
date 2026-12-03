@@ -14,12 +14,14 @@ How Fernhollow runs Copilot Studio safely as more teams build agents. This desig
 | `fhw-host` | Production | Not required | Pipelines host | Platform team |
 
 **Rules:**
+
 - **Default routing** (`needs-admin`): turn on environment routing, so new makers land in their own managed developer environment, not the default.
 - **Security groups:** each environment is linked to a security group, so only that group can open it.
 
 ## 2. Data policies
 
 **Tenant-wide policy (`needs-admin`):**
+
 - **Business group:**
   - Dataverse;
   - Office 365 Users;
@@ -34,6 +36,7 @@ How Fernhollow runs Copilot Studio safely as more teams build agents. This desig
 - **HTTP:** allowed only with endpoint filtering, limited to the Fernhollow Azure Function host.
 
 **Environment policy for `fhw-prod`:**
+
 - Restrict "Microsoft Teams + Microsoft 365 Channel" to be the only channel.
 - Block Direct Line channels.
 
@@ -58,6 +61,7 @@ flowchart LR
 ```
 
 **Steps:**
+
 1. Makers build in their own environment, then export and unpack to a branch.
 2. A pull request runs CI, which packs the solutions and checks labels and secrets.
 3. A reviewer approves using [REVIEWING.md](../maintainers/REVIEWING.md).

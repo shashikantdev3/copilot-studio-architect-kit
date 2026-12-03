@@ -17,12 +17,14 @@ The agent also depends on things that change slowly: the publisher, tables, secu
 3. **Many small solutions**, one per agent. Too much overhead for a course.
 
 **For the file format:**
+
 - **a.** packed `.zip` files;
 - **b.** unpacked source, which `pac solution pack` turns back into a `.zip`.
 
 ## Decision
 
 Option 2 with format b:
+
 - Only unpacked source is committed.
 - CI packs it on every pull request to prove it is valid.
 - The setup script packs it before import.

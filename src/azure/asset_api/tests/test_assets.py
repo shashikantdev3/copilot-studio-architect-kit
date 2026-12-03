@@ -4,7 +4,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from assets import (  # noqa: E402
+from assets import (
     Asset,
     assets_for_owner,
     find_asset,

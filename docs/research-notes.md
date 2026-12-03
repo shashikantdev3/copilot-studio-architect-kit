@@ -19,6 +19,7 @@ There is **no fully free path** for Copilot Studio today. Here is what each kind
 | **A premium licence plus a managed environment in a team or enterprise tenant** | Everything in this repo: build, run, publish, premium and custom connectors, Dataverse, pipelines. | Runtime still uses Copilot Credits from a tenant pack or pay-as-you-go. Org-wide publishing still needs an admin to approve. |
 
 **What this means for the repo:**
+
 - Most learners will use an existing team or enterprise tenant, where an admin gives them a **managed developer environment** or a **shared sandbox**. Local-only work is possible for parts of the course (see the README).
 - Every task carries a cost label, so nobody is surprised.
 - The Azure parts (fusion modules) have a cheap path, but no truly free model path on Azure (see section 7).
@@ -126,6 +127,7 @@ Source: [Copilot Credits management](https://learn.microsoft.com/en-us/microsoft
 | Computer use | 5 per step (15 with premium models), see [Computer use](https://learn.microsoft.com/en-us/microsoft-copilot-studio/computer-use) (2026-10-20) |
 
 **Important exceptions:**
+
 - These rates are **no charge** for a Microsoft 365 Copilot-licensed user who uses an employee-facing agent under their own identity. This does not cover autonomous runs, computer use or the Microsoft Copilot harness.
 - Agent flow runs **from the test chat are free**. This is good news for learners.
 
@@ -190,6 +192,7 @@ This table drives the `needs-admin` label. "Env admin" means the Environment Adm
 | Create a service principal (application user) for CI | Admin rights in the environment and in Entra (exact roles **NOT CONFIRMED**) | [pac admin](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/admin) (2026-10-25) |
 
 **Two traps to teach:**
+
 - The "Copilot Studio authors" setting **adds** people. It does not block anyone who has another licence or a trial. To control who can build, use environment security groups and the Environment Maker role.
   [Authors access](https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/licensing/authors-access) (2026-10-29)
 - Data policy enforcement is on for all tenants and exemptions are no longer supported ([Copilot Studio data policies](https://learn.microsoft.com/en-us/microsoft-copilot-studio/admin-data-loss-prevention)).
@@ -201,10 +204,12 @@ This table drives the `needs-admin` label. "Env admin" means the Environment Adm
 ### 5.1 What travels in a solution
 
 Sources:
+
 - [ALM guidance for Copilot Studio](https://learn.microsoft.com/en-us/microsoft-copilot-studio/guidance/alm) (2026-11-25)
 - [Export and import agents with solutions](https://learn.microsoft.com/en-us/microsoft-copilot-studio/authoring-solutions-import-export) (2026-04-30 [2026-11-27])
 
 **Travels:**
+
 - the agent and its instructions;
 - topics, flows and environment variables, after you run **Add required objects**;
 - custom connectors (import them first);
@@ -213,6 +218,7 @@ Sources:
 **Child agents and MCP servers** only travel if you run Add required objects and export again ([Agent solution mapping](https://learn.microsoft.com/en-us/troubleshoot/power-platform/copilot-studio/lifecycle-management/agents-solution-mapping), 2026-03-10). How MCP connections get remapped on import is **NOT CONFIRMED**.
 
 **Does NOT travel. You must set it up again after import:**
+
 - the connections behind connection references;
 - manual authentication settings;
 - Application Insights settings;
@@ -221,6 +227,7 @@ Sources:
 - sharing.
 
 **Other gaps:**
+
 - Comments on topics are not exported.
 - The agent icon and channel details may come over empty.
 - A topic with a "." in its name blocks export.
@@ -231,10 +238,12 @@ Sources:
 ### 5.2 The Power Platform CLI (`pac`)
 
 **Install:** [CLI introduction](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction) (2026-08-04)
+
 - Three ways: the VS Code extension, the .NET tool (Windows, Linux, macOS) or the Windows MSI.
 - `pac data` and `pac package deploy` are **Windows only**, and not in the .NET tool install, even on Windows. So a bash setup script **cannot** load sample data with `pac data`.
 
 **Sign in:** [pac auth](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/auth) (2026-10-25)
+
 - Interactive by default.
 - `--deviceCode` for Codespaces or WSL.
 - Service principal with secret or certificate.
@@ -242,6 +251,7 @@ Sources:
 - `--managedIdentity`.
 
 **Solutions:** [pac solution](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/solution) (2026-10-25)
+
 - The main commands are `export`, `import`, `unpack`, `pack`, `clone`, `sync`, `create-settings`, `check` and `publish`.
 - `import` takes `--settings-file` (connection references and environment variables) and `--publish-changes`.
 - **Two source formats:**
@@ -253,10 +263,12 @@ Sources:
   [Connection references and environment variables](https://learn.microsoft.com/en-us/power-platform/alm/conn-ref-env-variables-build-tools) (2021-08-20, old page, still linked)
 
 **Agents:** [pac copilot](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/copilot) (2026-10-25)
+
 - A full local round trip: `init`, `clone`, `pull`, `push` and `pack`. `pack` works offline and builds a solution zip.
 - Also `list`, `create` (from a template), `extract-template`, `publish`, `status`, `delete` and `mcp --run`.
 
 **Environments:**
+
 - `pac env list | select | who | list-settings | update-settings`.
   [pac env](https://learn.microsoft.com/en-us/power-platform/developer/cli/reference/env) (2026-10-25)
 - `pac admin create | reset | delete | set-governance-config` (turns Managed Environments on), plus `create-service-principal` and `assign-user`.
@@ -523,6 +535,7 @@ Source: [Extend Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microso
 | PL-600 | Power Platform Solution Architect | **Retired** 30 Jun 2026 | [Page](https://learn.microsoft.com/en-us/credentials/certifications/power-platform-solution-architect-expert/) |
 
 **NOT CONFIRMED:**
+
 - AB-100 domain weights.
 - The full list of Copilot Studio Applied Skills. "Create agents in Microsoft Copilot Studio" and APL-6000 "Enhance agents with autonomous capabilities" were seen in search results only.
 

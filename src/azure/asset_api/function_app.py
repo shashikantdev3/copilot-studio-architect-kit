@@ -11,11 +11,16 @@ Copilot Studio calls this through the custom connector in src/connectors/.
 from __future__ import annotations
 
 import json
-from datetime import date, datetime, timezone
+from datetime import UTC, date, datetime
 
 import azure.functions as func
-
-from assets import assets_for_owner, find_asset, is_valid_tag, load_assets, normalise_tag
+from assets import (
+    assets_for_owner,
+    find_asset,
+    is_valid_tag,
+    load_assets,
+    normalise_tag,
+)
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 ASSETS = load_assets()
@@ -26,7 +31,7 @@ def _json(body: object, status: int = 200) -> func.HttpResponse:
 
 
 def _today() -> date:
-    return datetime.now(timezone.utc).date()
+    return datetime.now(UTC).date()
 
 
 @app.route(route="health", methods=["GET"], auth_level=func.AuthLevel.ANONYMOUS)

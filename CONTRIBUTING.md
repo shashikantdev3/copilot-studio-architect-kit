@@ -55,9 +55,11 @@ Follow [module 00](modules/00-setup/README.md): import the solutions into **your
 ## 4. Build your change
 
 **Work in the FernhollowAgents (or FernhollowCore) solution:**
+
 - In Copilot Studio, open **Solutions** and create or edit components **inside the solution**. Components created outside it will not be exported.
 
 **Follow the reference design rules:**
+
 - **No hard-coded values:**
   - No URL, limit, email or ID hard-coded in a topic or flow.
   - Use an environment variable with the `fhw_` prefix.
@@ -72,6 +74,7 @@ Follow [module 00](modules/00-setup/README.md): import the solutions into **your
 ## 5. Export your work as readable source
 
 **Unpacked source only:**
+
 - Reviewers read your solution as unpacked source, not as a `.zip`.
 - `.zip` files are git-ignored. Never commit one.
 
@@ -86,6 +89,7 @@ git diff --stat
 ```
 
 **Clean the diff before you commit:**
+
 - **Keep** the files your change touched:
   - new or changed `botcomponents/.../data` YAML;
   - flows under `Workflows/`;
@@ -111,6 +115,7 @@ If you do not have `pac` locally, CI packs the solutions for you on the PR.
 ## 7. Show it works (evidence)
 
 Every PR that changes the agent needs evidence. Attach at least one of these to the PR:
+
 - screenshots of the test pane answering the challenge's "done when" questions;
 - an evaluation run recorded with [eval/results/run-template.md](eval/results/run-template.md);
 - for Azure changes: the output of the smoke test or `azd up`.
@@ -147,6 +152,7 @@ Every PR that changes the agent needs evidence. Attach at least one of these to 
 ## How reviews work
 
 **The review:**
+
 - The maintainer reviews with [docs/maintainers/REVIEWING.md](docs/maintainers/REVIEWING.md), so you can read the checklist in advance.
 - Expect questions like in a real design review: why this option, what it costs, what could go wrong.
 - Comments marked **must fix** block the merge.

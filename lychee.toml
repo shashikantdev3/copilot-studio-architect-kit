@@ -1,11 +1,13 @@
 # Link check settings used by CI.
 max_retries = 3
 timeout = 30
-accept = [200, 206, 429]
+accept = ["200", "206", "429"]
+# Literal strings (single quotes) so the regex backslashes are valid TOML.
 exclude = [
-  "^https://github.com/<you>",
-  "crm\.dynamics\.com",
-  "^https://shashikantdev3.github.io",
-  "localhost",
-  "^https://www.microsoft.com/en-us/copilot/pricing"
+  '^https://github\.com/<you>',
+  'crm\.dynamics\.com',
+  '^https://shashikantdev3\.github\.io',
+  'localhost',
+  '/\.\.\.$', # placeholder links in modules/_template
+  '^https://www\.microsoft\.com/en-us/copilot/pricing',
 ]

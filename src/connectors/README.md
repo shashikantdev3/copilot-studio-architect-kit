@@ -14,6 +14,7 @@ The files use the format of the Power Platform connector CLI (`paconn`) and of t
 | `apiProperties.json` | The connection parameters (the function key) and display settings. |
 
 The `host` value is a placeholder:
+
 - module 04 replaces it with your Function host from `azd env get-values`;
 - the function key is entered when you create the connection, so it is never stored in the repo.
 

@@ -38,9 +38,12 @@ EM_DASH = chr(0x2014)
 
 def text_files(base: Path):
     for path in base.rglob("*"):
-        if path.is_file() and not (set(path.relative_to(ROOT).parts) & SKIP_DIRS):
-            if path.suffix.lower() in TEXT_SUFFIXES:
-                yield path
+        if (
+            path.is_file()
+            and not (set(path.relative_to(ROOT).parts) & SKIP_DIRS)
+            and path.suffix.lower() in TEXT_SUFFIXES
+        ):
+            yield path
 
 
 def read(path: Path) -> str:
@@ -90,9 +93,9 @@ def check_labels() -> list[str]:
     for challenges in sorted((ROOT / "modules").glob("*/CHALLENGES.md")):
         if challenges.parent.name.startswith("_"):
             continue
-        found = blocks(read(challenges), re.compile(r"^###\s+C\d{2}\.\d+"))
+        found = blocks(read(challenges), re.compile(r"^##\s+C\d{2}\.\d+"))
         if not found:
-            errors.append(f"{rel(challenges)}: no challenges found (headings must look like '### C02.1 Title')")
+            errors.append(f"{rel(challenges)}: no challenges found (headings must look like '## C02.1 Title')")
         for title, body in found:
             name = title.strip("# ")
             if not cost_labels_in(body) & COST_LABELS:

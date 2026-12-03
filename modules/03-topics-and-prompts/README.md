@@ -5,6 +5,7 @@
 | `trial` | 3 h | AB-620 | 2 |
 
 **What you will be able to do:**
+
 - build a topic that collects information step by step, with variables and conditions;
 - use Power Fx for small calculations and checks in a topic;
 - write a prompt (the prompt tool) that turns free text into clean, structured output;
@@ -15,6 +16,7 @@
 ## 1. The idea in plain words
 
 **Why topics:**
+
 - Some conversations must always go the same way. To raise an IT request, Fernhollow needs:
   - a category;
   - a short description;
@@ -23,6 +25,7 @@
 - If you leave that to the model, it will sometimes forget a field. A **topic** is a small, fixed conversation path that asks the questions in order and keeps the answers in **variables**.
 
 **Why prompts:**
+
 - Users write messy text: "tablet dead again since tuesday, FHW 104233, need it for the Coast site tomorrow". A **prompt** is a reusable instruction to a model, with inputs and outputs.
 - It can turn that text into tidy fields: category, asset tag, urgency and a one-line summary.
 - Topics then use those fields.
@@ -44,10 +47,12 @@
 ### Topics with generative orchestration
 
 **Choosing a topic:**
+
 - The planner picks a topic by its **description**, not only by trigger phrases.
 - Write the description as "Use this topic when ...". Say when **not** to use it.
 
 **Filling inputs:**
+
 - Topic **inputs** can be filled by the planner from what the user already said. "My tablet FHW-104233 is broken" can fill the asset tag without asking again.
 - Give each input a clear description.
 
@@ -76,6 +81,7 @@
 ### Content moderation
 
 Moderation can be set at three levels:
+
 - per agent;
 - per generative answers node;
 - per prompt.
@@ -125,6 +131,7 @@ flowchart TB
 6. End with a summary message that repeats all fields, and ask the user to confirm.
 
 **Verify:**
+
 - "My tablet FHW-104233 does not charge, I need it today" fills Category, AssetTag and Urgency without asking.
 - The topic asks only for what is missing.
 
@@ -136,6 +143,7 @@ flowchart TB
 2. If it does not match, explain the format and ask again, at most twice.
 
 **Verify:**
+
 - "FHW-12" is rejected with a helpful message.
 - "FHW-104233" is accepted.
 
@@ -159,6 +167,7 @@ flowchart TB
    6. "asset 99" (bad tag)
 
 **Verify:**
+
 - All six outputs are valid JSON.
 - `asset_tag` is `FHW-104233` for input 1, and `null` for inputs 2, 3 and 6.
 - Input 4 is marked as not a request: decide how, and say so in the prompt.
@@ -180,6 +189,7 @@ flowchart TB
 Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#5-export-your-work-as-readable-source)). Find your new topic folder and the prompt component in `git diff`.
 
 **Verify:**
+
 - The topic YAML shows your inputs, conditions and Power Fx.
 - No environment URL or ID appears in the diff (`python scripts/check_repo.py env-urls`).
 

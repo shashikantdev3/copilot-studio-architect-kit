@@ -33,6 +33,7 @@ How to review learners' PRs: consistently, kindly, and like a real architecture 
 | 12 | Plain English, no em dashes, new terms in the glossary | Read the Markdown | Suggestion |
 
 **Check the riskiest part yourself:**
+
 - If the PR adds a connector, an MCP server or an autonomous trigger, import the PR's solution into your own environment and try it.
 - Record that in [verification.md](../verification.md) if it proves something new.
 
@@ -49,6 +50,7 @@ How to review learners' PRs: consistently, kindly, and like a real architecture 
 | **praise** | Name what is good, specifically. At least one per review. |
 
 **How to write comments:**
+
 - **Be kind and specific.** "This tool uses maker credentials, so any user gets your Dataverse access. Switch to end-user, or explain in the PR why it is safe" is better than "security issue".
 - **Review the work, not the person.** Ask "what happens if..." questions that an interviewer would ask.
 - **Approve or request changes.** Do not leave a PR with only comments for more than a few days.
@@ -71,6 +73,7 @@ How to review learners' PRs: consistently, kindly, and like a real architecture 
 ## 5. When to say no
 
 Close the PR, kindly and with a reason, when it:
+
 - adds a dependency on a paid service without a cost label and a free or trial alternative;
 - copies content from another repo or course;
 - contains internal material from a real organization, even after a request to remove it. Also ask the author to rotate anything secret.

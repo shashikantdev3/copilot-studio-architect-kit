@@ -39,6 +39,7 @@ This is the cost model for running Fernhollow Help in production. It is written 
 | **Credits per month** | **about 22,000** |
 
 **Cost options:**
+
 - **One prepaid pack** (25,000 credits, 200 USD per month) covers it with some headroom. Unused credits do not roll over.
 - **Pay-as-you-go:** you pay for credits used. The price per credit was **not confirmed** on the official page, so this model does not quote it.
 - **Above 125% of prepaid capacity**, agents are blocked unless pay-as-you-go is linked. Recommendation: one pack plus a pay-as-you-go billing policy as overflow, with a per-agent monthly limit.

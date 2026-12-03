@@ -26,10 +26,12 @@ There are three ways to build this agent:
 ## Decision
 
 Use a **Copilot Studio agent** for Fernhollow Help:
+
 - most users are field staff who may not have Microsoft 365 Copilot licences;
 - it needs processes (requests, approvals) and Dataverse.
 
 The other two fit as follows:
+
 - **Declarative agent:** a small "Fernhollow policy helper" for users who do have Microsoft 365 Copilot (module 10 challenge).
 - **Pro-code:** used for heavy retrieval over technical manuals, through the sibling repo's RAG API and MCP server (module 11).
 

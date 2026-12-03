@@ -45,6 +45,7 @@ What common actions cost ([source](https://learn.microsoft.com/en-us/microsoft-c
 | Agent flow actions | 13 per 100 actions |
 
 **Good news for learners:**
+
 - Agent flow runs **from the test chat are free**.
 - Use by people with a **Microsoft 365 Copilot licence**, in employee-facing agents under their own identity, is **not charged**. Autonomous runs and computer use are still charged.
 
@@ -58,6 +59,7 @@ A worked monthly estimate for the reference solution is in [docs/architecture/co
 | `payg` | `free` plus a Microsoft Foundry model deployment and a budget alert | A few USD if you tear it down after each session. You pay per token. |
 
 **Limits and conditions:**
+
 - **Azure AI Search Free:** 50 MB, 3 indexes, one per subscription. It may be deleted when inactive.
 - **Azure free account:** 200 USD credit for 30 days. Free-trial subscriptions cannot get model quota increases, so plan on pay-as-you-go for model work.
 - **Teardown:** always run `azd down --force --purge` when you finish.
@@ -80,6 +82,7 @@ The full table, with sources, is in [docs/research-notes.md, section 4](docs/res
 ## 6. Things we could not confirm
 
 These are listed as **NOT CONFIRMED** in the research notes:
+
 - how long the first Copilot Studio trial lasts;
 - whether the HTTP connector is premium;
 - the exact admin roles that can allocate Copilot Credits.

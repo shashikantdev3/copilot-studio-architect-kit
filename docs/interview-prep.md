@@ -1,6 +1,7 @@
 # Interview prep
 
 Practice for AI engineer and AI architect interviews on Copilot Studio and Power Platform. There are two parts:
+
 - **60-second cards:** explain one concept quickly and correctly.
 - **System design scenarios:** a whiteboard problem with a model answer.
 
@@ -11,10 +12,12 @@ The model answers are one good answer, not the only one. Say your assumptions ou
 ### Generative vs classic orchestration
 
 **Classic orchestration:**
+
 - matches the user's words to trigger phrases on topics;
 - cheap and predictable, but brittle.
 
 **Generative orchestration:**
+
 - lets a planner choose topics, tools, knowledge and other agents from their descriptions;
 - handles new wordings;
 - needed for MCP, event triggers and multi-agent work.
@@ -26,10 +29,12 @@ The architect's job is to write precise descriptions and keep fixed processes in
 **How it works:** split documents into chunks and index them. For each question, retrieve the best chunks. The model answers only from those chunks, with citations.
 
 **Why:**
+
 - answers stay current without retraining;
 - answers can be checked.
 
 **Risks:**
+
 - stale or over-shared content;
 - invented answers when nothing relevant is found.
 
@@ -46,6 +51,7 @@ Together they make one package deployable to dev, test and prod without edits.
 ### Managed Environments
 
 **What it is:** a governance feature set for environments:
+
 - sharing limits;
 - solution checker enforcement;
 - pipelines;
@@ -59,6 +65,7 @@ Together they make one package deployable to dev, test and prod without edits.
 **What MCP is:** the Model Context Protocol lets a server offer tools and resources to agents.
 
 **In Copilot Studio:**
+
 - you add an MCP server with a wizard or a custom connector;
 - only Streamable HTTP is supported;
 - auth is none, API key or OAuth;
@@ -70,6 +77,7 @@ Together they make one package deployable to dev, test and prod without edits.
 ### Copilot Credits
 
 Copilot Studio usage is billed in credits:
+
 - a classic answer is 1;
 - a generative answer is 2;
 - a tool action is 5;
@@ -78,6 +86,7 @@ Copilot Studio usage is billed in credits:
 **Ways to pay:** prepaid packs or pay-as-you-go through Azure.
 
 **Free cases:**
+
 - Microsoft 365 Copilot users' employee-facing use is not charged;
 - test-chat flow runs are free.
 
@@ -90,6 +99,7 @@ Use per-agent limits and measure credits per conversation.
 **Ask:** "Design an agent for IT, HR and procurement questions and requests for 1,800 employees, most of them field workers in Teams."
 
 **Model answer outline:**
+
 1. **Clarify:**
    - channels;
    - licences users already have;
@@ -122,6 +132,7 @@ Use per-agent limits and measure credits per conversation.
 ### Scenario 2: "Should we build this in Copilot Studio or pro-code?"
 
 **Model answer outline:** compare on:
+
 - users and channels;
 - licences;
 - process vs reasoning needs;
@@ -135,6 +146,7 @@ Use per-agent limits and measure credits per conversation.
 ### Scenario 3: Governing 200 makers
 
 **Model answer outline:**
+
 - **Environments:** environment routing to managed developer environments, and a shared sandbox per team.
 - **Data policies:** tenant and environment data policies, plus advanced connector policies for MCP once GA.
 - **Licences:** planned before Managed Environments are turned on.
@@ -146,6 +158,7 @@ Use per-agent limits and measure credits per conversation.
 ### Scenario 4: An autonomous agent that processes incoming purchase requests
 
 **Model answer outline:**
+
 - **Trigger:** an event trigger that runs with maker credentials, so scope them tightly.
 - **Billing:** each event is billed, so filter events before they reach the agent.
 - **Human in the loop:** multi-stage approvals for amounts above the limit. Read the limits from environment variables.

@@ -109,7 +109,8 @@ def main() -> int:
         print("AZURE_SEARCH_ENDPOINT is not set. Run azd provision first.", file=sys.stderr)
         return 1
 
-    from azure.identity import AzureDeveloperCliCredential  # imported late so --dry-run needs no packages
+    # Imported late so --dry-run needs no packages.
+    from azure.identity import AzureDeveloperCliCredential
 
     token = AzureDeveloperCliCredential().get_token("https://search.azure.com/.default").token
     base = endpoint.rstrip("/")

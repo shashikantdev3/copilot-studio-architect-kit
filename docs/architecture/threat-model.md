@@ -27,6 +27,7 @@ flowchart LR
 ```
 
 The key idea: **anything the model reads can carry instructions**. That includes:
+
 - user messages;
 - knowledge files;
 - tool results;

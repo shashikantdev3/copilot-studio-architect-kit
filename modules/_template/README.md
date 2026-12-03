@@ -5,6 +5,7 @@
 | `trial` | 3 h | AB-620 | 2 |
 
 **What you will be able to do:**
+
 - outcome 1;
 - outcome 2;
 - outcome 3.
@@ -18,6 +19,7 @@ Explain the concept to someone smart who has never used Copilot Studio. Use a Fe
 ## 2. Architect depth
 
 What an architect must know:
+
 - the options;
 - limits (with numbers and sources);
 - cost;

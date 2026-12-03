@@ -9,6 +9,7 @@
 The agent answers from about six policy documents today. More will come later, including large technical manuals.
 
 **Constraints:**
+
 - the course must work for learners who have no SharePoint site they control;
 - answers must cite sources;
 - policies must respect who may read them.

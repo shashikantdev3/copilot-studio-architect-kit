@@ -7,20 +7,21 @@ Challenges are open-ended features that learners build in their fork. They live 
 1. Pick the next free ID in that module: `C<module>.<n>`, for example `C02.4`. Never reuse an ID.
 2. Copy this block to the end of the file:
 
-```markdown
-### C02.4 Short title in plain words
+   ```markdown
+   ## C02.4 Short title in plain words
 
-- **Cost:** `trial`
-- **Difficulty:** starter
+   - **Cost:** `trial`
+   - **Difficulty:** starter
 
-What to build, in two or three sentences. Say what the learner will learn, not how to click.
+   What to build, in two or three sentences. Say what the learner will learn, not how to click.
 
-**Done when:**
-- a measurable result, for example "the agent answers Q01 to Q05 with a citation to the SharePoint page"
-- evidence in the PR (screenshots or an eval run)
+   **Done when:**
 
-**Hints:** one or two links to learn.microsoft.com.
-```
+   - a measurable result, for example "the agent answers Q01 to Q05 with a citation to the SharePoint page"
+   - evidence in the PR (screenshots or an eval run)
+
+   **Hints:** one or two links to learn.microsoft.com.
+   ```
 
 3. Use only these values:
    - **Cost:** one or more of `free-tier`, `trial`, `payg`, `needs-licence`, `needs-admin`.

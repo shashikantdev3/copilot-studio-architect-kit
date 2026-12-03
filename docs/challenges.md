@@ -3,6 +3,7 @@
 Every module ends with open-ended challenges. You build one in your fork and send it back as a pull request.
 
 **How it works:**
+
 1. Pick a challenge from the tables below.
 2. Open a **Claim a challenge** issue.
 3. Build it in your fork.

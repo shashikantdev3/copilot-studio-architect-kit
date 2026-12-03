@@ -37,7 +37,10 @@ This page says what has been **proven**, how, and when. It also lists what still
 
 The workflow [proof.yml](../.github/workflows/proof.yml) signs in with OpenID Connect, so no passwords or secrets are stored in GitHub. You can also skip it and do part C by hand from your laptop.
 
-**Power Platform** (`needs-admin` for steps 1 and 2):
+### Power Platform
+
+`needs-admin` for steps 1 and 2.
+
 1. **App registration:**
    - In Entra ID, register an app, for example `fernhollow-kit-proof`.
    - Add a **federated credential**: GitHub Actions, this repo, entity type **Environment**, name `proof`.
@@ -48,11 +51,12 @@ The workflow [proof.yml](../.github/workflows/proof.yml) signs in with OpenID Co
    - Create a GitHub environment named `proof` (Settings, Environments) and add yourself as a required reviewer.
    - Add these environment **variables** (not secrets): `PP_ENVIRONMENT_URL`, `PP_APP_ID`, `PP_TENANT_ID`.
 
-**Azure:**
-4. **App registration and role:**
+### Azure
+
+1. **App registration and role:**
    - Use the same or a second app registration, with a federated credential for the `proof` environment.
    - Give it **Contributor** and **Role Based Access Control Administrator** on the subscription, or on a dedicated subscription. The template creates role assignments.
-5. **GitHub variables:** add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `AZURE_LOCATION` (for example `swedencentral`) to the `proof` environment.
+2. **GitHub variables:** add `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID` and `AZURE_LOCATION` (for example `swedencentral`) to the `proof` environment.
 
 Not confirmed yet: whether `pac auth create --githubFederated` works end to end with this setup (item 22).
 
@@ -60,7 +64,7 @@ Not confirmed yet: whether `pac auth create --githubFederated` works end to end 
 
 Do these in order. After each step, write the result in part D. If a step fails, copy the exact error into part D, then go on to the next independent step.
 
-**Before you start**
+### Before you start
 
 - [ ] **C0.1 Push and check CI.** Push the repo and wait for the **CI** workflow. Items 6 to 9 must be green first: the solutions must pack and Bicep must build. If a solution does not pack, fix it before you try to import.
 - [ ] **C0.2 Pick an environment.** Pick a managed developer environment or a sandbox. Never production. Note its type.
@@ -68,7 +72,7 @@ Do these in order. After each step, write the result in part D. If a step fails,
   - .NET SDK and `pac` (`dotnet tool install --global Microsoft.PowerApps.CLI.Tool`);
   - `azd`, which brings Bicep.
 
-**Power Platform**
+### Power Platform
 
 - [ ] **C1 Import.** Run `./scripts/setup.ps1 -EnvironmentUrl <url>`.
   - **Record:** did Core import? Did Agents import? Did `pac copilot publish` work? (items 10, 11, 13)
@@ -101,7 +105,7 @@ Do these in order. After each step, write the result in part D. If a step fails,
   - **Record** what remained (item 14).
   - Then run setup again, so the environment is ready for module work.
 
-**Azure**
+### Azure
 
 - [ ] **C8 Deploy the free profile.**
   - Run:
@@ -139,7 +143,7 @@ Do these in order. After each step, write the result in part D. If a step fails,
   - **Record** the model deployment and the budget. Then run `azd down --force --purge`. (item 19)
 - [ ] **C13 Optional: proof workflow.** If part B is set up, run the **Real environment proof** workflow and record the run link. (item 22)
 
-**After the session**
+### After the session
 
 - [ ] **C14 Update this page.** Update part A, with each row's status, date, commit and evidence link, and the README badge "Real environment proof" (`not yet run` → the date).
 

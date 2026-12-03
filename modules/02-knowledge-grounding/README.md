@@ -5,6 +5,7 @@
 | `trial` | 3 h | AB-620, APL-6006 | 2 |
 
 **What you will be able to do:**
+
 - explain retrieval-augmented generation (RAG) in plain words, and what Copilot Studio does for you;
 - choose a knowledge source (files, SharePoint, Dataverse, websites, Azure AI Search), and defend the choice;
 - measure answer quality with a test set instead of guessing;
@@ -17,11 +18,13 @@
 A language model knows a lot about the world, but nothing about Fernhollow's leave policy. You could paste the whole policy into every question, but that is slow, expensive, and it stops working when you have hundreds of documents.
 
 **Retrieval-augmented generation (RAG)** does this instead:
+
 1. **Index:** split the documents into small pieces and index them, once.
 2. **Retrieve:** for each question, find the few pieces that match best.
 3. **Generate:** give only those pieces to the model, with the instruction "answer from these, and say where it came from".
 
 Copilot Studio does all three steps for you when you add **knowledge**. Your job as an architect is to:
+
 - choose the right source;
 - keep it correct and permissioned;
 - prove that the answers are good.
@@ -105,6 +108,7 @@ flowchart LR
 3. Score each question with the rubric in [eval/README.md](../../eval/README.md): the fact, the citation, and no invention.
 
 **Verify:**
+
 - Your results file has a score per category.
 - If policy questions are below 85%, look at the failures in Task 3.
 
@@ -113,6 +117,7 @@ flowchart LR
 **Cost:** `trial` · **Time:** 20 min
 
 For each failed question, open the activity map and decide which kind of failure it is:
+
 - **Retrieval failure:** the right passage was not found. Fix the description, the document headings, or split the document.
 - **Generation failure:** the passage was found, but the answer was wrong or incomplete. Fix the instructions, or the wording of the document.
 - **Routing failure:** the planner did not use knowledge at all. Fix the descriptions.
@@ -137,6 +142,7 @@ For each failed question, open the activity map and decide which kind of failure
 2. Ask three questions answered on that page, and one that is not.
 
 **Verify:**
+
 - You can list two ways website knowledge differs from files in control, freshness and risk.
 - Add them to your results file.
 
@@ -149,6 +155,7 @@ For each failed question, open the activity map and decide which kind of failure
 3. Look at `git diff`. Find how knowledge sources and their descriptions are stored. This tells you how a reviewer will see your knowledge changes.
 
 **Verify:**
+
 - You found the component folders for the knowledge sources.
 - **If uploaded files do not appear as components, note it.** This is a known gap to confirm (see [verification.md](../../docs/verification.md)), and a good issue to open.
 
