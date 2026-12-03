@@ -1,0 +1,14 @@
+<environmentvariabledefinition schemaname="fhw_ProcurementApprovers">
+  <defaultvalue>set-in-deployment-settings@example.invalid</defaultvalue>
+  <description default="Email address of the user or mail-enabled group that approves Procurement requests above fhw_ApprovalLimitEur (module 06). Set it in the deployment settings file for each environment.">
+    <label description="Email address of the user or mail-enabled group that approves Procurement requests above fhw_ApprovalLimitEur (module 06). Set it in the deployment settings file for each environment." languagecode="1033" />
+  </description>
+  <displayname default="Procurement approvers">
+    <label description="Procurement approvers" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

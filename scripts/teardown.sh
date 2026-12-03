@@ -39,7 +39,7 @@ done
 cat <<'NOTE'
 
 Check in the maker portal (https://make.powerapps.com > Solutions > Default solution) for anything left with the fhw_ prefix:
-  - environment variables fhw_ApprovalLimitEur and fhw_AssetApiBaseUrl
+  - environment variables fhw_ApprovalLimitEur, fhw_AssetApiBaseUrl and fhw_ProcurementApprovers
   - knowledge files you uploaded (they are deleted with the agent)
 Delete them by hand if they remain, or reset the developer environment.
 

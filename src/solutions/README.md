@@ -4,7 +4,7 @@ Two Power Platform solutions, kept as **unpacked source** (the classic format th
 
 | Solution | Holds | Import order |
 |---|---|---|
-| [FernhollowCore](FernhollowCore/) | Publisher `Fernhollow` (prefix `fhw`), environment variables. Tables and roles arrive in module 05. | 1 |
+| [FernhollowCore](FernhollowCore/) | Publisher `Fernhollow` (prefix `fhw`), 3 environment variables. Tables and roles are built in module 05 and join from a real export (challenge C05.1). | 1 |
 | [FernhollowAgents](FernhollowAgents/) | The **Fernhollow Help** agent: instructions, conversation starters, topics (Conversation Start, Greeting, Escalate) | 2 |
 
 [deployment-settings.template.json](deployment-settings.template.json) sets environment variables and connection references at import time. The setup script copies it to `deployment-settings.json` (git-ignored) so you can fill in your own values.

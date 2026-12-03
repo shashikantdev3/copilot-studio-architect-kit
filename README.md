@@ -101,8 +101,8 @@ Challenges also have a **Level**: `architect`, `senior` or `principal`. See [Rol
 | 02 | [Knowledge grounding and RAG](modules/02-knowledge-grounding/README.md) | files, websites, SharePoint, Dataverse, Azure AI Search, RAG concepts | `trial` | 3 h | AB-620, APL-6006 |
 | 03 | [Topics, variables and prompt engineering](modules/03-topics-and-prompts/README.md) | topics, Power Fx, prompt tool, content moderation | `trial` | 3 h | AB-620 |
 | 04 | [Tools](modules/04-tools/README.md) | connectors, agent flows, REST API tool, custom connector to an Azure Function | `needs-licence` | 4 h | AB-620, AB-410 |
-| 05 | Dataverse data model and security | tables, relationships, security roles | `needs-licence` | 3 h | AB-410 |
-| 06 | Automation and human in the loop | approvals, autonomous agents, event triggers | `needs-licence` | 4 h | AB-620 |
+| 05 | [Dataverse data model and security](modules/05-dataverse-and-security/README.md) | tables, relationships, security roles, column security, Dataverse knowledge | `trial` `needs-licence` | 3 h | AB-410, AB-620 |
+| 06 | [Automation and human in the loop](modules/06-automation-and-human-in-the-loop/README.md) | approvals, request for information, autonomous agents, event triggers | `trial` `needs-licence` | 4 h | AB-620 |
 | 07 | MCP tools in Copilot Studio | MCP servers, Streamable HTTP, auth, governance | `needs-licence` | 3 h | AB-620 |
 | 08 | Multi-agent | child agents, connected agents, A2A, Foundry agents | `needs-licence` | 4 h | AB-620, AB-100 |
 | 09 | Identity | Entra ID, authentication options, end-user vs maker credentials, Entra Agent ID | `needs-licence` `needs-admin` | 3 h | AB-100 |

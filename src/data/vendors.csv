@@ -1,0 +1,15 @@
+Vendor code,Category,Approved,Safety-critical items
+V-001,IT hardware,Yes,No
+V-002,IT hardware,Yes,No
+V-003,Mobile phones and plans,Yes,No
+V-004,Hand tools,Yes,No
+V-005,Torque and tensioning tools,Yes,Yes
+V-006,Lifting gear,Yes,Yes
+V-007,Turbine spare parts,Yes,Yes
+V-008,Office supplies,Yes,No
+V-009,Workwear,Yes,No
+V-010,Training courses,Yes,No
+V-011,Hand tools,No,No
+V-012,Fall-protection equipment,Yes,Yes
+V-013,Turbine spare parts,No,Yes
+V-014,Fall-protection equipment,No,Yes
