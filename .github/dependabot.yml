@@ -1,0 +1,28 @@
+# Dependabot version updates. Security alerts are set in the repo settings.
+# Power Platform solution files are not covered: Dependabot has no ecosystem for them.
+# The Python version CI tests with is set in the workflows and is not changed here.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    labels: [dependencies, ci]
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # requirements-docs.txt (root), scripts/requirements-azure.txt,
+  # src/azure/asset_api/requirements.txt
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /scripts
+      - /src/azure/asset_api
+    schedule:
+      interval: monthly
+    labels: [dependencies]
+    groups:
+      pip-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
