@@ -1,0 +1,22 @@
+Email,Job title,Device role,Region,Line manager email,Security role
+victor.lund@fernhollow.example,Managing Director,Office staff,Central,,Fernhollow Employee
+aino.virtanen@fernhollow.example,Field Technician,Field technician,North,petra.novak@fernhollow.example,Fernhollow Employee
+petra.novak@fernhollow.example,Site Lead,Site lead,North,erik.sandberg@fernhollow.example,Fernhollow Employee
+erik.sandberg@fernhollow.example,Regional Director,Office staff,North,victor.lund@fernhollow.example,Fernhollow Employee
+daniel.kowal@fernhollow.example,Field Technician,Field technician,Central,sofia.brandt@fernhollow.example,Fernhollow Employee
+sofia.brandt@fernhollow.example,Site Lead,Site lead,Central,grace.achieng@fernhollow.example,Fernhollow Employee
+grace.achieng@fernhollow.example,Regional Director,Office staff,Central,victor.lund@fernhollow.example,Fernhollow Employee
+noor.haddad@fernhollow.example,Field Technician,Field technician,Coast,ines.carvalho@fernhollow.example,Fernhollow Employee
+ines.carvalho@fernhollow.example,Site Lead,Site lead,Coast,hugo.martins@fernhollow.example,Fernhollow Employee
+hugo.martins@fernhollow.example,Regional Director,Office staff,Coast,victor.lund@fernhollow.example,Fernhollow Employee
+joao.pires@fernhollow.example,Field Technician,Field technician,South,tomas.lindqvist@fernhollow.example,Fernhollow Employee
+tomas.lindqvist@fernhollow.example,Site Lead,Site lead,South,elena.rossi@fernhollow.example,Fernhollow Employee
+elena.rossi@fernhollow.example,Regional Director,Office staff,South,victor.lund@fernhollow.example,Fernhollow Employee
+clara.jensen@fernhollow.example,Finance Director,Office staff,Central,victor.lund@fernhollow.example,Fernhollow Employee
+malik.osei@fernhollow.example,Finance Analyst,Office staff,Central,clara.jensen@fernhollow.example,Fernhollow Employee
+ravi.menon@fernhollow.example,Head of Procurement,Office staff,Central,clara.jensen@fernhollow.example,Fernhollow Procurement
+lucy.hart@fernhollow.example,Procurement Officer,Office staff,Central,ravi.menon@fernhollow.example,Fernhollow Procurement
+omar.rahal@fernhollow.example,IT Service Desk Lead,Office staff,Central,clara.jensen@fernhollow.example,Fernhollow Service Desk
+mei.tanaka@fernhollow.example,IT Service Desk Analyst,Office staff,Central,omar.rahal@fernhollow.example,Fernhollow Service Desk
+jonas.weber@fernhollow.example,IT Security Lead,Office staff,Central,clara.jensen@fernhollow.example,Fernhollow Employee
+anna.schmidt@fernhollow.example,HR Advisor,Office staff,Central,clara.jensen@fernhollow.example,Fernhollow Employee

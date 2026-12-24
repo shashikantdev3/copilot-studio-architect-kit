@@ -1,6 +1,6 @@
 # Fernhollow Wind Services: IT Devices and Access Policy
 
-**Policy owner:** IT. **Version:** 4.0. **Effective:** 1 February 2026. **Applies to:** all employees and contractors.
+**Policy owner:** IT. **Version:** 4.1. **Effective:** 1 December 2026. **Applies to:** all employees and contractors.
 
 > Fictional company and policy, written for training.
 
@@ -41,4 +41,18 @@
 ## 6. Service desk hours
 
 - Monday to Friday, 07:00 to 19:00.
-- Outside these hours, only lost or stolen devices and work-order system outages are handled, through the on-call number.
+- Outside these hours, only lost or stolen devices and work-order system outages are handled, through the on-call number, extension **2199**.
+
+## 7. Replacing a device
+
+| Device | Standard price (EUR, without VAT, delivery included) | Approved vendors |
+|---|---|---|
+| Laptop | 1,350 | V-001, V-002 |
+| Rugged tablet | 900 | V-001, V-002 |
+| Work phone | 450 | V-003 |
+
+- You can get a replacement when the device has passed its **replacement cycle**, is **lost or stolen**, or is **broken and out of warranty** and the repair costs more than half the standard price.
+- Raise an **IT request** with the asset tag. The IT service desk checks the device. Then a **Procurement request** for the new device is raised in your name.
+- The purchase follows the approval limits in the purchasing policy. At the standard prices, a phone needs your **line manager** only. A laptop or a tablet needs your **line manager, then Procurement**.
+- Use a loan tablet while you wait.
+- A device that is not on this list needs a reason from your line manager.

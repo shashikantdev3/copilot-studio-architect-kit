@@ -1,6 +1,6 @@
 # Fernhollow Wind Services: Overtime and Call-out Policy
 
-**Policy owner:** HR. **Version:** 2.4. **Effective:** 1 April 2026. **Applies to:** field technicians and site leads.
+**Policy owner:** HR. **Version:** 2.5. **Effective:** 1 December 2026. **Applies to:** field technicians and site leads.
 
 > Fictional company and policy, written for training. Not legal or HR advice.
 
@@ -31,4 +31,4 @@
 
 ## 5. Claiming
 
-- Claim overtime and call-outs in the HR portal within **30 days**. Late claims need regional manager approval.
+- Claim overtime and call-outs in the HR portal within **30 days**. Late claims need approval from the Regional Director.

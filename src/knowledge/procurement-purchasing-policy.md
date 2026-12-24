@@ -1,6 +1,6 @@
 # Fernhollow Wind Services: Purchasing Policy
 
-**Policy owner:** Procurement. **Version:** 5.2. **Effective:** 1 March 2026. **Applies to:** all employees who buy goods or services for Fernhollow.
+**Policy owner:** Procurement. **Version:** 5.3. **Effective:** 1 December 2026. **Applies to:** all employees who buy goods or services for Fernhollow.
 
 > Fictional company and policy, written for training.
 
@@ -20,6 +20,8 @@
 
 - **Do not split** a purchase into smaller orders to stay under a limit. Splitting is a disciplinary matter.
 - The limits apply to the total value of an order, including delivery.
+- **Nobody approves their own request.** If you are one of the approvers, your own manager takes that step. For the Managing Director, the Finance Director takes it.
+- If one person holds two steps, one approval counts for both.
 
 ## 3. Safety-critical items
 

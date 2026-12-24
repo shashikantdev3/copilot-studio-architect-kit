@@ -6,7 +6,7 @@
 
 ## Context
 
-The agent answers from about six policy documents today. More will come later, including large technical manuals.
+The agent answers from about seven policy documents today. More will come later, including large technical manuals.
 
 **Constraints:**
 

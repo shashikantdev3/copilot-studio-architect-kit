@@ -121,7 +121,7 @@ flowchart LR
 **Purchase over the approval limit (module 06):**
 
 1. The procurement agent checks the vendor (Dataverse) and the amount.
-2. Above the limit in the `fhw_ApprovalLimit` environment variable, a flow runs a multi-stage approval: line manager, then procurement.
+2. Above the limit in the `fhw_ApprovalLimitEur` environment variable, a flow asks the Procurement approvers. The full path from the policy (line manager, Procurement, Regional Director, Finance Director) is in the [data model](data-model.md#5-approvals-who-decides) and is built in challenge C06.3.
 3. The requester is told the outcome.
 
 **Asset check (module 04):**

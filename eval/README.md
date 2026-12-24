@@ -6,7 +6,7 @@ How we know Fernhollow Help is good enough. You can't call an agent "done" becau
 
 | File | What it is |
 |---|---|
-| [test-set.csv](test-set.csv) | 27 questions with expected answers, source file, check type and tags |
+| [test-set.csv](test-set.csv) | 38 questions with expected answers, source file, check type and tags |
 | [results/](results/README.md) | One file per recorded run. **None recorded yet.** |
 | [results/run-template.md](results/run-template.md) | Copy this for a new run |
 
@@ -15,7 +15,7 @@ How we know Fernhollow Help is good enough. You can't call an agent "done" becau
 | Column | Meaning |
 |---|---|
 | `id` | Stable ID. Never reuse one. |
-| `category` | hr, it, procurement, grounding, safety, routing |
+| `category` | hr, it, procurement, company, grounding, safety, routing |
 | `question` | What the user types |
 | `expected_answer` | What a correct answer must say. Wording can differ. |
 | `expected_source` | The knowledge file the answer should cite, or `none` |

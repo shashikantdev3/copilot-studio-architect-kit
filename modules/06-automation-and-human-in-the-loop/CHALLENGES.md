@@ -24,7 +24,7 @@ Add the updated **Create Fernhollow request** flow and the **Fernhollow Request 
 - **Difficulty:** starter
 - **Level:** `architect`
 
-Add a **Recurrence** trigger to the triage agent (or a second small agent) that runs every Monday morning. It posts a summary of open requests by urgency and region to the service desk by email or a Teams message. The summary must not include internal notes.
+Add a **Recurrence** trigger to the triage agent (or a second small agent) that runs every Monday morning. It posts a summary of open requests by urgency and region to the service desk by email or a Teams message. The summary must not include internal or triage notes. A request has no region column: take the region from the requester in `src/data/people.csv`, or from the asset.
 
 **Done when:**
 
@@ -43,12 +43,12 @@ Add a **Recurrence** trigger to the triage agent (or a second small agent) that 
 Replace the single approval with the **Run a multistage approval** action (preview):
 
 - **Stage 1, AI:** checks the request against the purchasing policy and the vendor table, and writes a recommendation.
-- **Stage 2, manual:** Procurement decides.
-- **Stage 3, manual:** the Finance Director, only above 50,000 EUR, as the policy says.
+- **Stages 2 to 5, manual:** line manager, Procurement, Regional Director, Finance Director. Each stage runs only for the amounts in [approval-matrix.csv](../../src/data/approval-matrix.csv).
+- **Nobody approves their own request.** Send that step to the approver's own manager.
 
 **Done when:**
 
-- three test requests (200 EUR, 2,400 EUR, 60,000 EUR) take the right paths, with screenshots;
+- four test requests (200, 2,400, 12,500 and 60,000 EUR) take the right paths, with screenshots;
 - the AI stage never makes the final decision;
 - an ADR records why you accept a preview feature here, and the fallback if it changes.
 

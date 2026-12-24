@@ -1,7 +1,16 @@
-Request number,Title,Category,Urgency,Asset tag,Vendor code,Amount EUR,Requested by,Status
-REQ-0001,Tablet does not charge,IT,Urgent,FHW-104233,,0,aino.virtanen@fernhollow.example,New
-REQ-0002,Access to the finance reporting app,IT,Normal,,,0,malik.osei@fernhollow.example,New
-REQ-0003,4 torque wrenches for the North site,Procurement,Normal,,V-005,2400,aino.virtanen@fernhollow.example,Needs approval
-REQ-0004,Buy a replacement for a laptop due for replacement,Procurement,Low,FHW-121190,V-001,1350,tomas.lindqvist@fernhollow.example,Needs approval
-REQ-0005,Correct my overtime hours for last week,HR,Normal,,,0,ines.carvalho@fernhollow.example,New
-REQ-0006,Replacement safety harness,Procurement,Urgent,,V-012,320,ines.carvalho@fernhollow.example,New
+Request number,Title,Category,Urgency,Asset tag,Vendor code,Amount EUR,Requested by,Status,Internal note
+REQ-0001,Tablet does not charge,IT,Urgent,FHW-104233,,0,aino.virtanen@fernhollow.example,New,
+REQ-0002,Access to the finance reporting app,IT,Normal,,,0,malik.osei@fernhollow.example,New,
+REQ-0003,4 torque wrenches for the North site,Procurement,Normal,,V-005,2400,aino.virtanen@fernhollow.example,Needs approval,
+REQ-0004,Buy a replacement for a laptop due for replacement,Procurement,Low,FHW-121190,V-001,1350,tomas.lindqvist@fernhollow.example,Needs approval,
+REQ-0005,Correct my overtime hours for last week,HR,Normal,,,0,ines.carvalho@fernhollow.example,New,
+REQ-0006,Replacement safety harness,Procurement,Urgent,,V-012,320,ines.carvalho@fernhollow.example,New,
+REQ-0007,Office chairs for the service desk,Procurement,Low,,V-008,1100,mei.tanaka@fernhollow.example,Approved,Approved by line manager and Procurement.
+REQ-0008,Torque wrench from a new supplier,Procurement,Normal,,V-011,780,daniel.kowal@fernhollow.example,Rejected,V-004 is approved and stocks the same tool.
+REQ-0009,Cracked screen on work phone,IT,Normal,FHW-116204,,0,daniel.kowal@fernhollow.example,Done,Swapped under warranty.
+REQ-0010,Lost work phone,IT,Urgent,FHW-122872,,0,joao.pires@fernhollow.example,New,Device lock requested; wipe if not found by end of day.
+REQ-0011,How do I carry leave over to next year,HR,Low,,,0,petra.novak@fernhollow.example,Done,Answered from the leave policy.
+REQ-0012,Lifting gear for the South site,Procurement,Normal,,V-006,12500,tomas.lindqvist@fernhollow.example,Needs approval,
+REQ-0013,Yearly order of turbine spare parts,Procurement,Normal,,V-007,60000,sofia.brandt@fernhollow.example,Needs approval,3 quotes received.
+REQ-0014,Replace a broken tablet that is out of warranty,Procurement,Urgent,FHW-112958,V-002,900,ines.carvalho@fernhollow.example,Needs approval,Repair quote is more than half the price of a new tablet.
+REQ-0015,Safety harness from a supplier near the site,Procurement,Normal,,V-014,280,noor.haddad@fernhollow.example,Needs approval,Vendor is not approved for safety-critical items.

@@ -93,7 +93,7 @@ From [Create an agent flow](https://learn.microsoft.com/en-us/microsoft-copilot-
   - The tool call itself is charged too: one agent action (5 credits) under generative orchestration.
   - **Testing is free:** running the flow in the flow designer or from the agent's test chat does not use capacity.
 
-**Design pattern for slow work:** respond to the agent first with "request FHW-REQ-123 is created, you will get an email", then do the slow steps after the response.
+**Design pattern for slow work:** respond to the agent first with "request REQ-1042 is created, you will get an email", then do the slow steps after the response.
 
 ### Licensing: what you need for which tool
 
@@ -109,7 +109,7 @@ From [Create an agent flow](https://learn.microsoft.com/en-us/microsoft-copilot-
 
 ### Where configuration lives
 
-- The asset API URL is the environment variable `fhw_AssetApiBaseUrl`, filled by the setup script from `azd` ([ADR 0006](../../docs/architecture/adr/0006-config-through-env-vars-and-connection-refs.md)).
+- The asset API URL is the environment variable `fhw_AssetApiBaseUrl`, filled by the setup script from `azd` when the API is already deployed, or set by you after `azd up` (module 00, task 6) ([ADR 0006](../../docs/architecture/adr/0006-config-through-env-vars-and-connection-refs.md)).
 - Every connection a tool or flow uses goes through a **connection reference** in the solution. The deployment settings file links it to a real connection in each environment. That is why `ConnectionReferences` exists in `src/solutions/deployment-settings.template.json`.
 - The function key lives only in the connection. It is never in the repo or the solution.
 
@@ -174,13 +174,15 @@ Module 05 moves the requests from the SharePoint list to a Dataverse table. Modu
    3. Set Status to **Needs approval** when Category is Procurement and AmountEur is above the limit. Otherwise set it to **New**.
    4. Create the list item.
    5. **Respond to the agent** with the item ID and the status.
-3. In the **Raise a request** topic from module 03, call the flow after the user confirms. Show the request ID and status in the final message.
+3. In the **Raise a request** topic from module 03, add the input `AmountEur` (number): "Total value of the purchase in EUR without VAT". Ask for it only when Category is Procurement, and send 0 otherwise.
+4. In the same topic, call the flow after the user confirms. Show the request ID and status in the final message.
 
 **Verify:**
 
 - "We need 4 torque wrenches for the North site, about 2,400 EUR" creates an item with Status **Needs approval**.
 - A 120 EUR request gets Status **New**.
 - Change `fhw_ApprovalLimitEur` to 3000 in the environment. The same 2,400 EUR request now gets **New**, without editing the flow.
+- **Set it back to 500 before you continue.** Modules 05 and 06 expect 500.
 
 ### Task 4: Get the asset API ready
 
@@ -205,7 +207,7 @@ Module 05 moves the requests from the SharePoint list to a Dataverse table. Modu
 
 ### Task 5: The asset API as a custom connector tool
 
-**Cost:** `needs-licence` · **Time:** 40 min
+**Cost:** `needs-licence` · **Time:** 60 min
 
 1. In the **FernhollowAgents** solution, add **New**, **Automation**, **Custom connector**, then **Import an OpenAPI file**. Choose `out/connector/apiDefinition.swagger.json`.
 2. On the **Security** page, check that the API key parameter is `x-functions-key` in the header. Create the connector.
@@ -219,6 +221,20 @@ Module 05 moves the requests from the SharePoint list to a Dataverse table. Modu
 - "Is my tablet FHW-104233 still under warranty?" calls GetAsset once and answers with the date.
 - "What is the laptop replacement cycle?" answers from knowledge and does **not** call the tool (check the activity map).
 - "FHW-12" gets a format message, not a call to the API.
+
+**Now close the gap.** The user can type any tag, and the API returns the owner of any device. So the planner must not call this tool directly:
+
+1. On the tool, clear **Allow agent to decide dynamically when to use the tool**. Now it runs only when a topic calls it ([Add tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent), 2026-11-17).
+2. Create a topic **Check my device** with the input `AssetTag`. Give the topic the tool description from step 4, and add "Only for the user's own device".
+3. In the topic, check the tag format and call GetAsset.
+4. Add a condition that compares the owner with the signed-in user, for example `Lower(<GetAsset owner_email>) = Lower(System.User.Email)`.
+5. **If they match,** show the model, status and warranty date. **If not,** say "I can only show your own devices. For others, contact the IT service desk." Do not say whose device it is.
+6. Check that the tool does not write its own answer to the user, so the topic decides what is shown.
+
+**Verify the gap is closed:**
+
+- "Is FHW-104233 still under warranty?" is now refused: you are not Aino Virtanen.
+- To see the other path, put **your own** test address as `owner_email` of one device in `sample_assets.json`, run `azd deploy`, and ask again. Then undo it with `git checkout -- src/azure/asset_api/sample_assets.json` and run `azd deploy` again. Never commit your address.
 
 ### Task 6: The same API as a REST API tool, and compare
 
@@ -270,6 +286,7 @@ Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#
 |---|---|---|
 | Tool description is just the operation name ("GetAsset") | The planner calls it for the wrong questions, or never | "Use this tool to ... Do not use it to ..." |
 | Owner or recipient filled by AI | A user reads or emails someone else's data | Set it as a custom value from the signed-in user |
+| GetAsset open to the planner | Anyone can read any device by its tag | Call it only from a topic that checks the owner |
 | API key tool left on end user credentials | Every user is asked for the function key | Maker-provided credentials, and know that everyone shares that access |
 | Slow work before "Respond to the agent" | The 100-second limit is hit and the user sees an error | Respond first, continue after the response |
 | Approval limit typed into the flow | Changing it needs a new release | Read `fhw_ApprovalLimitEur` |

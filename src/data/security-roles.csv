@@ -1,0 +1,13 @@
+Role,Table,Create,Read,Write,Delete,Append,Append to,Assign,Share
+Fernhollow Employee,Request,None,User,None,None,None,None,None,None
+Fernhollow Employee,Asset,None,None,None,None,None,None,None,None
+Fernhollow Employee,Vendor,None,Organization,None,None,None,None,None,None
+Fernhollow Service Desk,Request,None,Business Unit,Business Unit,None,Business Unit,None,Business Unit,None
+Fernhollow Service Desk,Asset,None,Organization,Organization,None,None,Organization,None,None
+Fernhollow Service Desk,Vendor,None,Organization,None,None,None,Organization,None,None
+Fernhollow Procurement,Request,None,Business Unit,Business Unit,None,Business Unit,None,None,None
+Fernhollow Procurement,Asset,None,Organization,None,None,None,None,None,None
+Fernhollow Procurement,Vendor,Organization,Organization,Organization,None,None,Organization,None,None
+Fernhollow Agent Service,Request,Organization,Organization,Organization,None,Organization,None,Organization,None
+Fernhollow Agent Service,Asset,None,Organization,None,None,None,Organization,None,None
+Fernhollow Agent Service,Vendor,None,Organization,None,None,None,Organization,None,None

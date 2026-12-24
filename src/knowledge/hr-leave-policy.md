@@ -1,6 +1,6 @@
 # Fernhollow Wind Services: Annual Leave Policy
 
-**Policy owner:** HR. **Version:** 3.1. **Effective:** 1 January 2026. **Applies to:** all permanent and fixed-term employees.
+**Policy owner:** HR. **Version:** 3.2. **Effective:** 1 December 2026. **Applies to:** all permanent and fixed-term employees.
 
 > Fictional company and policy, written for training. Not legal or HR advice.
 
@@ -26,7 +26,7 @@
 
 ## 4. Busy periods
 
-- Leave requests for **October and November** (the main maintenance season) are limited to 5 consecutive working days for field staff, unless the regional manager agrees otherwise.
+- Leave requests for **October and November** (the main maintenance season) are limited to 5 consecutive working days for field staff, unless the Regional Director agrees otherwise.
 
 ## 5. Leaving the company
 

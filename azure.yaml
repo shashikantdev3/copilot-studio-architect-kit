@@ -4,6 +4,10 @@ name: copilot-studio-architect-kit
 metadata:
   template: copilot-studio-architect-kit@0.1.0
 
+# Older versions cannot run the Python hook below.
+requiredVersions:
+  azd: ">= 1.24.0"
+
 infra:
   provider: bicep
   path: infra
@@ -15,12 +19,11 @@ services:
     host: function
 
 hooks:
+  # azd creates scripts/.venv, installs scripts/requirements.txt (exact versions and hashes) into it,
+  # then runs the script. Nothing is installed into your main Python.
   postprovision:
-    posix:
-      shell: sh
-      run: python3 -m pip install --quiet -r scripts/requirements-azure.txt && python3 scripts/index_knowledge.py
-      continueOnError: false
-    windows:
-      shell: pwsh
-      run: python -m pip install --quiet -r scripts/requirements-azure.txt; python scripts/index_knowledge.py
-      continueOnError: false
+    kind: python
+    run: ./scripts/index_knowledge.py
+    interactive: true   # keeps the script's output on the screen
+    config:
+      virtualEnvName: .venv

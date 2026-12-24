@@ -30,9 +30,9 @@ param existingSearchEndpoint string = ''
 param existingFoundryEndpoint string = ''
 
 @description('Chat model to deploy in the payg profile. Prompts in Copilot Studio need a chat-completions model.')
-param chatModelName string = 'gpt-4.1-mini'
+param chatModelName string = 'gpt-5.4-mini'
 
-param chatModelVersion string = '2025-04-14'
+param chatModelVersion string = '2026-03-17'
 
 @description('Model capacity in thousands of tokens per minute. A string because azd passes environment values as text.')
 param chatModelCapacity string = '10'

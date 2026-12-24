@@ -5,7 +5,7 @@ Two Power Platform solutions, kept as **unpacked source** (the classic format th
 | Solution | Holds | Import order |
 |---|---|---|
 | [FernhollowCore](FernhollowCore/) | Publisher `Fernhollow` (prefix `fhw`), 3 environment variables. Tables and roles are built in module 05 and join from a real export (challenge C05.1). | 1 |
-| [FernhollowAgents](FernhollowAgents/) | The **Fernhollow Help** agent: instructions, conversation starters, topics (Conversation Start, Greeting, Escalate) | 2 |
+| [FernhollowAgents](FernhollowAgents/) | The **Fernhollow Help** agent: instructions, conversation starters, topics (our own Conversation Start, Greeting and Escalate, plus the standard ones such as Fallback, On Error and Sign in) | 2 |
 
 [deployment-settings.template.json](deployment-settings.template.json) sets environment variables and connection references at import time. The setup script copies it to `deployment-settings.json` (git-ignored) so you can fill in your own values.
 
@@ -53,6 +53,8 @@ After you change the agent in Copilot Studio, run these in order:
 ## How this source was made (honesty note)
 
 The first version was **written by hand**, matching the layout of real exports in Microsoft's public samples (CopilotStudioSamples and the Copilot Studio Kit, read 3 Dec 2026).
+
+The eight standard topics (Conversational boosting, End of Conversation, Fallback, Multiple Topics Matched, On Error, Reset Conversation, Sign in, Start Over) are copied from the [account-contact-lookup sample](https://github.com/microsoft/CopilotStudioSamples/tree/main/authoring/solutions/account-contact-lookup) (Microsoft, MIT licence, read 24 Dec 2026). Only the agent name changed.
 
 - **CI** proves it **packs**.
 - **Only a real import** proves it **imports and runs**.

@@ -39,7 +39,7 @@ if (-not $Yes) {
 }
 
 Write-Host "`n==> Deleting the agent $AgentSchemaName"
-& pac copilot delete --bot $AgentSchemaName
+& pac copilot delete --bot $AgentSchemaName --confirm
 if ($LASTEXITCODE -ne 0) { Write-Host 'Could not delete the agent with pac. Delete "Fernhollow Help" in Copilot Studio instead.' -ForegroundColor Yellow }
 
 foreach ($name in @('FernhollowAgents', 'FernhollowCore')) {   # reverse of import order

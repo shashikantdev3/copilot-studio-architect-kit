@@ -29,7 +29,7 @@ if [[ $YES -eq 0 ]]; then
 fi
 
 echo; echo "==> Deleting the agent fhw_fernhollowHelp"
-pac copilot delete --bot fhw_fernhollowHelp || echo "Could not delete the agent with pac. Delete \"Fernhollow Help\" in Copilot Studio instead."
+pac copilot delete --bot fhw_fernhollowHelp --confirm || echo "Could not delete the agent with pac. Delete \"Fernhollow Help\" in Copilot Studio instead."
 
 for name in FernhollowAgents FernhollowCore; do   # reverse of import order
   echo; echo "==> Deleting solution $name"

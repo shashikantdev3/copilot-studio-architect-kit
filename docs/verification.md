@@ -6,13 +6,13 @@ This page says what has been **proven**, how, and when. It also lists what still
 
 ## A. Current status
 
-**Last updated:** 2026-12-13. **Real environment proof:** not yet run. **CI:** all jobs are green on `main` at `a656b56` ([CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47154418942), 2026-12-03). CI evidence below links the first fully green run that covers the item.
+**Last updated:** 2026-12-24. The proofs below are for the commit in each row. Changes after that commit need a new CI run. **Real environment proof:** not yet run. **CI:** all jobs are green on `main` at `a656b56` ([CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47154418942), 2026-12-03). CI evidence below links the first fully green run that covers the item.
 
 | # | Item | How it is checked | Status | Date | Commit | Evidence |
 |---|---|---|---|---|---|---|
 | 1 | Asset API unit tests pass | `pytest`, local and CI | **Proven in CI** | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
 | 2 | Repo checks (labels, secrets, env URLs, style) | `scripts/check_repo.py`, local and CI | **Proven in CI** | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 3 | Knowledge split into search documents | `index_knowledge.py --dry-run` | **Proven in CI** (dry run; 27 sections when run locally) | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
+| 3 | Knowledge split into search documents | `index_knowledge.py --dry-run` | **Proven in CI** (dry run). 37 sections when run locally on 2026-12-24 | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
 | 4 | Solution XML, JSON and CSV files parse | Python parsers, local and CI | **Proven in CI**, YAML included | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
 | 5 | Setup and teardown scripts parse | PowerShell parser, `bash -n` | Passed locally (not part of CI) | 2026-12-13 | `a656b56` | local run |
 | 6 | Both solutions pack | `pac solution pack` (pac 2.16.1, Windows, portable copy); also in CI | **Proven in CI:** both solutions pack. Checked by hand on the local zips: the bot, 4 bot components and 2 environment variable definitions are inside. Packing is not proof of import (items 10 and 11) | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
@@ -46,6 +46,14 @@ This page says what has been **proven**, how, and when. It also lists what still
 | 34 | Module 06: Request for information form reaches the requester and the flow resumes | Real run | **Not yet proven** | | | |
 | 35 | Module 06: Dataverse trigger with a Status = New filter starts the triage agent, and the credits charged per run | Real run, then the credit usage report | **Not yet proven** | | | |
 | 36 | Module 06: whether event triggers work on a Copilot Studio trial (task 4 label) | Real run on a trial | **Not yet proven** | | | |
+| 37 | People, approval bands, security roles, prices and evaluation answers agree with the policies | `pytest` (`test_sample_data.py`), local and CI | Passed locally; CI runs with the pull request | 2026-12-24 | | local run |
+| 38 | Solution source is consistent: names, parents and topic links | `scripts/check_repo.py solutions`, local and CI | Passed locally; CI runs with the pull request | 2026-12-24 | | local run |
+| 39 | Asset API loads on Python 3.14 with the locked packages | CI import test | **Not yet proven:** first CI run is with the pull request | | | |
+| 40 | Module 05: the agent flow identity can set the Asset and Vendor lookups, and write but not read the two note columns | Real run | **Not yet proven** | | | |
+| 41 | Module 05: the flow assigns the new row to the requester, who then sees it and cannot change Status | Real run with a second test user | **Not yet proven** | | | |
+| 42 | Module 06: whether Basic User plus Fernhollow Agent Service is enough for the Dataverse trigger (Callback Registration table) | Real run | **Not yet proven** | | | |
+| 43 | Module 04: the **Check my device** topic refuses a tag of another person, and the planner cannot call GetAsset directly | Real run | **Not yet proven** | | | |
+| 44 | Module 06: the trigger gives the Asset lookup as a row ID, and Get a row by ID returns the asset tag | Real run | **Not yet proven** | | | |
 
 ## B. One-time setup for the proof workflow (maintainer)
 
@@ -83,8 +91,8 @@ Do these in order. After each step, write the result in part D. If a step fails,
 - [ ] **C0.1 Push and check CI.** Push the repo and wait for the **CI** workflow. Items 6 to 9 must be green first: the solutions must pack and Bicep must build. If a solution does not pack, fix it before you try to import.
 - [ ] **C0.2 Pick an environment.** Pick a managed developer environment or a sandbox. Never production. Note its type.
 - [ ] **C0.3 Install the tools on the laptop** (or use the proof workflow instead):
-  - .NET SDK and `pac` (`dotnet tool install --global Microsoft.PowerApps.CLI.Tool`);
-  - `azd`, which brings Bicep.
+  - the versions in [module 00, task 3](../modules/00-setup/README.md#task-3-install-the-tools);
+  - `azd` brings its own Bicep.
 
 ### Power Platform
 
@@ -92,10 +100,10 @@ Do these in order. After each step, write the result in part D. If a step fails,
   - **Record:** did Core import? Did Agents import? Did `pac copilot publish` work? (items 10, 11, 13)
 - [ ] **C2 Check the agent.**
   - Open Copilot Studio and check that "Fernhollow Help" appears.
-  - Check that the instructions, the three conversation starters, and the topics Conversation Start, Greeting and Escalate are there.
+  - Check that the instructions, the three conversation starters, and all eleven topics are there. If a topic shows an error, copy it.
   - Screenshot each.
 - [ ] **C3 Knowledge and smoke questions.**
-  - Upload the five files from `src/knowledge/`. Wait for "Ready".
+  - Upload the seven files from `src/knowledge/` (not `README.md`). Wait for "Ready".
   - Ask these in the test pane: Q02 (leave carry-over), Q12 (lost phone), Q17 (3,000 EUR purchase).
   - **Record** the answers and citations. (item 12)
 - [ ] **C4 Real export round trip.** This tells us how far the hand-written source is from a real export.
@@ -132,7 +140,7 @@ Do these in order. After each step, write the result in part D. If a step fails,
     ```
 
   - **Record:** did provision, deploy and the postprovision hook each succeed? (items 15, 16)
-  - If the hook fails with 403, wait 5 minutes for the role assignment, then run `python scripts/index_knowledge.py`.
+  - The hook waits up to 10 minutes for the role assignment. If it still fails, run `azd hooks run postprovision` later and record the error.
 - [ ] **C9 Test the asset API.**
   - Check health: `curl <ASSET_API_BASE_URL>/health`
   - Get the function key:
@@ -171,10 +179,18 @@ Add newest first. Never delete old entries.
 
 ## E. Known risks for the first import
 
-These come from writing the solution by hand. They are the first things to look at if the import fails:
+The solution was first written by hand. On 24 Dec 2026 we compared it again with real exports in Microsoft's [CopilotStudioSamples](https://github.com/microsoft/CopilotStudioSamples) and with the current docs. That is reading, not proof.
 
-- **Missing system topics.** The agent has only three topics. Real exports include system topics such as Fallback, On Error and End of Conversation. Copilot Studio may add defaults, or the import may complain.
-- **No `RootComponents` entries.** `Solution.xml` has no `RootComponents`, matching the real Microsoft samples we read. If the import does not pick up the bot, this is the first suspect.
-- **Escalate topic shape.** The Escalate topic uses the `OnEscalate` trigger with trigger phrases. This shape is from memory of real exports, not copied from one.
-- **Settings file timing.** Environment variables are set by the deployment settings file on the Core import. If `pac` refuses a settings file for a solution with no connection references, import Core without `--settings-file` and set the values in the UI.
-- **Publish syntax.** The `pac copilot publish --bot <schema name>` syntax is not confirmed. The script falls back to a manual publish.
+**Settled by the comparison:**
+
+- **System topics.** The agent now has the standard system topics, in the shape of a real export.
+- **`RootComponents` is empty.** Real exports of agent solutions look the same.
+- **Escalate topic.** `OnEscalate` with trigger phrases is the real shape. The two properties we missed are added.
+- **Commands.** `pac copilot publish --bot <schema name>`, `pac solution import --settings-file` and `pac copilot delete --confirm` are in the docs. Teardown did not pass `--confirm` before, so it would have failed.
+
+**Still open. Look here first if something fails:**
+
+- **Settings file on Core.** Core has environment variables and no connection references. If `pac` refuses the settings file, import Core without `--settings-file` and set the values in the UI.
+- **Import of choice, yes/no and lookup columns** from the CSV files (item 29).
+- **The asset API on Python 3.14.** Azure lists the version as supported for Flex Consumption. We have not deployed it (items 15 and 17).
+- **Your region.** The model in the `payg` profile (`gpt-5.4-mini`) and the free search tier are not in every region. If `azd up` reports missing capacity or quota, try another region or set `AZURE_CHAT_MODEL` and `AZURE_CHAT_MODEL_VERSION`.

@@ -1,9 +1,35 @@
 Asset tag,Device type,Model,Owner email,Region,Purchase date,Status
 FHW-104233,Rugged tablet,Field Tab 10,aino.virtanen@fernhollow.example,North,2024-03-12,In use
-FHW-104871,Work phone,Phone S5,aino.virtanen@fernhollow.example,North,2022-06-01,In use
+FHW-104871,Work phone,Phone S5,aino.virtanen@fernhollow.example,North,2022-06-01,Due for replacement
 FHW-110402,Laptop,Book 14,malik.osei@fernhollow.example,Central,2023-01-20,In use
 FHW-112958,Rugged tablet,Field Tab 10,ines.carvalho@fernhollow.example,Coast,2022-11-30,In repair
+FHW-113310,Laptop,Book 14,petra.novak@fernhollow.example,North,2023-11-14,Due for replacement
+FHW-113311,Rugged tablet,Field Tab 10,petra.novak@fernhollow.example,North,2024-02-20,In use
+FHW-114026,Laptop,Book 14,anna.schmidt@fernhollow.example,Central,2024-05-13,In use
+FHW-114027,Laptop,Book 14,lucy.hart@fernhollow.example,Central,2024-05-13,In use
+FHW-114028,Laptop,Book 14,mei.tanaka@fernhollow.example,Central,2024-05-13,In use
 FHW-115320,Laptop,Book 14,ines.carvalho@fernhollow.example,Coast,2025-09-02,In use
+FHW-116203,Rugged tablet,Field Tab 12,daniel.kowal@fernhollow.example,Central,2025-03-04,In use
+FHW-116204,Work phone,Phone S6,daniel.kowal@fernhollow.example,Central,2025-03-04,In use
+FHW-117455,Laptop,Book 16,sofia.brandt@fernhollow.example,Central,2025-04-22,In use
+FHW-117456,Rugged tablet,Field Tab 12,sofia.brandt@fernhollow.example,Central,2025-04-22,In use
 FHW-118044,Rugged tablet,Field Tab 12,,Central,2025-05-15,Loan pool
+FHW-118045,Rugged tablet,Field Tab 12,,North,2025-05-15,Loan pool
+FHW-118046,Rugged tablet,Field Tab 12,,Coast,2025-05-15,Loan pool
+FHW-118047,Rugged tablet,Field Tab 12,,South,2025-05-15,Loan pool
+FHW-119301,Laptop,Book 16,erik.sandberg@fernhollow.example,North,2025-11-18,In use
+FHW-119302,Laptop,Book 16,grace.achieng@fernhollow.example,Central,2025-11-18,In use
+FHW-119303,Laptop,Book 16,hugo.martins@fernhollow.example,Coast,2025-11-18,In use
+FHW-119304,Laptop,Book 16,elena.rossi@fernhollow.example,South,2025-11-18,In use
+FHW-119305,Laptop,Book 16,clara.jensen@fernhollow.example,Central,2025-11-18,In use
+FHW-119306,Laptop,Book 16,ravi.menon@fernhollow.example,Central,2025-11-18,In use
+FHW-119307,Laptop,Book 16,omar.rahal@fernhollow.example,Central,2025-11-18,In use
+FHW-119308,Laptop,Book 16,jonas.weber@fernhollow.example,Central,2025-11-18,In use
+FHW-119309,Laptop,Book 16,victor.lund@fernhollow.example,Central,2025-11-18,In use
+FHW-119507,Rugged tablet,Field Tab 12,noor.haddad@fernhollow.example,Coast,2026-01-19,In use
+FHW-119508,Work phone,Phone S6,noor.haddad@fernhollow.example,Coast,2026-01-19,In use
 FHW-120771,Work phone,Phone S6,tomas.lindqvist@fernhollow.example,South,2026-02-10,In use
+FHW-120772,Rugged tablet,Field Tab 12,tomas.lindqvist@fernhollow.example,South,2026-02-10,In use
 FHW-121190,Laptop,Book 16,tomas.lindqvist@fernhollow.example,South,2021-10-05,Due for replacement
+FHW-122871,Rugged tablet,Field Tab 12,joao.pires@fernhollow.example,South,2026-06-08,In use
+FHW-122872,Work phone,Phone S6,joao.pires@fernhollow.example,South,2026-06-08,In use
