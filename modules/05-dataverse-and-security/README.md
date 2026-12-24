@@ -2,7 +2,7 @@
 
 | Cost | Time | Certification | Suggested week |
 |---|---|---|---|
-| `free-tier` `trial` `needs-licence` | 3 h | AB-410, AB-620 | 4 |
+| `free-tier` `trial` `needs-licence` `needs-admin` | 3 h | AB-410, AB-620 | 4 |
 
 **What you will be able to do:**
 
@@ -15,6 +15,8 @@
 
 - [Module 04](../04-tools/README.md): the **Create Fernhollow request** agent flow works.
 - **An environment with Dataverse:** a trial environment, a managed developer environment, or a sandbox in an existing team or enterprise environment.
+- **System Administrator in that environment.** In your own trial or developer environment you normally have it. In a shared one, ask its admin to do task 2 step 5, task 3, and task 4. System Customizer is not enough: security roles and column security need System Administrator ([roles](https://learn.microsoft.com/en-us/power-platform/admin/create-edit-security-role), [column security](https://learn.microsoft.com/en-us/power-platform/admin/field-level-security)).
+- `fhw_ApprovalLimitEur` is back at **500** after module 04.
 - **No environment yet?** Do task 1 and read the rest. The [data model](../../docs/architecture/data-model.md) is the reference answer.
 
 ## 1. The idea in plain words
@@ -30,7 +32,7 @@
 **What changes for Fernhollow:**
 
 - requests, assets and vendors become three tables;
-- employees see their own requests;
+- employees see their own requests, and cannot change them;
 - the service desk sees the requests of its area;
 - only Procurement changes vendors.
 
@@ -70,7 +72,8 @@ The flow writes rows through a **connection**. That connection's identity, not t
 
 - Give the flow's identity a dedicated role (Fernhollow Agent Service in the data model).
 - Store the requester's email in a column of its own.
-- Check in the topic that users only act for themselves.
+- Set the requester from the signed-in user, so people only act for themselves.
+- Assign the new row to the requester, so "own rows" works in apps.
 
 Module 09 goes deeper into identity.
 
@@ -123,43 +126,51 @@ flowchart LR
 
 ### Task 2: Create the three tables
 
-**Cost:** `trial` · **Time:** 40 min
+**Cost:** `trial` `needs-admin` · **Time:** 40 min
 
 1. Open the **FernhollowCore** solution in Power Apps (make.powerapps.com, **Solutions**).
-2. **New**, **Table**: create **Vendor** and **Asset** with **Organization** ownership, then **Request** with **User or team** ownership. Use the columns in the data model. Set the business key as each table's primary column.
-3. On Request, add lookups to Asset and to Vendor.
-4. Make **Internal note** on Request a secured column (column security on).
+2. **New**, **Table**: create **Vendor** and **Asset** with **Organization** ownership, then **Request** with **User or team** ownership. Use the columns in the data model. Set the business key as each table's primary column. Create **Request number** as plain text for now. Give Status the default choice **New**.
+3. Add an **alternate key** on Vendor (Vendor code) and on Asset (Asset tag): open the table, **Keys**, **New key**. Wait until the key is active. Task 3 needs both.
+4. On Request, add lookups to Asset and to Vendor.
+5. Make **Internal note** and **Triage note** on Request secured columns (column security on). Both are multiple lines of text.
 
 **Verify:**
 
 - Each table shows the `fhw_` prefix.
 - Request has two lookups.
+- Vendor and Asset each show one active key.
 - The solution lists three tables.
 
 ### Task 3: Load the sample data
 
-**Cost:** `trial` · **Time:** 20 min
+**Cost:** `trial` `needs-admin` · **Time:** 20 min
 
 1. Load [vendors.csv](../../src/data/vendors.csv), then [assets.csv](../../src/data/assets.csv), then [requests.csv](../../src/data/requests.csv). For each table, use its **Import** menu and **Import data**. The order matters: Request looks up the other two.
-2. Map the Asset tag and Vendor code columns in requests.csv to the lookups.
+2. For Request, map **Asset tag** and **Vendor code** to the entries that show the lookup and its key, for example **Asset.Asset tag**. If you do not see them, the alternate key from task 2 is missing or not active yet.
+3. If a choice or yes/no column fails, change that column in the import's Power Query step to the value Dataverse expects, and note what you did. How each type maps is **not confirmed** in this course yet (see [verification](../../docs/verification.md), item 29).
+4. Now change **Request number** to **Autonumber**: string prefix `REQ`, at least 4 digits, seed 1000 ([Autonumber columns](https://learn.microsoft.com/en-us/power-apps/maker/data-platform/autonumber-fields), 2023-03-13). The seed does not travel with the solution, so set it again in every environment.
 
 **Verify:**
 
-- 14 vendors, 8 assets and 6 requests.
+- 14 vendors, 34 assets and 15 requests.
+- REQ-0012 shows Vendor V-006, and REQ-0014 shows Asset FHW-112958. The lookups work.
 - REQ-0003 shows Vendor V-005 and Status **Needs approval**.
 
 ### Task 4: Security roles
 
-**Cost:** `trial` · **Time:** 35 min
+**Cost:** `trial` `needs-admin` · **Time:** 35 min
 
 1. In the Power Platform admin center, open your environment, **Settings**, **Users + permissions**, **Security roles**.
-2. Create **Fernhollow Employee**, **Fernhollow Service Desk**, **Fernhollow Procurement** and **Fernhollow Agent Service** with the privileges in the data model table. Add each to the FernhollowCore solution.
-3. Create a column security profile **Fernhollow Service Desk notes** with Read and Update on Internal note.
-4. If you have a second test user, give them only Basic User and Fernhollow Employee.
+2. Create **Fernhollow Employee**, **Fernhollow Service Desk**, **Fernhollow Procurement** and **Fernhollow Agent Service** with the privileges in [security-roles.csv](../../src/data/security-roles.csv) (the [data model](../../docs/architecture/data-model.md) explains them). Do not skip **Append** and **Append to**: without them the flow cannot set the lookups. Add each to the FernhollowCore solution.
+3. Create two column security profiles from the data model, section 3:
+   - **Fernhollow Service Desk notes**: Read and Update on Internal note, Read on Triage note;
+   - **Fernhollow Agent notes**: Update on both, for the identity your flow uses. Module 06 needs it.
+4. If you have a second test user, give them only Basic User and Fernhollow Employee. The people in [people.csv](../../src/data/people.csv) show a full example; their addresses do not exist.
+5. Assign **REQ-0009** to that test user (open the row, **Assign**). All sample rows belong to the person who imported them, so without this step the test user sees nothing. REQ-0009 has an internal note, so it also tests column security.
 
 **Verify:**
 
-- With a second user: they see only their own requests, and they see Internal note as empty or hidden.
+- With a second user: they see REQ-0009 and no other request. Its internal note is hidden, and they cannot change its Status.
 - Without one: a screenshot of each role's Request row shows the levels from the data model.
 
 ### Task 5: Write the requests to Dataverse
@@ -168,28 +179,32 @@ flowchart LR
 
 1. Open the **Create Fernhollow request** agent flow from module 04.
 2. Replace the SharePoint "Create item" with the Dataverse **Add a new row** action on Request.
-3. Set **Requested by** from the requester's email. Look up the asset by Asset tag, and the vendor by Vendor code, when given.
-4. Keep the approval-limit rule. Respond to the agent with the request number and the status.
+3. Add two inputs to the flow's trigger and to the **Raise a request** topic:
+   - `VendorCode` (text, optional): ask for it only when Category is Procurement, and accept "I don't know";
+   - `RequesterEmail` (text): in the topic, set it to `System.User.Email`. Never ask for it and never let AI fill it, or a user could raise requests for someone else.
+4. Set **Title** from the first 100 characters of Description and **Requested by** from `RequesterEmail`. Look up the asset by Asset tag, and the vendor by Vendor code, when given.
+5. Keep the approval-limit rule. Respond to the agent with the request number and the status.
 
 **Verify:**
 
 - A new request from the test pane appears in the Request table with the right lookups.
 - A 2,400 EUR Procurement request gets **Needs approval**.
 
-### Task 6: Find out who owns the new rows
+### Task 6: Give the requester their own row
 
-**Cost:** `trial` · **Time:** 10 min
+**Cost:** `trial` · **Time:** 20 min
 
 1. Open the row created in task 5 and look at its **Owner**.
-2. Compare it with the requester and with the flow's connection.
+2. Compare it with the requester and with the flow's connection. The Employee role shows **own rows** only, so a requester who is not the owner sees nothing in an app.
+3. **Recommended design:** in the flow, find the requester in the **Users** table by email, then set the row's **Owner** to that user. The Fernhollow Agent Service role has **Assign** for this.
+4. If no user is found, leave the owner as it is. The request still works, and **Requested by** still says who asked.
 
-**Verify:** you wrote down, in your design file:
+**Verify:**
 
-- who the owner is;
-- what the Employee role will therefore show the requester;
-- how you would fix it if needed (assign the row, or rely on Requested by).
+- A new request from the test pane is owned by the requester.
+- Your design file says who owned the row before the change, and what the requester sees when no user is found.
 
-This is a real design question with no single right answer. Record your choice in an ADR.
+The other option is to leave the flow as the owner and show requests only through the agent. Then employees need no Request role at all. Record your choice in an ADR.
 
 ### Task 7: Vendors as Dataverse knowledge
 
@@ -212,7 +227,8 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 
 - the three tables and their columns;
 - the four roles;
-- the column security profile.
+- the two column security profiles;
+- the two alternate keys.
 
 **Verify:**
 
@@ -225,7 +241,8 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 |---|---|---|
 | Every privilege at Organization level | Everyone sees every request | Start from the narrowest level that works |
 | Wrong table ownership | You cannot give "own rows only" access, and it cannot be changed later | Decide ownership in the design, before you create the table |
-| Requester stored only as the row owner | The owner is the flow's identity, not the person | A separate Requested by column |
+| Requester stored only as the row owner | The owner starts as the flow's identity, not the person | A separate Requested by column, then assign the row |
+| Employees can write their own requests | They can set Status to Approved themselves | Read only for employees; the flow writes |
 | Trusting column security against admins | Admins still see the data | Keep truly secret data out of Dataverse, or out of admins' reach by process |
 | Turning on Dataverse knowledge for a sensitive table without testing | Answers may show data the user should not see | Test with a low-privilege user first (C05.3) |
 | Tables created in the default solution | They are missing from the export | Always create inside FernhollowCore |
@@ -233,7 +250,7 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 ## 6. Interview questions
 
 1. *User-owned or organization-owned table?* User or team when rows belong to people and access depends on that. Organization for reference data that everyone reads and a few people change. It cannot be changed later.
-2. *How do you make sure an employee sees only their own requests through the agent and in apps?* User-level read in their role. The flow writes with its own service identity, and stores the requester in a column. The topic only acts for the signed-in user. Test with a low-privilege user.
+2. *How do you make sure an employee sees only their own requests through the agent and in apps?* User-level read in their role. The flow writes with its own service identity, stores the requester in a column and assigns the row to them. Employees cannot write, or they could approve their own request. The topic only acts for the signed-in user. Test with a low-privilege user.
 3. *Does column security hide data from admins?* No. System administrators always see it.
 4. *SharePoint list or Dataverse for agent data?* A list is fine for a pilot. Dataverse is the better choice when you need:
    - typed columns and relationships;

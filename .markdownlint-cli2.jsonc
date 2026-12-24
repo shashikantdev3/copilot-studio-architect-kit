@@ -6,5 +6,5 @@
     "MD041": false,
     "MD024": { "siblings_only": true }
   },
-  "ignores": ["node_modules/**", "site/**", "out/**"]
+  "ignores": ["node_modules/**", "**/.venv/**", "site/**", "out/**"]
 }

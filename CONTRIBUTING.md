@@ -106,6 +106,7 @@ If you changed **FernhollowCore** (for example, a new environment variable), exp
 ## 6. Run the local checks
 
 ```powershell
+python -m pip install --require-hashes -r scripts/requirements-ci.txt   # once, best in a virtual environment
 python scripts/check_repo.py                        # cost labels, secrets, env URLs, style
 python -m pytest -q src/azure/asset_api/tests       # if you touched the Azure Function
 pac solution pack --zipfile out/test.zip --folder src/solutions/FernhollowAgents --packagetype Unmanaged

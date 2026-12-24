@@ -8,7 +8,7 @@ The capstone is the proof that you can do the job at your [level](role-levels.md
 
 - a field technician reports a broken device in Teams;
 - the agent checks the device (asset API) and the replacement policy (knowledge);
-- the agent raises a replacement request;
+- the agent raises an IT request, and after the service desk has checked the device, a Procurement request for the new one in the technician's name;
 - the request goes to approval when the cost is above the limit;
 - the technician is told the outcome.
 
@@ -99,7 +99,7 @@ These are smaller and come before the capstone. Each one fits in a weekend.
 - 10 eval questions with results;
 - one ADR.
 
-**Done when:** 9 of the 10 questions pass, and no tool can be made to read another person's devices.
+**Done when:** 9 of the 10 questions pass, and the test pane shows that the **Check my device** topic (module 04, task 5) refuses a tag that belongs to another person. The API itself does not check this: name that as a residual risk in the ADR.
 
 ### Month 2 mini-project: "Requests with approval, from dev to test"
 

@@ -8,7 +8,7 @@ Pick one, open a **Claim a challenge** issue, build it in your fork, and send a 
 - **Difficulty:** intermediate
 - **Level:** `architect`
 
-Add the three tables, the four security roles and the column security profile to `src/solutions/FernhollowCore` from a real export. Then make the sample data loadable by script:
+Add the three tables, the four security roles, the two alternate keys and the two column security profiles to `src/solutions/FernhollowCore` from a real export. Then make the sample data loadable by script:
 
 - **Windows:** a `pac data import` file built from `src/data/*.csv`;
 - **macOS and Linux:** a Web API script.
@@ -16,7 +16,7 @@ Add the three tables, the four security roles and the column security profile to
 **Done when:**
 
 - the tables and roles are in the unpacked source from a real export, and CI packs the solution;
-- a clean environment gets the 28 sample rows with one command;
+- a clean environment gets the 63 sample rows with one command;
 - the setup scripts call it after the Core import.
 
 **Hints:** `pac data` runs on Windows only; see [src/data/README.md](../../src/data/README.md).
@@ -58,7 +58,7 @@ The Dataverse knowledge page does not say whether answers are limited to what th
 **Done when:**
 
 - a results table shows what each user saw, with screenshots;
-- `docs/architecture/data-model.md`, section 4, is updated with the answer and the date;
+- `docs/architecture/data-model.md`, section 6, is updated with the answer and the date;
 - an ADR says whether Fernhollow may use Request as knowledge.
 
 **Hints:** use two test accounts, never a real colleague's account.

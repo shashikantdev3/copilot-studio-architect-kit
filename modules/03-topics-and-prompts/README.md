@@ -126,6 +126,8 @@ flowchart TB
    - `Description`: text;
    - `Urgency`: a choice of Low, Normal, Urgent;
    - `AssetTag`: text, optional.
+
+   Module 04 adds the amount, and module 05 adds the vendor and the requester.
 4. Ask only for inputs that are still empty.
 5. For IT requests about a device, ask for the asset tag if it is missing.
 6. End with a summary message that repeats all fields, and ask the user to confirm.

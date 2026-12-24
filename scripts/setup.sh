@@ -41,13 +41,14 @@ step() { printf '\n==> %s\n' "$1"; }
 step "Checking for the Power Platform CLI (pac)"
 if ! command -v pac >/dev/null 2>&1; then
   echo "pac was not found. Install it, then open a new terminal:"
-  echo "  dotnet tool install --global Microsoft.PowerApps.CLI.Tool   (needs the .NET SDK)"
+  echo "  dotnet tool install --global Microsoft.PowerApps.CLI.Tool --version 2.17.1   (needs the .NET SDK 10)"
   echo "  Docs: https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction"
   exit 1
 fi
 
 if [[ $SKIP_AUTH -eq 0 ]]; then
   step "Signing in to $ENV_URL"
+  echo "pac saves this sign-in on your computer under the name fernhollow-kit. Remove it later with: pac auth clear"
   AUTH_ARGS=(auth create --environment "$ENV_URL" --name fernhollow-kit)
   [[ $DEVICE_CODE -eq 1 ]] && AUTH_ARGS+=(--deviceCode)
   pac "${AUTH_ARGS[@]}"
@@ -65,13 +66,15 @@ SETTINGS_PATH="$REPO_ROOT/$SETTINGS_FILE"
 if [[ ! -f "$SETTINGS_PATH" ]]; then
   cp "$REPO_ROOT/src/solutions/deployment-settings.template.json" "$SETTINGS_PATH"
   echo "Created $SETTINGS_FILE from the template. It is git-ignored. Edit it to point at your own endpoints."
-  # If the Azure parts are deployed (or you set your own endpoint in azd), use that URL.
-  if command -v azd >/dev/null 2>&1; then
-    API_URL="$(azd env get-value ASSET_API_BASE_URL 2>/dev/null || true)"
-    if [[ "$API_URL" == https://* ]]; then
-      sed -i.bak "s#https://REPLACE-WITH-FUNCTION-HOST.azurewebsites.net/api#${API_URL}#" "$SETTINGS_PATH" && rm -f "$SETTINGS_PATH.bak"
-      echo "Set fhw_AssetApiBaseUrl to $API_URL (from azd)."
-    fi
+fi
+# If the Azure parts are deployed (or you set your own endpoint in azd), use that URL.
+# Runs every time, because azd up often comes after the first setup. It never changes a value you set.
+PLACEHOLDER="https://REPLACE-WITH-FUNCTION-HOST.azurewebsites.net/api"
+if grep -qF "$PLACEHOLDER" "$SETTINGS_PATH" && command -v azd >/dev/null 2>&1; then
+  API_URL="$(azd env get-value ASSET_API_BASE_URL 2>/dev/null || true)"
+  if [[ "$API_URL" == https://* ]]; then
+    sed -i.bak "s#${PLACEHOLDER}#${API_URL}#" "$SETTINGS_PATH" && rm -f "$SETTINGS_PATH.bak"
+    echo "Set fhw_AssetApiBaseUrl to $API_URL (from azd)."
   fi
 fi
 
@@ -97,7 +100,7 @@ fi
 step "Done with the automated part. Now do these steps in Copilot Studio (https://copilotstudio.microsoft.com):"
 cat <<'STEPS'
   1. Pick this environment (top right) and open the agent "Fernhollow Help".
-  2. Knowledge > Add knowledge > Upload file: add the five .md files from src/knowledge/.
+  2. Knowledge > Add knowledge > Upload file: add the seven files from src/knowledge/ (not README.md).
      Wait until each shows "Ready". (Module 02 explains why this is not scripted.)
   3. Select Publish. (Needed before you can share or add channels.)
   4. Test: ask "How many leave days can I carry over?" in the test pane. The answer should say 5 days and cite hr-leave-policy.md.

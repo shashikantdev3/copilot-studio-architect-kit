@@ -7,6 +7,9 @@ Each Markdown file in src/knowledge is split into one search document per "## " 
 so answers can cite a section, not a whole file. Keyword search only: no vectors, no model,
 so it works on the free tier.
 
+A new role assignment can take several minutes to work, so the script waits and tries again when
+the service answers 401 or 403.
+
 Usage: python scripts/index_knowledge.py [--dry-run]
 """
 
@@ -18,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import time
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -25,6 +29,8 @@ from pathlib import Path
 API_VERSION = "2024-07-01"
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_DIR = ROOT / "src" / "knowledge"
+WAIT_SECONDS = 30
+MAX_TRIES = 21  # about 10 minutes
 
 INDEX_FIELDS = [
     {"name": "id", "type": "Edm.String", "key": True, "filterable": True},
@@ -54,7 +60,7 @@ def split_sections(path: Path) -> list[dict]:
     text = path.read_text(encoding="utf-8")
     title_match = re.search(r"^# (.+)$", text, re.MULTILINE)
     title = title_match.group(1).strip() if title_match else path.stem
-    category = path.stem.split("-")[0]  # hr, it, procurement
+    category = path.stem.split("-")[0]  # hr, it, procurement, company
     parts = re.split(r"^## ", text, flags=re.MULTILINE)
     docs = []
     for i, part in enumerate(parts[1:], start=1):
@@ -91,6 +97,22 @@ def request(method: str, url: str, token: str, body: dict | None = None) -> dict
         return json.loads(raw) if raw else {}
 
 
+def request_with_retry(method: str, url: str, token: str, body: dict | None = None) -> dict:
+    """Like request, but waits while a new role assignment or a new service becomes ready."""
+    for attempt in range(1, MAX_TRIES + 1):
+        try:
+            return request(method, url, token, body)
+        except urllib.error.URLError as err:
+            code = err.code if isinstance(err, urllib.error.HTTPError) else None
+            if attempt == MAX_TRIES or code not in (None, 401, 403, 503):
+                raise
+            reason = f"Search returned {code}" if code else f"Search is not reachable yet ({err.reason})"
+            print(f"{reason}. New permissions can take a few minutes. "
+                  f"Trying again in {WAIT_SECONDS} seconds ({attempt} of {MAX_TRIES - 1}).", flush=True)
+            time.sleep(WAIT_SECONDS)
+    raise AssertionError("unreachable")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--dry-run", action="store_true", help="Print documents, do not call Azure")
@@ -115,15 +137,19 @@ def main() -> int:
     token = AzureDeveloperCliCredential().get_token("https://search.azure.com/.default").token
     base = endpoint.rstrip("/")
     try:
-        request("PUT", f"{base}/indexes/{index}?api-version={API_VERSION}", token,
+        request_with_retry("PUT", f"{base}/indexes/{index}?api-version={API_VERSION}", token,
                 {"name": index, "fields": INDEX_FIELDS})
         actions = [{"@search.action": "mergeOrUpload", **d} for d in docs]
-        result = request("POST", f"{base}/indexes/{index}/docs/index?api-version={API_VERSION}", token,
-                         {"value": actions})
+        result = request_with_retry(
+            "POST", f"{base}/indexes/{index}/docs/index?api-version={API_VERSION}", token, {"value": actions})
     except urllib.error.HTTPError as err:
         print(f"Search returned {err.code}: {err.read().decode('utf-8', 'replace')}", file=sys.stderr)
-        print("New role assignments can take a few minutes. Wait, then run: python scripts/index_knowledge.py",
+        print("Your account needs Search Service Contributor and Search Index Data Contributor on the service, and "
+              "the service must allow role-based access. Then run: azd hooks run postprovision",
               file=sys.stderr)
+        return 1
+    except urllib.error.URLError as err:
+        print(f"Could not reach {endpoint}: {err.reason}", file=sys.stderr)
         return 1
 
     failed = [r for r in result.get("value", []) if not r.get("status")]

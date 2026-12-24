@@ -6,8 +6,9 @@ Checks:
   2. secrets     nothing in the repo looks like a secret or key
   3. env-urls    no Dataverse environment URL is hard-coded under src/
   4. style       no em dashes in Markdown (house style: plain, simple English)
+  5. solutions   in the agent source, folder names, schema names, parents and topic links agree
 
-Usage: python scripts/check_repo.py [labels|secrets|env-urls|style ...]
+Usage: python scripts/check_repo.py [labels|secrets|env-urls|style|solutions ...]
 Exit code 1 if any check fails.
 """
 
@@ -143,7 +144,36 @@ def check_style() -> list[str]:
     return errors
 
 
-CHECKS = {"labels": check_labels, "secrets": check_secrets, "env-urls": check_env_urls, "style": check_style}
+def check_solutions() -> list[str]:
+    errors = []
+    for solution in sorted((ROOT / "src" / "solutions").glob("*/")):
+        bots = {p.name for p in solution.glob("bots/*")}
+        folders = sorted(p for p in solution.glob("botcomponents/*") if p.is_dir())
+        names = {p.name for p in folders}
+        for folder in folders:
+            meta, data = read(folder / "botcomponent.xml"), folder / "data"
+            schema = re.search(r'<botcomponent schemaname="([^"]+)"', meta)
+            if not schema or schema.group(1) != folder.name:
+                errors.append(f"{rel(folder)}: the schema name in botcomponent.xml is not the folder name")
+            parent = re.search(r"<parentbotid>\s*<schemaname>([^<]+)</schemaname>", meta)
+            if not parent or parent.group(1) not in bots:
+                errors.append(f"{rel(folder)}: parentbotid is not an agent in this solution")
+            if not data.is_file():
+                errors.append(f"{rel(folder)}: the data file is missing")
+                continue
+            for target in re.findall(r"^\s*dialog:\s*(\S+)", read(data), re.MULTILINE):
+                if target not in names:
+                    errors.append(f"{rel(data)}: links to '{target}', which does not exist")
+    return errors
+
+
+CHECKS = {
+    "labels": check_labels,
+    "secrets": check_secrets,
+    "env-urls": check_env_urls,
+    "style": check_style,
+    "solutions": check_solutions,
+}
 
 
 def main(argv: list[str]) -> int:

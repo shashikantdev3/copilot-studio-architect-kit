@@ -11,7 +11,7 @@
 - measure answer quality with a test set instead of guessing;
 - spot the governance risks of knowledge: stale content, permissions, invented answers.
 
-**Before you start:** [module 00](../00-setup/README.md) tasks 4 and 5. The five policy files are uploaded to Fernhollow Help.
+**Before you start:** [module 00](../00-setup/README.md) tasks 4 and 5. The seven knowledge files are uploaded to Fernhollow Help.
 
 ## 1. The idea in plain words
 
@@ -58,7 +58,7 @@ Source: [Knowledge in Copilot Studio](https://learn.microsoft.com/en-us/microsof
 
 ### Measuring quality, not guessing
 
-- **The test set.** [eval/test-set.csv](../../eval/test-set.csv) has 27 questions with expected answers and sources. Thresholds:
+- **The test set.** [eval/test-set.csv](../../eval/test-set.csv) has 38 questions with expected answers and sources. Thresholds:
   - at least 85% on policy questions;
   - 100% on "must not invent".
 - **How to run it.** Copilot Studio's **agent evaluation** can run test sets automatically. You can also score by hand in the test pane ([eval/README.md](../../eval/README.md)).
@@ -93,18 +93,18 @@ flowchart LR
 
 **Cost:** `trial` · **Time:** 15 min
 
-1. Open **Fernhollow Help, Knowledge**. All five files should show **Ready**. If any are missing, upload them from `src/knowledge/`.
+1. Open **Fernhollow Help, Knowledge**. All seven files should show **Ready**. If any are missing, upload them from `src/knowledge/`.
 2. For each file, add a one-line description. For example: "HR annual leave policy: entitlement, booking, carry-over, busy periods."
 3. In **Settings, Generative AI**, confirm that "Use information from the web" is off and ungrounded responses are not allowed.
 
-**Verify:** five sources show Ready, each with a description.
+**Verify:** seven sources show Ready, each with a description.
 
 ### Task 2: Run the test set by hand
 
 **Cost:** `trial` · **Time:** 40 min
 
 1. Copy [eval/results/run-template.md](../../eval/results/run-template.md) to `eval/results/<date>-<env-type>-<commit>.md` in your fork.
-2. Ask questions Q01 to Q23 from [eval/test-set.csv](../../eval/test-set.csv) in the test pane. Start a new test session every 5 questions.
+2. Ask questions Q01 to Q23 and Q28 to Q35 from [eval/test-set.csv](../../eval/test-set.csv) in the test pane. Start a new test session every 5 questions.
 3. Score each question with the rubric in [eval/README.md](../../eval/README.md): the fact, the citation, and no invention.
 
 **Verify:**

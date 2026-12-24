@@ -1,0 +1,5 @@
+Above EUR,Up to EUR,Approvers in order,Quotes needed
+0,500,Line manager,0
+500,5000,Line manager;Procurement,0
+5000,50000,Line manager;Procurement;Regional Director,0
+50000,,Line manager;Procurement;Regional Director;Finance Director,3

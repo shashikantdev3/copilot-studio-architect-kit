@@ -1,4 +1,5 @@
 kind: AdaptiveDialog
+startBehavior: CancelOtherTopics
 beginDialog:
   kind: OnEscalate
   id: main
@@ -14,9 +15,10 @@ beginDialog:
   actions:
     - kind: SendActivity
       id: sendMessage_fhwEscalate
+      conversationOutcome: Escalated
       activity:
         text:
-          - "I am sorry I could not solve this. You can reach a person here: IT service desk (Monday to Friday, 07:00 to 19:00, or the on-call number for lost devices and outages), HR through the HR portal, and Procurement through a procurement request."
+          - "I am sorry I could not solve this. You can reach a person here. IT service desk: extension 2100, Monday to Friday, 07:00 to 19:00. Lost or stolen device or a work-order system outage outside these hours: extension 2199. HR: extension 2200. Procurement: extension 2300. If someone is in danger, call the public emergency number first."
 
     - kind: CancelAllDialogs
       id: cancelAllDialogs_fhwEscalate

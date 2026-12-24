@@ -56,7 +56,7 @@ There is **no fully free path** for Copilot Studio itself today. Details and sou
 
 | Path | What you need | Cost | Modules it supports |
 |---|---|---|---|
-| **Local only** (no tenant yet) | Git, Python 3.11+, optional .NET SDK and `pac`, optional Azure Functions Core Tools | 0 | Read every module. Locally you can: edit, review and **pack** solution source (`pac solution pack` works offline); run the asset API and its tests; run the repo checks, the docs site and the eval set design; take module 16 and all `free-tier` challenges. The local MCP server joins in module 07. |
+| **Local only** (no tenant yet) | Git, Python 3.11 or later, optional .NET SDK 10 and `pac`, optional Azure Functions Core Tools | 0 | Read every module. Locally you can: edit, review and **pack** solution source (`pac solution pack` works offline); run the asset API and its tests; run the repo checks, the docs site and the eval set design; take module 16 and all `free-tier` challenges. The local MCP server joins in module 07. |
 | **Copilot Studio trial** | An organizational (Microsoft Entra ID) account, self sign-up allowed | 0 during the trial | 01 to 03 in the test pane. You cannot publish. |
 | **Trial environment** | A Power Apps or Power Automate trial licence | 0 for 30 days (one 30-day extension) | 00 to 06 while the trial lasts |
 | **Managed developer environment** (Developer Plan) | Environment routing turned on, or an admin who creates it; premium licence to run flows | Licence per user | 00 to 08, 11, 12; parts of 14 |
@@ -101,7 +101,7 @@ Challenges also have a **Level**: `architect`, `senior` or `principal`. See [Rol
 | 02 | [Knowledge grounding and RAG](modules/02-knowledge-grounding/README.md) | files, websites, SharePoint, Dataverse, Azure AI Search, RAG concepts | `trial` | 3 h | AB-620, APL-6006 |
 | 03 | [Topics, variables and prompt engineering](modules/03-topics-and-prompts/README.md) | topics, Power Fx, prompt tool, content moderation | `trial` | 3 h | AB-620 |
 | 04 | [Tools](modules/04-tools/README.md) | connectors, agent flows, REST API tool, custom connector to an Azure Function | `needs-licence` | 4 h | AB-620, AB-410 |
-| 05 | [Dataverse data model and security](modules/05-dataverse-and-security/README.md) | tables, relationships, security roles, column security, Dataverse knowledge | `trial` `needs-licence` | 3 h | AB-410, AB-620 |
+| 05 | [Dataverse data model and security](modules/05-dataverse-and-security/README.md) | tables, relationships, security roles, column security, Dataverse knowledge | `trial` `needs-licence` `needs-admin` | 3 h | AB-410, AB-620 |
 | 06 | [Automation and human in the loop](modules/06-automation-and-human-in-the-loop/README.md) | approvals, request for information, autonomous agents, event triggers | `trial` `needs-licence` | 4 h | AB-620 |
 | 07 | MCP tools in Copilot Studio | MCP servers, Streamable HTTP, auth, governance | `needs-licence` | 3 h | AB-620 |
 | 08 | Multi-agent | child agents, connected agents, A2A, Foundry agents | `needs-licence` | 4 h | AB-620, AB-100 |
@@ -124,7 +124,7 @@ You need:
 
 - an organizational (Microsoft Entra ID) account;
 - an existing **managed developer environment or sandbox** (unmanaged developer environments are retired);
-- the [Power Platform CLI](https://learn.microsoft.com/en-us/power-platform/developer/cli/introduction).
+- the tools from [module 00, task 3](modules/00-setup/README.md#task-3-install-the-tools): Git, PowerShell 7, .NET SDK 10 and the Power Platform CLI (`pac`). For Azure, add `azd` and Python. The page says why you need each one and which version is safe.
 
 **1. Clone your fork.**
 
@@ -150,6 +150,8 @@ On macOS or Linux, run the bash script instead:
 **4. Optional: deploy the Azure parts.**
 
 ```powershell
+azd auth login
+azd env new fhw-dev
 azd env set DEPLOYMENT_PROFILE free
 azd up
 ```
@@ -198,7 +200,7 @@ Sources and dates are in [docs/research-notes.md](docs/research-notes.md).
 src/solutions/      Power Platform solutions as source (packed by CI and by setup)
 src/knowledge/      Fernhollow policy documents (knowledge files)
 src/connectors/     custom connector definitions
-src/data/           sample Dataverse rows
+src/data/           sample Dataverse rows, people, approval bands and role privileges
 src/azure/          Azure Functions code (asset lookup API)
 infra/              Bicep for azd (profiles: free, payg)
 eval/               evaluation test set, rubric and recorded results

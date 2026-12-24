@@ -9,8 +9,8 @@
     "searchSku": { "value": "${AZURE_SEARCH_SKU=free}" },
     "existingSearchEndpoint": { "value": "${AZURE_EXISTING_SEARCH_ENDPOINT=}" },
     "existingFoundryEndpoint": { "value": "${AZURE_EXISTING_FOUNDRY_ENDPOINT=}" },
-    "chatModelName": { "value": "${AZURE_CHAT_MODEL=gpt-4.1-mini}" },
-    "chatModelVersion": { "value": "${AZURE_CHAT_MODEL_VERSION=2025-04-14}" },
+    "chatModelName": { "value": "${AZURE_CHAT_MODEL=gpt-5.4-mini}" },
+    "chatModelVersion": { "value": "${AZURE_CHAT_MODEL_VERSION=2026-03-17}" },
     "chatModelCapacity": { "value": "${AZURE_CHAT_MODEL_CAPACITY=10}" },
     "budgetAmount": { "value": "${AZURE_BUDGET_AMOUNT=10}" },
     "budgetContactEmail": { "value": "${AZURE_BUDGET_EMAIL=}" }

@@ -45,19 +45,19 @@ Add a small script `eval/to_copilot_studio.py` that does the conversion, so othe
 - **Difficulty:** intermediate
 - **Level:** `architect`
 
-Create a small `Vendor` table in the FernhollowCore solution with 10 fictional vendors:
+Create the `Vendor` table in the FernhollowCore solution and load the 14 fictional vendors from [src/data/vendors.csv](../../src/data/vendors.csv). The columns are:
 
-- name;
+- vendor code;
 - category;
 - approved yes or no;
 - safety-critical items yes or no.
 
-Add it as Dataverse knowledge, so the agent can answer "Is vendor V-014 approved for fall-protection harnesses?" Use codes like V-001, not invented names, so nobody mistakes them for real organizations.
+Add it as Dataverse knowledge, so the agent can answer "Is vendor V-014 approved for fall-protection harnesses?" The vendors have codes such as V-001, not names, so nobody mistakes them for real organizations.
 
 **Done when:**
 
 - the table is in `src/solutions/FernhollowCore` as unpacked source;
-- sample rows are in `src/data/`;
+- the 14 rows from `src/data/vendors.csv` are loaded;
 - 3 new eval questions pass.
 
 **Hints:** [Add existing knowledge sources](https://learn.microsoft.com/en-us/microsoft-copilot-studio/knowledge-add-existing-copilot). Module 05 builds on this table.
@@ -70,11 +70,11 @@ Add it as Dataverse knowledge, so the agent can answer "Is vendor V-014 approved
 
 Pick one way of writing the knowledge files that might affect retrieval quality:
 
-- one big combined file vs the five files;
+- one big combined file vs the seven files;
 - with vs without `##` headings;
 - tables vs prose.
 
-Run the same 21 policy questions on both versions and compare the scores.
+Run the same policy questions (tag `policy`) on both versions and compare the scores.
 
 **Done when:**
 

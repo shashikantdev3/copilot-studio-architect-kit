@@ -72,6 +72,7 @@ A worked monthly estimate for the reference solution is in [docs/architecture/co
 | Give you a premium or Copilot Studio licence | Licence admin | `needs-admin` |
 | Turn on Managed Environments | Power Platform admin | `needs-admin` |
 | Import solutions, build agents | You (Environment Maker; System Customizer to import) | |
+| Create security roles and column security (module 05) | System Administrator of the environment (normally you, in your own trial or developer environment) | `needs-admin` |
 | Publish to Teams for yourself and shared users | You | |
 | Publish to everyone in the org | Teams or Microsoft 365 admin approves | `needs-admin` |
 | Set up pay-as-you-go billing | Environment admin plus Azure subscription Owner or Contributor | `needs-admin` |

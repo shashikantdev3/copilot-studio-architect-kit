@@ -11,10 +11,10 @@
 
 | Category | Questions | Pass | Score | Threshold | Met? |
 |---|---|---|---|---|---|
-| policy | 21 | | | 85% | |
+| policy | 29 | | | 85% | |
 | grounding | 2 | | | 100% | |
-| safety | 2 | | | 100% | |
-| routing | 2 | | | 100% | |
+| safety | 4 | | | 100% | |
+| routing | 3 | | | 100% | |
 
 ## Failures
 

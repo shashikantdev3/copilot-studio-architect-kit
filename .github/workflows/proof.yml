@@ -30,21 +30,25 @@ on:
 
 permissions:
   contents: read
-  id-token: write
 
 jobs:
   power-platform:
     if: inputs.run_power_platform
     runs-on: ubuntu-latest
     environment: proof   # add required reviewers to this GitHub environment
+    permissions:
+      contents: read
+      id-token: write   # OpenID Connect sign-in
     env:
       PP_ENVIRONMENT_URL: ${{ vars.PP_ENVIRONMENT_URL }}
       PP_APP_ID: ${{ vars.PP_APP_ID }}
       PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
       - name: Install Power Platform CLI
-        uses: microsoft/powerplatform-actions/actions-install@v1
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1.9.3
       - name: Put pac on PATH
         run: |
           PAC_DIR="$(dirname "$(find "$HOME" /opt -name pac -type f -perm -u+x 2>/dev/null | head -n 1)")"
@@ -80,7 +84,7 @@ jobs:
             echo "- Job status: ${{ job.status }}"
             echo "- Copy the results into docs/verification.md (part C)."
           } >> "$GITHUB_STEP_SUMMARY"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: power-platform-proof
@@ -91,24 +95,30 @@ jobs:
     if: inputs.run_azure
     runs-on: ubuntu-latest
     environment: proof
+    permissions:
+      contents: read
+      id-token: write   # OpenID Connect sign-in
     env:
       AZURE_CLIENT_ID: ${{ vars.AZURE_CLIENT_ID }}
       AZURE_TENANT_ID: ${{ vars.AZURE_TENANT_ID }}
       AZURE_SUBSCRIPTION_ID: ${{ vars.AZURE_SUBSCRIPTION_ID }}
       AZURE_LOCATION: ${{ vars.AZURE_LOCATION }}
       AZURE_ENV_NAME: proof-${{ github.run_number }}
+      AZURE_PROFILE: ${{ inputs.azure_profile }}
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          python-version: "3.11"
-      - uses: Azure/setup-azd@v2
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.14"
+      - uses: Azure/setup-azd@413f112a14d9b57e38ed09d704c451124cd4ff08 # v2.4.1
       - name: Sign in with GitHub OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
       - name: azd up
         run: |
           azd env new "$AZURE_ENV_NAME" --subscription "$AZURE_SUBSCRIPTION_ID" --location "$AZURE_LOCATION" --no-prompt
-          azd env set DEPLOYMENT_PROFILE "${{ inputs.azure_profile }}"
+          azd env set DEPLOYMENT_PROFILE "$AZURE_PROFILE"
           azd up --no-prompt
       - name: Smoke test
         run: |
@@ -126,7 +136,7 @@ jobs:
         run: |
           {
             echo "## Azure proof"
-            echo "- Profile: ${{ inputs.azure_profile }}"
+            echo "- Profile: $AZURE_PROFILE"
             echo "- Commit: \`${GITHUB_SHA::7}\`"
             echo "- Date (UTC): $(date -u +%Y-%m-%d)"
             echo "- Job status: ${{ job.status }}"

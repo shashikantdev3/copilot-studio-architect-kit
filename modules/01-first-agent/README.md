@@ -27,7 +27,7 @@
 
 **Fernhollow Help:**
 
-- It already has instructions, three conversation starters and three topics.
+- It already has instructions, three conversation starters and eleven topics. Nine are **system topics**, which Copilot Studio puts in every agent. Fernhollow changed two of them: Conversation Start and Escalate. The other two topics are Greeting and Start Over.
 - In this module you take it apart, then build a small agent of your own to see each piece work.
 
 ## 2. Architect depth

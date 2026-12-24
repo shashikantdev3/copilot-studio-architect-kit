@@ -29,7 +29,7 @@ They print a clear next step for each missing item.
 - **Difficulty:** intermediate
 - **Level:** `architect`
 
-Add a `.devcontainer/` that installs the .NET SDK, `pac`, `azd`, Python 3.11 and Node. Then a learner can run module 00 from GitHub Codespaces with device-code sign-in.
+Add a `.devcontainer/` that installs the .NET SDK, `pac`, `azd`, Python 3.14 and Node. Then a learner can run module 00 from GitHub Codespaces with device-code sign-in.
 
 **Done when:**
 
