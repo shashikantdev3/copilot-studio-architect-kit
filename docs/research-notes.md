@@ -1,6 +1,6 @@
 # Research notes (low-code track)
 
-**Checked:** 3 December 2026, on learn.microsoft.com and official Microsoft pages.
+**Checked:** 3 December 2026, on learn.microsoft.com and official Microsoft pages. Modules 07 to 16 were researched later, on 24 and 25 December 2026. Their sources and page dates are at the end of each module, and are not repeated here.
 **Page dates:** each link shows the date on that page (`ms.date`, and the "updated" date in brackets when it is different).
 **Rule:** if we could not confirm something, it says **NOT CONFIRMED**. Do not treat those lines as facts.
 
@@ -13,7 +13,7 @@ Products, names and limits change fast. If you find something here that is out o
 There is **no fully free path** for Copilot Studio today. Here is what each kind of learner can really do.
 
 | You have | What you can do | What you cannot do |
-|---|---|---|
+| --- | --- | --- |
 | **Only a personal Microsoft account** (outlook.com, gmail) | Read the docs. Do the Azure parts with an Azure free account (200 USD credit for 30 days). | Copilot Studio trial and the Power Apps Developer Plan both reject personal accounts. No Power Platform admin center. |
 | **An organizational (Entra ID) account, no special licence** | Start a Copilot Studio trial (if your admin allows self sign-up). Build and test agents in the test pane. Use standard connectors. Maybe start a 30-day trial environment. | Publish an agent to any channel. Use premium or custom connectors in flows. Create a production or developer environment yourself. Guest accounts get nothing. |
 | **A premium licence plus a managed environment in a team or enterprise tenant** | Everything in this repo: build, run, publish, premium and custom connectors, Dataverse, pipelines. | Runtime still uses Copilot Credits from a tenant pack or pay-as-you-go. Org-wide publishing still needs an admin to approve. |
@@ -114,7 +114,7 @@ Source: [Billing and licensing](https://learn.microsoft.com/en-us/microsoft-copi
 Source: [Copilot Credits management](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management) (2026-11-24 [2026-11-25])
 
 | Feature | Credits |
-|---|---|
+| --- | --- |
 | Classic answer | 1 |
 | Generative answer | 2 |
 | Agent action | 5 |
@@ -171,7 +171,7 @@ Source: [Managed Environments licensing](https://learn.microsoft.com/en-us/power
 This table drives the `needs-admin` label. "Env admin" means the Environment Admin security role in one environment. "PP admin" means the Entra role Power Platform Administrator (or Dynamics 365 Administrator or Global Administrator).
 
 | Action | Who can do it | Source |
-|---|---|---|
+| --- | --- | --- |
 | Create environments when creation is restricted | PP admin | [Control environment creation](https://learn.microsoft.com/en-us/power-platform/admin/control-environment-creation) (2026-10-06) |
 | Turn Managed Environments on or off | PP admin only (not Env admin) | [Enable Managed Environments](https://learn.microsoft.com/en-us/power-platform/admin/managed-environment-enable) (2026-06-24) |
 | Turn on environment routing (managed developer environments) | PP admin | [Default environment routing](https://learn.microsoft.com/en-us/power-platform/admin/default-environment-routing) |
@@ -321,7 +321,7 @@ Source: [VS Code extension overview](https://learn.microsoft.com/en-us/microsoft
 ### 5.7 What a script can do, and what needs a person
 
 | Step | Script (`pac`) | Needs the UI or an admin |
-|---|---|---|
+| --- | --- | --- |
 | Sign in | Yes (interactive, device code, service principal, federated) | |
 | Create or reset an environment, turn on Managed Environments | Yes, **with admin rights** | PP admin |
 | Pack, import, publish a solution | Yes | |
@@ -345,6 +345,7 @@ Source: [VS Code extension overview](https://learn.microsoft.com/en-us/microsoft
   - **Customer Conversation harness:** voice and chat contact-centre work.
   - **Standard harness:** rule-based agents and agent flows.
   [Harnesses overview](https://learn.microsoft.com/en-us/microsoft-copilot-studio/harnesses-overview) (2026-11-13 [2026-11-27])
+- A page of 16 December 2026 names a fourth, the **Copilot chat harness**, for agents inside Microsoft Copilot. The home page now starts with the Microsoft Copilot harness. The standard harness is behind **Open classic experience** ([Switch experiences](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/switch-experiences)).
 - Most feature pages below describe the **standard harness**.
 - The **Microsoft Copilot harness GA status is NOT CONFIRMED**. "Upgrade agents to the Microsoft Copilot harness" is labelled preview.
 - AB-620 and APL-6006 are moving to the Microsoft Copilot harness (section 8).
@@ -511,7 +512,7 @@ Source: [Extend Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microso
 ## 7. Azure parts (fusion modules)
 
 - **Azure free account:** 200 USD credit for up to 30 days, then move to pay-as-you-go or services stop ([Azure account](https://azure.microsoft.com/en-us/pricing/purchase-options/azure-account), no date).
-- **Azure AI Search (Foundry IQ):**
+- **Azure AI Search** (renamed Foundry IQ in November 2026, see [old names and new names](names-old-and-new.md))**:**
   - **Free tier:** 50 MB, 3 indexes, one per subscription, and it may be deleted when inactive.
   - **Serverless tier:** a newer tier, billed since 13 Sep 2026.
   [Search limits](https://learn.microsoft.com/en-us/azure/search/search-limits-quotas-capacity) (2026-11-24 [2026-11-30])
@@ -526,7 +527,7 @@ Source: [Extend Microsoft 365 Copilot](https://learn.microsoft.com/en-us/microso
 ## 8. Certifications
 
 | Code | Title | Status (3 Dec 2026) | Link |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | AB-620 | AI Agent Builder Associate | Live. Being updated to the Microsoft Copilot harness by 18 Dec 2026; "Configure topics" and "Integrate agents with Azure" are removed from the skills | [Cert](https://learn.microsoft.com/en-us/credentials/certifications/ai-agent-builder-associate/), [study guide](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/ab-620) (2026-10-10 [2026-11-30]) |
 | AB-410 | Intelligent Applications Builder Associate | Live, update due 18 Dec 2026 | [Cert](https://learn.microsoft.com/en-us/credentials/certifications/intelligent-applications-builder-associate/) (2026-11-19) |
 | AB-100 | Agentic AI Business Solutions Architect Expert | Live; also needs one of AB-620, AB-410, PL-400, AI-103 and others | [Cert](https://learn.microsoft.com/en-us/credentials/certifications/agentic-ai-business-solutions-architect/) (2026-11-21) |

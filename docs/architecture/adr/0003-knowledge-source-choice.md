@@ -22,7 +22,7 @@ The agent answers from about seven policy documents today. More will come later,
 2. **SharePoint.**
    - Pros: the real source of truth; respects the user's permissions.
    - Cons: needs a site and end-user authentication; limited to 25 URLs with generative orchestration.
-3. **Azure AI Search.**
+3. **Azure AI Search** (named Foundry IQ since November 2026)**.**
    - Pros: full control of indexing and ranking; scales to large corpora; shared with pro-code apps.
    - Cons: costs money above the free tier; we own the ingestion pipeline and the permission model.
 4. **Dataverse tables.**

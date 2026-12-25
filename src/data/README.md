@@ -5,7 +5,7 @@ Fictional data for Fernhollow: rows for the three Dataverse tables from [module 
 ## Table rows
 
 | File | Table | Rows | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [assets.csv](assets.csv) | Asset (`fhw_asset`) | 34 | The same devices as the asset API's `sample_assets.json`. Every person in `people.csv` has the devices for their role, and each region has a loan tablet. Statuses are a snapshot of 1 December 2026. |
 | [vendors.csv](vendors.csv) | Vendor (`fhw_vendor`) | 14 | V-011, V-013 and V-014 are **not** approved. Used by challenge C02.3. |
 | [requests.csv](requests.csv) | Request (`fhw_request`) | 15 | Every category, urgency and status appears. Open Procurement requests follow the default approval limit (500 EUR), and an unapproved vendor for a safety-critical item always needs approval. |
@@ -13,7 +13,7 @@ Fictional data for Fernhollow: rows for the three Dataverse tables from [module 
 ## Reference lists (not tables)
 
 | File | Rows | Use it for |
-|---|---|---|
+| --- | --- | --- |
 | [people.csv](people.csv) | 21 | Who works where, who their line manager is, and which security role they get. Use it to choose test users (module 05) and approvers (module 06). The other 1,779 employees are not listed. |
 | [approval-matrix.csv](approval-matrix.csv) | 4 | The approval bands from the purchasing policy, in a form a flow or a test can read. |
 | [security-roles.csv](security-roles.csv) | 12 | The exact table privileges for the four security roles. |

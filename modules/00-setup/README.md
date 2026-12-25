@@ -1,7 +1,7 @@
 # 00. Setup, licences and cost safety
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `free-tier` `trial` `needs-licence` | 2 h | AB-620 (ALM basics) | 0 |
 
 **What you will be able to do:**
@@ -18,7 +18,7 @@
 Pick the path that matches what you have. You can change paths later; nothing in the repo is tied to one licence or one Azure subscription. The full table, with modules per path, is in the [README](../../README.md#choose-your-setup).
 
 | Path | Do these tasks | Skip |
-|---|---|---|
+| --- | --- | --- |
 | **Local only** (no tenant yet) | 1 (read it), 3, plus "Local work" below | 2, 4 to 7 until you have an environment |
 | **Copilot Studio trial or trial environment** | 1 to 5 | 6 and 7 if you have no Azure |
 | **Managed developer environment or an existing team or enterprise environment** | 1, 3 to 7 | 2 |
@@ -60,7 +60,7 @@ To run the API itself, install [Azure Functions Core Tools](https://learn.micros
 ### Environments in December 2026
 
 | Option | Who creates it | Licence to run apps and flows | Notes |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Managed developer environment** | You, if environment routing is on or your admin allows it; otherwise an admin | Premium licence | One per user. Best for this course. |
 | **Sandbox** | Admin, or you if allowed and the tenant has 1 GB capacity | Premium licence if managed | Good for a shared team space |
 | **Trial environment** | You, with a trial licence | Trial | Deleted after 30 days (one 30-day extension) |
@@ -82,7 +82,7 @@ To run the API itself, install [Azure Functions Core Tools](https://learn.micros
 ### What the setup script automates, and what it cannot
 
 | Step | Automated? |
-|---|---|
+| --- | --- |
 | Sign in (`pac auth create`) | Yes (browser or device code) |
 | Pack solutions from source | Yes |
 | Import Core with environment variable values, then Agents | Yes |
@@ -130,7 +130,7 @@ flowchart LR
 5. Fill in this table for yourself:
 
 | Question | Your answer |
-|---|---|
+| --- | --- |
 | Organizational account (member, not guest)? | |
 | Copilot Studio access: trial, licence, or Microsoft 365 Copilot? | |
 | Environment to use, and its type | |
@@ -165,7 +165,7 @@ flowchart LR
 **What each tool is for.** Install only what your path needs. The versions are the ones we checked on 24 Dec 2026: current, supported and with no open security advisory that we found. A newer patch release of the same line is fine.
 
 | Tool | Why you need it | Version | Needed for |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | [Git](https://git-scm.com/downloads) | Copy the repo and send pull requests | 2.56.1 or later | Everything |
 | [PowerShell 7](https://learn.microsoft.com/en-us/powershell/scripting/install/installing-powershell) (`pwsh`) | Runs `setup.ps1`. The older Windows PowerShell 5.1 blocks script files by default | 7.6.11 or 7.7.1 | Task 4 on Windows |
 | [.NET SDK](https://dotnet.microsoft.com/download/dotnet/10.0) | Only to install `pac`. You write no .NET code | 10.0.405. Do not install .NET 8 or 9: their support ended on 10 Nov 2026 | Task 4 |
@@ -173,18 +173,18 @@ flowchart LR
 | [Azure Developer CLI](https://learn.microsoft.com/en-us/azure/developer/azure-developer-cli/install-azd) (`azd`) | Creates and removes the Azure parts with one command | 1.41.0. It must be 1.24.0 or later | Tasks 6 and 7 |
 | [Python](https://www.python.org/downloads/) | Fills the search index, runs the local checks | 3.14.11. It must be 3.11 or later, and 3.13 or later to run the asset API on your computer | Tasks 6 and 7, local work |
 | [Azure Functions Core Tools](https://learn.microsoft.com/en-us/azure/azure-functions/functions-run-local) (`func`) | Runs the asset API on your computer | 4.17.0 | Optional |
-| [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (`az`) | Reads the function key in module 04. The Azure portal can do the same | Current version | Optional |
+| [Azure CLI](https://learn.microsoft.com/en-us/cli/azure/install-azure-cli) (`az`) | Reads the function key in module 04. The Azure portal can do the same | 2.94.1 | Optional |
 
 **On Windows:**
 
 1. Install the tools you need:
 
    ```powershell
-   winget install --id Git.Git --exact
-   winget install --id Microsoft.PowerShell --exact
-   winget install --id Microsoft.DotNet.SDK.10 --exact
-   winget install --id Microsoft.Azd --exact
-   winget install --id Python.Python.3.14 --exact
+   winget install --id Git.Git --exact --source winget --version 2.56.1.2
+   winget install --id Microsoft.PowerShell --exact --source winget --version 7.7.1.0
+   winget install --id Microsoft.DotNet.SDK.10 --exact --source winget --version 10.0.405
+   winget install --id Microsoft.Azd --exact --source winget --version 1.41.100
+   winget install --id Python.Python.3.14 --exact --source winget --version 3.14.11
    ```
 
 2. Open a **new** terminal with PowerShell 7 (`pwsh`), so it finds the new tools.
@@ -316,7 +316,7 @@ On macOS or Linux:
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Using a guest account | Copilot Studio refuses access | Ask for a member account in the tenant |
 | Importing into the default environment | Works, but later modules need premium features, and you mix course work with personal work | Use a managed developer environment or sandbox |
 | Running `setup.ps1` in Windows PowerShell 5.1 | "Running scripts is disabled on this system" | Open PowerShell 7 (`pwsh`) and run it there |
@@ -337,7 +337,7 @@ More in [interview prep](../../docs/interview-prep.md).
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Test and manage agents: ALM and Pipelines (basics) |
 | AB-100 | Deploy AI-powered business solutions: environment strategy |
 

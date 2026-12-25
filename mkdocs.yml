@@ -4,6 +4,8 @@ site_url: https://shashikantdev3.github.io/copilot-studio-architect-kit/
 repo_url: https://github.com/shashikantdev3/copilot-studio-architect-kit
 edit_uri: edit/main/
 docs_dir: site-src
+hooks:
+  - scripts/site_links.py   # links to scripts/ and src/ go to GitHub
 
 theme:
   name: material
@@ -15,6 +17,7 @@ theme:
 
 markdown_extensions:
   - admonition
+  - md_in_html  # tables inside <details markdown="1">
   - tables
   - toc:
       permalink: true
@@ -35,7 +38,16 @@ nav:
       - 04 Tools: modules/04-tools/README.md
       - 05 Dataverse and security: modules/05-dataverse-and-security/README.md
       - 06 Automation and human in the loop: modules/06-automation-and-human-in-the-loop/README.md
-      - 16 Architecture practice (planned): modules/16-architecture-practice/README.md
+      - 07 MCP tools: modules/07-mcp-tools/README.md
+      - 08 Multi-agent: modules/08-multi-agent/README.md
+      - 09 Identity: modules/09-identity/README.md
+      - 10 Microsoft 365 Copilot: modules/10-microsoft-365-copilot/README.md
+      - 11 Fusion with Azure: modules/11-fusion-with-azure/README.md
+      - 12 Quality and observability: modules/12-quality-and-observability/README.md
+      - 13 Responsible AI and security: modules/13-responsible-ai-and-security/README.md
+      - 14 ALM: modules/14-alm/README.md
+      - 15 Governance: modules/15-governance/README.md
+      - 16 Architecture practice: modules/16-architecture-practice/README.md
   - Architecture:
       - Overview: docs/architecture/README.md
       - Data model and security: docs/architecture/data-model.md
@@ -47,7 +59,10 @@ nav:
   - Capstone: docs/capstone.md
   - Challenges: docs/challenges.md
   - Glossary: docs/glossary.md
+  - Old and new names: docs/names-old-and-new.md
+  - Platform map: docs/platform-map.md
   - Interview prep: docs/interview-prep.md
   - Research notes: docs/research-notes.md
   - Verification: docs/verification.md
   - Contributing: CONTRIBUTING.md
+  - Security: SECURITY.md

@@ -1,7 +1,7 @@
 # NN. Module title
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `trial` | 3 h | AB-620 | 2 |
 
 **What you will be able to do:**
@@ -50,7 +50,7 @@ flowchart LR
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 
 ## 6. Interview questions
 
@@ -59,7 +59,7 @@ flowchart LR
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 
 ## 8. Challenges
 

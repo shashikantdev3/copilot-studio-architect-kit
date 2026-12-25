@@ -1,7 +1,7 @@
 # 03. Topics, variables and prompt engineering
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `trial` | 3 h | AB-620 | 2 |
 
 **What you will be able to do:**
@@ -37,7 +37,7 @@
 ### Where each piece of logic belongs
 
 | Logic | Best place | Why |
-|---|---|---|
+| --- | --- | --- |
 | Behaviour on every turn (scope, tone, refusals) | Agent instructions | Applies everywhere |
 | A process with required fields and order | Topic | Deterministic, testable, cheap (classic answers cost 1 credit) |
 | Turning free text into structured data, classifying, summarising | Prompt tool | Reusable, versioned, testable on its own |
@@ -63,7 +63,7 @@
 ### Variables
 
 | Scope | Lives for | Example |
-|---|---|---|
+| --- | --- | --- |
 | Topic | One topic run | `Topic.Category` |
 | Global | The whole conversation | `Global.UserRegion` |
 | System | Set by Copilot Studio | `System.User.DisplayName`, `System.Conversation.Id` |
@@ -198,7 +198,7 @@ Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Topic description says only "Raise a request" | The planner also uses it for policy questions | "Use when... Do not use for..." |
 | Asking every question even when the user already said it | Annoying, and users drop off | Topic inputs with descriptions, and ask only when empty |
 | Letting the model decide approval limits | Wrong or manipulable decisions | Read `fhw_ApprovalLimitEur` and compare with Power Fx or in a flow |
@@ -215,7 +215,7 @@ Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Plan and configure agent solutions: instructions, workflows, model selection. (Note: the updated exam removes "Configure topics" as a separate skill; topics still matter in real projects.) |
 | AB-410 | Build business application logic (Power Fx) |
 

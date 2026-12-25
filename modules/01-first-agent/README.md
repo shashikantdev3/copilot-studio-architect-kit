@@ -1,7 +1,7 @@
 # 01. First agent
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `trial` | 2 h | AB-620, APL-6006 | 1 |
 
 **What you will be able to do:**
@@ -14,6 +14,8 @@
 **Before you start:** [module 00](../00-setup/README.md) tasks 4 and 5. Fernhollow Help is imported, and its knowledge is uploaded.
 
 ## 1. The idea in plain words
+
+> **Old name:** Copilot Studio was called **Power Virtual Agents** until November 2023, and agents were called bots. Older texts still say so. See [old names and new names](../../docs/names-old-and-new.md).
 
 **What an agent is:**
 
@@ -35,7 +37,7 @@
 ### What goes where
 
 | Need | Put it in | Why |
-|---|---|---|
+| --- | --- | --- |
 | Scope, tone, refusals, "never do X" | Instructions | Applies to every turn |
 | Facts that change (policies) | Knowledge | Updated without touching the agent |
 | A process with required steps (raise a request) | Topic | Same steps every time; testable |
@@ -45,7 +47,7 @@
 ### Orchestration
 
 | | Classic | Generative |
-|---|---|---|
+| --- | --- | --- |
 | How it picks | Trigger phrases on topics | Descriptions of topics, tools, knowledge, agents |
 | Cost per answer | Classic answer: 1 credit | Generative answer: 2 credits |
 | Needed for | | MCP tools, event triggers, multi-agent |
@@ -61,13 +63,17 @@ Copilot Studio now runs agents on one of three **harnesses**:
 - **Microsoft Copilot:** reasoning-heavy, multi-step work with skills, memory and a sandbox. Upgrading to it is labelled preview.
 - **Customer Conversation:** contact-centre voice and chat.
 
+A newer page names a fourth, the **Copilot chat** harness, for agents inside Microsoft Copilot ([module 10](../10-microsoft-365-copilot/README.md)).
+
+**Two looks of Copilot Studio:** the home page now starts with the Microsoft Copilot harness. The steps in this course need the standard harness, which Microsoft calls the **classic experience**. Task 2 shows how to open it ([source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/agents-experience/switch-experiences), 2026-12-16).
+
 This repo builds on the standard harness first ([ADR 0004](../../docs/architecture/adr/0004-standard-harness-first.md)). AB-620 (from 18 Dec 2026) and APL-6006 use the Microsoft Copilot harness, so do challenge C01.2 if you are preparing for them.
 
 ### Models
 
 - **Default:** the default model is called **GPT Chat Latest**. Prefer it over a fixed version, because Microsoft retires versions often.
 - **Other providers:** Anthropic models are available, but an admin must turn them on in two admin centers, and data may leave your region.
-- **Bring your own:** a Foundry model works only for **prompts**, not as the agent's main model (module 11).
+- **Bring your own:** a Foundry model works only for **prompts**, not as the agent's main model ([module 11](../11-fusion-with-azure/README.md)).
 
 ### Settings that matter
 
@@ -104,10 +110,11 @@ flowchart TB
 
 **Cost:** `trial` · **Time:** 30 min
 
-1. In Copilot Studio, open **Solutions**, then **FernhollowAgents**, then **New, Agent**. Creating it inside the solution means it can be exported.
-2. Name it "Fernhollow Safety Helper". Write instructions in your own words. It answers only about the safety rules in `src/knowledge/hr-overtime-and-callout-policy.md`, and must refuse anything else.
-3. Upload that one file as knowledge.
-4. Add two conversation starters.
+1. Open the classic experience: on the Copilot Studio home page, select the three dots at the bottom of the side bar, then **Open classic experience**. It lasts for this session only, so do it again next time.
+2. Open **Solutions**, then **FernhollowAgents**, then **New, Agent**. Creating it inside the solution means it can be exported.
+3. Name it "Fernhollow Safety Helper". Write instructions in your own words. It answers only about the safety rules in `src/knowledge/hr-overtime-and-callout-policy.md`, and must refuse anything else.
+4. Upload that one file as knowledge.
+5. Add two conversation starters.
 
 **Verify:**
 
@@ -153,7 +160,8 @@ Ask Fernhollow Help these, and note what happens:
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
+| Building on the wrong harness | There is no **Topics** page, and the steps do not match your screen | Open the classic experience and create the agent again (task 2, step 1) |
 | Creating the agent outside the solution | It is not exported, so your PR is empty | Create agents from inside the solution, or add them with "Add existing" |
 | Long, vague instructions | The planner ignores parts or picks the wrong tool | Short sections: purpose, how to answer, must not do |
 | Leaving "Allow ungrounded responses" on | The agent invents plausible policies | Turn it off for policy agents |
@@ -170,7 +178,7 @@ Ask Fernhollow Help these, and note what happens:
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Plan and configure agent solutions: identity, instructions, model selection |
 | APL-6006 | Create and configure an agent; generative AI settings |
 

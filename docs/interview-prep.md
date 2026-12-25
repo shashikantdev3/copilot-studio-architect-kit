@@ -7,6 +7,22 @@ Practice for AI engineer and AI architect interviews on Copilot Studio and Power
 
 The model answers are one good answer, not the only one. Say your assumptions out loud, give trade-offs, and name what you would measure.
 
+**More questions, by topic.** Section 6 of each module has short questions with answers:
+
+| Topic | Module |
+| --- | --- |
+| Tools, credentials, slow flows | [04](../modules/04-tools/README.md#6-interview-questions) |
+| Dataverse, roles, approvals | [05](../modules/05-dataverse-and-security/README.md#6-interview-questions), [06](../modules/06-automation-and-human-in-the-loop/README.md#6-interview-questions) |
+| MCP | [07](../modules/07-mcp-tools/README.md#6-interview-questions) |
+| One agent or several | [08](../modules/08-multi-agent/README.md#6-interview-questions) |
+| Identity | [09](../modules/09-identity/README.md#6-interview-questions) |
+| Microsoft 365 Copilot | [10](../modules/10-microsoft-365-copilot/README.md#6-interview-questions) |
+| Search and Azure | [11](../modules/11-fusion-with-azure/README.md#6-interview-questions) |
+| Evaluation and monitoring | [12](../modules/12-quality-and-observability/README.md#6-interview-questions) |
+| Attacks and responsible AI | [13](../modules/13-responsible-ai-and-security/README.md#6-interview-questions) |
+| Releases and governance | [14](../modules/14-alm/README.md#6-interview-questions), [15](../modules/15-governance/README.md#6-interview-questions) |
+| Cost and design reviews | [16](../modules/16-architecture-practice/README.md#7-interview-questions) |
+
 ## Part 1. Explain it in 60 seconds
 
 ### Generative vs classic orchestration
@@ -199,4 +215,4 @@ Use per-agent limits and measure credits per conversation.
    - risk closed;
    - value delivered by the top 10 agents.
 
-More scenarios are added with each module. Contributions welcome: see [CONTRIBUTING.md](../CONTRIBUTING.md).
+Do you have a good scenario from a public source or your own practice? See [CONTRIBUTING.md](../CONTRIBUTING.md). Never use a real interview question that you promised to keep secret.

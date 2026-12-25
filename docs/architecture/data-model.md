@@ -41,7 +41,7 @@ erDiagram
 ```
 
 | Table | Ownership | Why |
-|---|---|---|
+| --- | --- | --- |
 | Request | **User or team** | Rows belong to people. Access levels such as "own rows" and "my business unit" need user or team ownership. |
 | Asset | **Organization** | Reference data for the service desk. Employees see their own devices through the asset API and the owner check in module 04, not the table. |
 | Vendor | **Organization** | Reference data. Everyone may read it, and only Procurement changes it. |
@@ -65,7 +65,7 @@ Access levels, from widest to narrowest: Organization, Parent: Child Business Un
 Each custom role is added **on top of** Basic User, which gives the minimum privileges for the core tables.
 
 | Role | Request | Asset | Vendor |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Fernhollow Employee** | Read: **User** (own rows) | None | Read: Organization |
 | **Fernhollow Service Desk** | Read, Write, Append, Assign: **Business Unit** | Read, Write, Append to: Organization | Read, Append to: Organization |
 | **Fernhollow Procurement** | Read, Write, Append: **Business Unit** | Read: Organization | Create, Read, Write, Append to: Organization |
@@ -88,7 +88,7 @@ The same table, one column per privilege, is in [src/data/security-roles.csv](..
 **Internal note** and **Triage note** on Request are secured columns. Two column security profiles control them:
 
 | Profile | Members | Internal note | Triage note |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Fernhollow Service Desk notes** | Service desk and Procurement | Read, Update | Read |
 | **Fernhollow Agent notes** | The identity of the agent flows | Update | Update |
 
@@ -102,7 +102,7 @@ The same table, one column per privilege, is in [src/data/security-roles.csv](..
 [src/data/people.csv](../../src/data/people.csv) lists 21 fictional people with their region, line manager and security role. Copy the pattern to your own test accounts. Two accounts are enough for this course:
 
 | Your test account plays | Role | What it proves |
-|---|---|---|
+| --- | --- | --- |
 | A field technician, for example Aino Virtanen | Basic User and Fernhollow Employee | Sees own requests only, and no notes |
 | A service desk analyst, for example Mei Tanaka | Basic User and Fernhollow Service Desk | Sees the requests of the business unit, with notes |
 
@@ -111,7 +111,7 @@ The same table, one column per privilege, is in [src/data/security-roles.csv](..
 The [purchasing policy](../../src/knowledge/procurement-purchasing-policy.md) sets the bands. [src/data/approval-matrix.csv](../../src/data/approval-matrix.csv) holds the same bands for flows and tests.
 
 | Total value (EUR, without VAT) | Approvers in order |
-|---|---|
+| --- | --- |
 | Up to 500 | Line manager |
 | 500.01 to 5,000 | Line manager, Procurement |
 | 5,000.01 to 50,000 | Line manager, Procurement, Regional Director |
