@@ -5,7 +5,7 @@ How Fernhollow runs Copilot Studio safely as more teams build agents. This desig
 ## 1. Environments
 
 | Environment | Type | Managed | Purpose | Who builds there |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | Default | Default | Yes (`needs-admin`) | Personal productivity only. No shared agents. | Everyone |
 | `fhw-dev-<name>` | Managed developer | Yes | One per maker. Building and experiments. | The maker |
 | `fhw-team` | Sandbox | Yes | Shared build space for the Fernhollow Help team | Makers in the team |
@@ -20,6 +20,8 @@ How Fernhollow runs Copilot Studio safely as more teams build agents. This desig
 
 ## 2. Data policies
 
+The exact list is in [data-policy.json](../../src/governance/data-policy.json). `python scripts/check_agents.py policy` tests the agents against it ([module 15](../../modules/15-governance/README.md)).
+
 **Tenant-wide policy (`needs-admin`):**
 
 - **Business group:**
@@ -27,24 +29,26 @@ How Fernhollow runs Copilot Studio safely as more teams build agents. This desig
   - Office 365 Users;
   - SharePoint;
   - Approvals;
-  - Microsoft Teams;
-  - the Fernhollow custom connector.
+  - Office 365 Outlook;
+  - Microsoft Teams, and the Teams and Microsoft 365 channel;
+  - "Microsoft Copilot Studio" (event triggers and evaluation) and "Application Insights in Copilot Studio";
+  - the two Fernhollow custom connectors (assets, vendor catalogue).
 - **Blocked:**
-  - social media connectors;
+  - social media connectors, for example X;
   - "Chat without Microsoft Entra ID authentication in Copilot Studio" (no anonymous agents);
   - Facebook and WhatsApp channels.
 - **HTTP:** allowed only with endpoint filtering, limited to the Fernhollow Azure Function host.
 
 **Environment policy for `fhw-prod`:**
 
-- Restrict "Microsoft Teams + Microsoft 365 Channel" to be the only channel.
-- Block Direct Line channels.
+- Everything that is not in the business group is blocked. So Teams and Microsoft 365 is the only channel, and Direct Line is blocked.
+- `fhw-test` has the same policy. Otherwise an agent passes the test and fails in production.
 
-**Later:** consider **advanced connector policies**, an allow-list of certified connectors and MCP servers, once they are GA for Copilot Studio.
+**Later:** add an **advanced connector policy**, an allow-list for certified connectors and MCP servers. It does not cover custom connectors yet, so the classic policy stays (challenge C15.3).
 
 ## 3. Managed Environments features used
 
-- **Sharing limits:** agents can be shared with security groups only, and editors are limited to the team.
+- **Sharing limits:** in developer environments no editors and at most 5 viewers. In production no editors, because nobody changes an agent there. Viewers come from security groups.
 - **Solution checker:** set to **block** on import to test and prod.
 - **Usage insights:** weekly digest to the platform team.
 - **Pipelines:** required for test and prod.
@@ -65,13 +69,13 @@ flowchart LR
 1. Makers build in their own environment, then export and unpack to a branch.
 2. A pull request runs CI, which packs the solutions and checks labels and secrets.
 3. A reviewer approves using [REVIEWING.md](../maintainers/REVIEWING.md).
-4. **Deploy to test and prod:** either GitHub Actions (service principal with federated credentials) or in-product Pipelines.
+4. **Deploy to test and prod:** either GitHub Actions ([release.yml](../../.github/workflows/release.yml), federated credentials, not run yet) or in-product Pipelines ([module 14](../../modules/14-alm/README.md)).
 5. **Deployment settings files** set environment variables and connection references per stage.
 6. **Gate:** the evaluation set must pass in test before prod (see [eval](../../eval/README.md)).
 
 ## 5. Ownership and inventory
 
-- Every agent has a named owner and a backup owner. Both are recorded in the solution description.
+- Every agent has an owner and a backup owner. Both are in [agents.json](../../src/governance/agents.json), and in the solution description.
 - **Monthly inventory review** in the Power Platform admin center (Manage, Inventory):
   - agents with no owner;
   - agents not used for 90 days;
@@ -94,7 +98,7 @@ flowchart LR
 The CoE Starter Kit is no longer actively maintained. Use the admin center features instead:
 
 | Element | What Fernhollow does |
-|---|---|
+| --- | --- |
 | Standards | This repo's CONTRIBUTING and REVIEWING guides, the ADR template, the security checklist |
 | Intake | An idea form, a review every two weeks, then a pilot or "no" |
 | Metrics | Agents in use, credits per agent, evaluation pass rate, requests resolved without a human |

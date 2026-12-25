@@ -1,0 +1,53 @@
+{
+  "note": "Fernhollow's data policy as reviewable text. It is a design file: Power Platform does not import it. Names follow the admin center.",
+  "policies": [
+    {
+      "name": "Fernhollow tenant baseline",
+      "environments": [
+        "*"
+      ],
+      "business": [
+        "Microsoft Dataverse",
+        "SharePoint",
+        "Office 365 Outlook",
+        "Office 365 Users",
+        "Approvals",
+        "Microsoft Teams",
+        "Fernhollow assets",
+        "Fernhollow vendor catalogue",
+        "Microsoft Copilot Studio",
+        "Application Insights in Copilot Studio",
+        "Microsoft Teams + Microsoft 365 Channel in Copilot Studio"
+      ],
+      "blocked": [
+        "Chat without Microsoft Entra ID authentication in Copilot Studio",
+        "Facebook channel in Copilot Studio",
+        "WhatsApp channel in Copilot Studio",
+        "X"
+      ],
+      "everything_else": "non-business"
+    },
+    {
+      "name": "Fernhollow production",
+      "environments": [
+        "fhw-test",
+        "fhw-prod"
+      ],
+      "business": [
+        "Microsoft Dataverse",
+        "SharePoint",
+        "Office 365 Outlook",
+        "Office 365 Users",
+        "Approvals",
+        "Microsoft Teams",
+        "Fernhollow assets",
+        "Fernhollow vendor catalogue",
+        "Microsoft Copilot Studio",
+        "Application Insights in Copilot Studio",
+        "Microsoft Teams + Microsoft 365 Channel in Copilot Studio"
+      ],
+      "blocked": [],
+      "everything_else": "blocked"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+Agent,Owner,Environment,Environment type,Authentication,Channels,Shared with,Last published,Sessions in 90 days
+Fernhollow Help,omar.rahal@fernhollow.example,fhw-prod,Production,Microsoft Entra,Teams,All employees group,2026-12-10,412
+Fernhollow Request Triage,omar.rahal@fernhollow.example,fhw-prod,Production,Microsoft Entra,None (event trigger),Nobody,2026-12-10,96
+Fernhollow Procurement,ravi.menon@fernhollow.example,fhw-prod,Production,Microsoft Entra,Teams,Procurement group,2026-12-10,38
+Fernhollow Help (test),omar.rahal@fernhollow.example,fhw-test,Sandbox,Microsoft Entra,Teams,Test group,2026-12-09,57
+Site Lead Shift Notes,petra.novak@fernhollow.example,fhw-dev-petra,Developer,Microsoft Entra,None,Nobody,Never,0
+Expense Buddy,malik.osei@fernhollow.example,Default,Default,Microsoft Entra,Teams,Whole organisation,2026-08-19,140
+Summer Party Planner,anna.schmidt@fernhollow.example,Default,Default,Microsoft Entra,Teams,14 people,2026-06-02,0
+Supplier Hotline,kai.moreno@fernhollow.example,fhw-team,Sandbox,No authentication,Direct Line,Anyone with the link,2026-07-14,23
+Turbine Fault Helper,tomas.lindqvist@fernhollow.example,Default,Default,Microsoft Entra,Teams,31 people,2026-11-20,265
+Old Onboarding Bot,priya.lang@fernhollow.example,fhw-team,Sandbox,Microsoft Entra,Teams,New starters group,2026-01-22,0
+Contract Reader,lucy.hart@fernhollow.example,fhw-dev-lucy,Developer,Microsoft Entra,None,2 people,2026-12-01,9
+Meeting Helper,jonas.weber@fernhollow.example,fhw-dev-jonas,Developer,Microsoft Entra,None,Nobody,2026-05-30,0

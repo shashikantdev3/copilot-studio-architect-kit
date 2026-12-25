@@ -1,0 +1,197 @@
+# Release Fernhollow Help to test, then to production. Module 14, task 5.
+#
+# NEVER RUN YET: this file is checked for form only. See docs/verification.md, item 67.
+#
+# The maintainer starts it by hand on main. It never runs on pull requests.
+#   Stage "test":        build once, import the managed files into test, keep them as an artifact.
+#   Between the stages:  a person runs the evaluation in test and commits the two exported files.
+#   Stage "production":  same files, checked by hash. Evaluation gate, then a person approves, then import.
+#
+# Sign-in uses OpenID Connect, so no password is stored. GitHub environments needed: build, test, production.
+# Each has the variables PP_ENVIRONMENT_URL, PP_APP_ID, PP_TENANT_ID. test and production also have
+# DEPLOYMENT_SETTINGS (the JSON of that stage, no secrets). production needs required reviewers.
+# Not proven: that the Agents import accepts a settings file that also holds the variables of Core. If it does
+# not, make one file for each solution with `pac solution create-settings`.
+name: Release (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: "Where to deploy"
+        type: choice
+        options: [test, production]
+        default: test
+      test_run_id:
+        description: "Production only: run number (id in the address) of the test release"
+        type: string
+        default: ""
+      results_folder:
+        description: "Production only: folder with the evaluation exports, for example eval/results/release-1.1.0"
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build managed files once
+    if: inputs.stage == 'test' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: build
+    permissions:
+      contents: read
+      id-token: write   # OpenID Connect sign-in
+    env:
+      PP_ENVIRONMENT_URL: ${{ vars.PP_ENVIRONMENT_URL }}
+      PP_APP_ID: ${{ vars.PP_APP_ID }}
+      PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1.9.3
+      - name: Put pac on PATH
+        run: |
+          PAC_DIR="$(dirname "$(find "$HOME" /opt -name pac -type f -perm -u+x 2>/dev/null | head -n 1)")"
+          echo "$PAC_DIR" >> "$GITHUB_PATH"
+      - name: Sign in with GitHub OIDC
+        run: pac auth create --githubFederated --applicationId "$PP_APP_ID" --tenant "$PP_TENANT_ID" --environment "$PP_ENVIRONMENT_URL"
+      - name: Import source, export managed
+        run: |
+          mkdir -p out release
+          for s in FernhollowCore FernhollowAgents; do
+            pac solution pack --zipfile "out/$s.zip" --folder "src/solutions/$s" --packagetype Unmanaged
+            pac solution import --path "out/$s.zip" --publish-changes
+            pac solution export --name "$s" --path "release/$s.zip" --managed --overwrite
+          done
+          cd release
+          sha256sum ./*.zip | tee SHA256SUMS
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: release
+          path: release/
+          retention-days: 90
+          if-no-files-found: error
+
+  deploy-test:
+    name: Import into test
+    needs: build
+    runs-on: ubuntu-latest
+    environment: test
+    permissions:
+      contents: read
+      id-token: write   # OpenID Connect sign-in
+    env:
+      PP_ENVIRONMENT_URL: ${{ vars.PP_ENVIRONMENT_URL }}
+      PP_APP_ID: ${{ vars.PP_APP_ID }}
+      PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+      DEPLOYMENT_SETTINGS: ${{ vars.DEPLOYMENT_SETTINGS }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+          path: release
+      - name: Check the files and the settings
+        run: |
+          (cd release && sha256sum --check SHA256SUMS)
+          printf '%s' "$DEPLOYMENT_SETTINGS" > deployment-settings.json
+          python3 scripts/check_settings.py deployment-settings.json
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1.9.3
+      - name: Put pac on PATH
+        run: |
+          PAC_DIR="$(dirname "$(find "$HOME" /opt -name pac -type f -perm -u+x 2>/dev/null | head -n 1)")"
+          echo "$PAC_DIR" >> "$GITHUB_PATH"
+      - name: Sign in with GitHub OIDC
+        run: pac auth create --githubFederated --applicationId "$PP_APP_ID" --tenant "$PP_TENANT_ID" --environment "$PP_ENVIRONMENT_URL"
+      - name: Import
+        run: |
+          pac solution import --path release/FernhollowCore.zip --settings-file deployment-settings.json
+          pac solution import --path release/FernhollowAgents.zip --settings-file deployment-settings.json --publish-changes
+      - name: What to do next
+        run: |
+          {
+            echo "## Released to test"
+            echo "1. Do the steps by hand: module 14, task 4."
+            echo "2. Run the evaluation in test. Commit the exports to eval/results/release-VERSION/ with a pull request."
+            echo "3. Start this workflow again: stage production, test_run_id \`$GITHUB_RUN_ID\`."
+          } >> "$GITHUB_STEP_SUMMARY"
+
+  gate:
+    name: Evaluation gate
+    if: inputs.stage == 'production' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read     # read the test run
+    env:
+      TEST_RUN_ID: ${{ inputs.test_run_id }}
+      RESULTS_FOLDER: ${{ inputs.results_folder }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - name: Check the inputs
+        run: |
+          [[ "$TEST_RUN_ID" =~ ^[0-9]+$ ]] || { echo "::error::test_run_id must be a number"; exit 1; }
+          [[ "$RESULTS_FOLDER" =~ ^eval/results/release-[0-9]+(\.[0-9]+)*$ ]] || { echo "::error::results_folder must look like eval/results/release-1.1.0"; exit 1; }
+      - name: The test run must be this workflow, on main, and green
+        run: |
+          FOUND="$(gh run view "$TEST_RUN_ID" --repo "$GITHUB_REPOSITORY" --json workflowName,headBranch,conclusion --jq '"\(.workflowName)|\(.headBranch)|\(.conclusion)"')"
+          [ "$FOUND" = "Release (manual)|main|success" ] || { echo "::error::Not a successful test release on main: $FOUND"; exit 1; }
+      - name: Compare the evaluation with the limits
+        run: python3 scripts/eval_report.py report "$RESULTS_FOLDER"/*.csv | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash     # adds pipefail, so a NOT READY stops the release
+
+  deploy-production:
+    name: Import into production
+    needs: gate
+    runs-on: ubuntu-latest
+    environment: production   # a person approves here, after reading the gate
+    permissions:
+      contents: read
+      actions: read
+      id-token: write   # OpenID Connect sign-in
+    env:
+      PP_ENVIRONMENT_URL: ${{ vars.PP_ENVIRONMENT_URL }}
+      PP_APP_ID: ${{ vars.PP_APP_ID }}
+      PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+      DEPLOYMENT_SETTINGS: ${{ vars.DEPLOYMENT_SETTINGS }}
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: release
+          path: release
+          run-id: ${{ inputs.test_run_id }}
+          github-token: ${{ github.token }}
+      - name: Check the files and the settings
+        run: |
+          (cd release && sha256sum --check SHA256SUMS)
+          printf '%s' "$DEPLOYMENT_SETTINGS" > deployment-settings.json
+          python3 scripts/check_settings.py deployment-settings.json
+      - name: Install Power Platform CLI
+        uses: microsoft/powerplatform-actions/actions-install@d91d4b677db8335c09ca2d3846898a7332a0ab30 # v1.9.3
+      - name: Put pac on PATH
+        run: |
+          PAC_DIR="$(dirname "$(find "$HOME" /opt -name pac -type f -perm -u+x 2>/dev/null | head -n 1)")"
+          echo "$PAC_DIR" >> "$GITHUB_PATH"
+      - name: Sign in with GitHub OIDC
+        run: pac auth create --githubFederated --applicationId "$PP_APP_ID" --tenant "$PP_TENANT_ID" --environment "$PP_ENVIRONMENT_URL"
+      - name: Import
+        run: |
+          pac solution import --path release/FernhollowCore.zip --settings-file deployment-settings.json
+          pac solution import --path release/FernhollowAgents.zip --settings-file deployment-settings.json --publish-changes

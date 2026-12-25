@@ -2,12 +2,12 @@
 
 This is the cost model for running Fernhollow Help in production. It is written the way you would present it to a customer: assumptions first, then numbers, then the levers that change them.
 
-> **Status:** an estimate built from published rates (checked 3 Dec 2026). It is not a quote. Prices change; check [research-notes.md, section 3](../research-notes.md#3-licences-and-cost) and the Microsoft pricing pages.
+> **Status:** an estimate built from published rates (checked 25 Dec 2026, page date 4 Dec 2026). It is not a quote. Prices change; check [research-notes.md, section 3](../research-notes.md#3-licences-and-cost) and the Microsoft pricing pages.
 
 ## 1. Who needs which licence
 
 | Person | Count | Needs | Why |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Employees who chat with the agent in Teams | about 1,800 | No extra licence | End users of a published Copilot Studio agent need no special licence. Their usage is paid with Copilot Credits. |
 | Employees with Microsoft 365 Copilot | assume 150 | Already licensed | Their employee-facing use under their own identity is not charged in credits. |
 | Makers (agent builders) | 4 | Copilot Studio access, plus a premium licence to run apps and flows in the managed environments | Managed Environments rule: all active usage needs a premium licence or pay-as-you-go meter |
@@ -16,7 +16,7 @@ This is the cost model for running Fernhollow Help in production. It is written 
 ## 2. Credit usage per conversation
 
 | Step | Credits | How often per conversation | Credits |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Generative answer from knowledge | 2 | 2.0 | 4.0 |
 | Agent action (tool call, for example asset lookup) | 5 | 0.5 | 2.5 |
 | Agent flow (create request, about 10 actions) | 13 per 100 actions | 0.3 flows | 0.4 |
@@ -28,7 +28,7 @@ This is the cost model for running Fernhollow Help in production. It is written 
 ## 3. Monthly estimate
 
 | Input | Value |
-|---|---|
+| --- | --- |
 | Employees | 1,800 |
 | Monthly active share | 30% (540 people) |
 | Conversations per active person per month | 6 |
@@ -37,6 +37,8 @@ This is the cost model for running Fernhollow Help in production. It is written 
 | Charged conversations | 2,970 |
 | Credits per conversation | 7.4 |
 | **Credits per month** | **about 22,000** |
+
+Calculate it again with your own numbers: `python scripts/credit_model.py`. The assumptions are in [credit-model.json](../../src/governance/credit-model.json), and [module 16](../../modules/16-architecture-practice/README.md) explains them.
 
 **Cost options:**
 
@@ -47,7 +49,7 @@ This is the cost model for running Fernhollow Help in production. It is written 
 ## 4. Azure costs (production-like)
 
 | Service | Choice | Rough monthly cost |
-|---|---|---|
+| --- | --- | --- |
 | Azure Functions | Flex Consumption | Low; most usage fits in the free grant |
 | Azure AI Search | Basic (free tier has no SLA and may be deleted when inactive) | Fixed monthly price for Basic; check the pricing page |
 | Application Insights | Pay per GB ingested | Low at this volume |
