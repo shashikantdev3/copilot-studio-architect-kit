@@ -7,7 +7,7 @@
 ## 1. What you can ask for
 
 | Category | Examples |
-|---|---|
+| --- | --- |
 | IT | A broken device, a replacement device, access to an application |
 | HR | A correction to overtime or leave, a question the policies do not answer |
 | Procurement | Buying goods or services, adding a new vendor |
@@ -17,7 +17,7 @@
 ## 2. How urgent is it
 
 | Urgency | Use it when | First reply |
-|---|---|---|
+| --- | --- | --- |
 | Urgent | You cannot work, a safety item is missing, or a device is lost or stolen | Within 4 working hours |
 | Normal | You can work, but something is slower or harder than it should be | Within 2 working days |
 | Low | It can wait, for example a planned replacement | Within 5 working days |
@@ -35,7 +35,7 @@
 ## 4. What happens next
 
 | Status | Meaning |
-|---|---|
+| --- | --- |
 | New | The request is waiting for the right team |
 | Needs approval | It waits for the people named in the purchasing policy |
 | Approved | You may go ahead. Procurement places the order |

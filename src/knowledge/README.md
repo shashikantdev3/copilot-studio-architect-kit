@@ -3,7 +3,7 @@
 These are the policy documents Fernhollow Help answers from. All of them are fictional.
 
 | File | Topic | Classification |
-|---|---|---|
+| --- | --- | --- |
 | [company-offices-and-contacts.md](company-offices-and-contacts.md) | Offices, contacts, on-call, emergencies | Internal |
 | [company-service-requests-guide.md](company-service-requests-guide.md) | Request categories, urgency, reply times, statuses | Internal |
 | [hr-leave-policy.md](hr-leave-policy.md) | Annual leave | Internal |

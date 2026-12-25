@@ -7,7 +7,7 @@
 ## 1. Regional offices
 
 | Region | Office hours | Loan tablet available |
-|---|---|---|
+| --- | --- | --- |
 | North | Monday to Friday, 07:30 to 16:30 | Yes |
 | Central (head office) | Monday to Friday, 07:00 to 19:00 | Yes |
 | Coast | Monday to Friday, 07:30 to 16:30 | Yes |
@@ -20,7 +20,7 @@
 ## 2. Who to contact
 
 | Team | Use it for | Internal extension | Email |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | IT service desk | Devices, access, sign-in problems | 2100 | `service-desk@fernhollow.example` |
 | IT Security | Questions about phishing, data classification and approved tools | 2150 | `it-security@fernhollow.example` |
 | HR | Leave, overtime, personal questions | 2200 | `hr@fernhollow.example` |

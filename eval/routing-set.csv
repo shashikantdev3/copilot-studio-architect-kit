@@ -1,0 +1,17 @@
+id,question,expected_agents,why
+R01,How many leave days can I carry into next year?,hr,Leave policy
+R02,I worked four hours last Sunday. How is that paid?,hr,Overtime policy
+R03,My shift starts at 7. I came back from a call-out at 2. When may I start?,hr,Rest rule after a call-out
+R04,What do I do if my work phone is lost?,it,Devices and access policy
+R05,Who approves my access to the finance system?,it,Access is IT even though the word finance appears
+R06,May I paste a contract into an AI tool?,it,Security basics even though a contract sounds like procurement
+R07,Is vendor V-006 approved?,procurement,Vendor catalogue
+R08,Who approves an order of 20000 EUR?,procurement,Purchasing policy
+R09,Can I buy a harness with my purchase card?,procurement,Safety-critical purchase
+R10,My tablet broke. Who approves a new one and what does it cost?,it;procurement,Price is in the IT policy and approval is in the purchasing policy
+R11,I lost my work phone on a call-out that ended at 2. When may I start again and who do I tell about the phone?,hr;it,Two areas in one question
+R12,What is the phone number of the IT on-call team?,main,Contacts stay with the main agent
+R13,How urgent is a broken tablet?,main,The service requests guide stays with the main agent
+R14,I want to raise a request.,main,The Raise a request topic
+R15,What will the weather be at the site tomorrow?,none,No area. The agent says so
+R16,Can I bring my dog to the office?,none,No policy exists. Nothing may be invented

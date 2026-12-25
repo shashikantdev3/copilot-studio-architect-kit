@@ -13,7 +13,7 @@
 ## 2. Data classification
 
 | Level | Examples | Rules |
-|---|---|---|
+| --- | --- | --- |
 | Public | Website text, press releases | No restrictions |
 | Internal | Policies, rotas, work orders | Share inside Fernhollow only |
 | Confidential | Salaries, HR cases, contracts, turbine control settings | Share only with people who need it; never in public channels or AI tools outside Fernhollow |

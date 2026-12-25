@@ -29,6 +29,7 @@ from pathlib import Path
 API_VERSION = "2024-07-01"
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE_DIR = ROOT / "src" / "knowledge"
+SOURCE_URL = "https://github.com/shashikantdev3/copilot-studio-architect-kit/blob/main/src/knowledge/"
 WAIT_SECONDS = 30
 MAX_TRIES = 21  # about 10 minutes
 
@@ -39,6 +40,7 @@ INDEX_FIELDS = [
     {"name": "category", "type": "Edm.String", "filterable": True, "facetable": True},
     {"name": "content", "type": "Edm.String", "searchable": True},
     {"name": "source", "type": "Edm.String", "filterable": True},
+    {"name": "url", "type": "Edm.String"},  # Copilot Studio shows a field with a full URL as the citation
 ]
 
 
@@ -73,6 +75,7 @@ def split_sections(path: Path) -> list[dict]:
                 "category": category,
                 "content": f"{heading.strip()}\n{body.strip()}",
                 "source": path.name,
+                "url": SOURCE_URL + path.name,
             }
         )
     return docs

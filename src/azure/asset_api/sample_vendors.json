@@ -1,0 +1,16 @@
+[
+  {"vendor_code": "V-001", "category": "IT hardware", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-002", "category": "IT hardware", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-003", "category": "Mobile phones and plans", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-004", "category": "Hand tools", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-005", "category": "Torque and tensioning tools", "approved": true, "safety_critical": true},
+  {"vendor_code": "V-006", "category": "Lifting gear", "approved": true, "safety_critical": true},
+  {"vendor_code": "V-007", "category": "Turbine spare parts", "approved": true, "safety_critical": true},
+  {"vendor_code": "V-008", "category": "Office supplies", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-009", "category": "Workwear", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-010", "category": "Training courses", "approved": true, "safety_critical": false},
+  {"vendor_code": "V-011", "category": "Hand tools", "approved": false, "safety_critical": false},
+  {"vendor_code": "V-012", "category": "Fall-protection equipment", "approved": true, "safety_critical": true},
+  {"vendor_code": "V-013", "category": "Turbine spare parts", "approved": false, "safety_critical": true},
+  {"vendor_code": "V-014", "category": "Fall-protection equipment", "approved": false, "safety_critical": true}
+]

@@ -191,3 +191,15 @@ def test_escalate_topic_uses_the_published_extensions():
     assert in_topic == {"2100", "2199", "2200", "2300"}
     for number in in_topic:
         assert number in contacts, number
+
+
+def test_routing_set_uses_known_agents_and_real_vendors():
+    with (EVAL_FILE.parent / "routing-set.csv").open(encoding="utf-8", newline="") as handle:
+        questions = list(csv.DictReader(handle))
+    assert len({q["id"] for q in questions}) == len(questions)
+    vendors = {v["Vendor code"] for v in rows("vendors.csv")}
+    for item in questions:
+        agents = set(item["expected_agents"].split(";"))
+        assert agents <= {"hr", "it", "procurement"} or agents in ({"main"}, {"none"}), item["id"]
+        assert set(re.findall(r"V-[0-9]{3}", item["question"])) <= vendors, item["id"]
+        assert item["question"] and item["why"], item["id"]
