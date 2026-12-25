@@ -41,7 +41,7 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
-      - run: python -m pip install --quiet --require-hashes -r scripts/requirements-ci.txt
+      - run: 'python -m pip install --quiet --require-hashes --only-binary :all: -r scripts/requirements-ci.txt'
       - name: Parse every data file
         run: |
           python - <<'PY'
@@ -80,23 +80,24 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.14"   # the same version as the Function app in infra/resources.bicep
-      - run: python -m pip install --quiet --require-hashes -r scripts/requirements-ci.txt
+      - run: 'python -m pip install --quiet --require-hashes --only-binary :all: -r scripts/requirements-ci.txt'
       - run: ruff check src/azure scripts
       - run: python -m pytest -q src/azure/asset_api/tests
       - name: Asset API starts with the exact packages it is deployed with
         run: |
-          python -m pip install --quiet --require-hashes -r src/azure/asset_api/requirements.txt
+          python -m pip install --quiet --require-hashes --only-binary :all: -r src/azure/asset_api/requirements.txt
           cd src/azure/asset_api
           python - <<'PY'
           import function_app
           names = sorted(f.get_function_name() for f in function_app.app.get_functions())
           print(names)
-          assert names == ["get_asset", "health", "list_assets"]
+          routes = open("function_app.py", encoding="utf-8").read().count("@app.route(")
+          assert len(names) == routes, f"{routes} routes in the code, {len(names)} loaded"
           PY
       - name: Packages for the azd hook install
         run: |
           python -m venv "$RUNNER_TEMP/hook"
-          "$RUNNER_TEMP/hook/bin/python" -m pip install --quiet --require-hashes -r scripts/requirements.txt
+          "$RUNNER_TEMP/hook/bin/python" -m pip install --quiet --require-hashes --only-binary :all: -r scripts/requirements.txt
           "$RUNNER_TEMP/hook/bin/python" -c "from azure.identity import AzureDeveloperCliCredential"
 
   solution-pack:
@@ -130,10 +131,16 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
           persist-credentials: false
-      - name: Build Bicep (az bicep)
+      # The hash is the one GitHub shows for this release file. A changed file stops the job.
+      - name: Build Bicep
+        env:
+          BICEP_VERSION: v0.49.2
+          BICEP_SHA256: 0ab9de90c2493f206f8281bae74f9ee2d5ed3605548dab1adf41fef185e1f7c5
         run: |
-          az bicep install --version v0.49.2
-          az bicep build --file infra/main.bicep --stdout > /dev/null
+          curl -fsSL -o "$RUNNER_TEMP/bicep" "https://github.com/Azure/bicep/releases/download/$BICEP_VERSION/bicep-linux-x64"
+          echo "$BICEP_SHA256  $RUNNER_TEMP/bicep" | sha256sum -c -
+          chmod +x "$RUNNER_TEMP/bicep"
+          "$RUNNER_TEMP/bicep" build infra/main.bicep --stdout > /dev/null
           echo "infra/main.bicep builds."
 
   markdown:
@@ -147,8 +154,32 @@ jobs:
         uses: DavidAnson/markdownlint-cli2-action@05f32210e84442804257b2a6f20b273450ec8265 # v19.1.0
         with:
           globs: "**/*.md"
+      # Downloaded here, not with lychee-action, because the action does not check the hash of the file.
       - name: Link check
-        uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
+        env:
+          GITHUB_TOKEN: ${{ github.token }}   # read only, against the rate limit of github.com links
+          LYCHEE_VERSION: v0.24.2
+          LYCHEE_SHA256: 1f4e0ef7f6554a6ed33dd7ac144fb2e1bbed98598e7af973042fc5cd43951c9a
+        run: |
+          mkdir "$RUNNER_TEMP/lychee"
+          curl -fsSL -o "$RUNNER_TEMP/lychee.tar.gz" "https://github.com/lycheeverse/lychee/releases/download/lychee-$LYCHEE_VERSION/lychee-x86_64-unknown-linux-gnu.tar.gz"
+          echo "$LYCHEE_SHA256  $RUNNER_TEMP/lychee.tar.gz" | sha256sum -c -
+          tar -xzf "$RUNNER_TEMP/lychee.tar.gz" -C "$RUNNER_TEMP/lychee"
+          LYCHEE="$(find "$RUNNER_TEMP/lychee" -type f -name lychee)"
+          "$LYCHEE" --config lychee.toml --no-progress "./**/*.md"
+
+  workflow-security:
+    name: Workflow security (zizmor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
         with:
-          args: --config lychee.toml --no-progress "./**/*.md"
-          fail: true
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
+        with:
+          python-version: "3.12"
+      - run: 'python -m pip install --quiet --require-hashes --only-binary :all: -r scripts/requirements-zizmor.txt'
+      # Reads the workflows and dependabot.yml, and looks for known mistakes: loose tags, wide permissions, unsafe input.
+      - run: zizmor .
+        env:
+          GH_TOKEN: ${{ github.token }}   # read only, to compare action hashes with GitHub

@@ -76,12 +76,14 @@ jobs:
         run: pac copilot list | tee out/copilot-list.txt | grep -i "Fernhollow Help"
       - name: Summary
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## Power Platform proof"
             echo "- Commit: \`${GITHUB_SHA::7}\`"
             echo "- Date (UTC): $(date -u +%Y-%m-%d)"
-            echo "- Job status: ${{ job.status }}"
+            echo "- Job status: $JOB_STATUS"
             echo "- Copy the results into docs/verification.md (part C)."
           } >> "$GITHUB_STEP_SUMMARY"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
@@ -113,6 +115,8 @@ jobs:
         with:
           python-version: "3.14"
       - uses: Azure/setup-azd@413f112a14d9b57e38ed09d704c451124cd4ff08 # v2.4.1
+        with:
+          version: 1.40.0   # one tested version, not "latest"
       - name: Sign in with GitHub OIDC
         run: azd auth login --client-id "$AZURE_CLIENT_ID" --federated-credential-provider github --tenant-id "$AZURE_TENANT_ID"
       - name: azd up
@@ -133,12 +137,14 @@ jobs:
         run: azd down --force --purge --no-prompt
       - name: Summary
         if: always()
+        env:
+          JOB_STATUS: ${{ job.status }}
         run: |
           {
             echo "## Azure proof"
             echo "- Profile: $AZURE_PROFILE"
             echo "- Commit: \`${GITHUB_SHA::7}\`"
             echo "- Date (UTC): $(date -u +%Y-%m-%d)"
-            echo "- Job status: ${{ job.status }}"
+            echo "- Job status: $JOB_STATUS"
             echo "- Torn down: ${{ !inputs.keep_azure }}"
           } >> "$GITHUB_STEP_SUMMARY"
