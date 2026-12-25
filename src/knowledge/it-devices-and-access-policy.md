@@ -7,7 +7,7 @@
 ## 1. Standard devices
 
 | Role | Device | Replacement cycle |
-|---|---|---|
+| --- | --- | --- |
 | Office staff | Laptop | Every 4 years |
 | Field technicians | Rugged tablet and a work phone | Every 3 years |
 | Site leads | Laptop and rugged tablet | Every 3 years |
@@ -46,7 +46,7 @@
 ## 7. Replacing a device
 
 | Device | Standard price (EUR, without VAT, delivery included) | Approved vendors |
-|---|---|---|
+| --- | --- | --- |
 | Laptop | 1,350 | V-001, V-002 |
 | Rugged tablet | 900 | V-001, V-002 |
 | Work phone | 450 | V-003 |

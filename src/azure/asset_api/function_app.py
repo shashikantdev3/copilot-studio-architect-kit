@@ -4,13 +4,16 @@ Routes:
   GET /api/health                 anonymous, for smoke tests
   GET /api/assets/{asset_tag}     function key, one asset with warranty status
   GET /api/assets?owner=<email>   function key, assets for one owner
+  POST /api/mcp                   function key, the vendor catalogue as an MCP server (module 07)
 
-Copilot Studio calls this through the custom connector in src/connectors/.
+Copilot Studio calls the asset routes through the custom connector in src/connectors/,
+and the MCP route as a Model Context Protocol tool.
 """
 
 from __future__ import annotations
 
 import json
+import os
 from datetime import UTC, date, datetime
 
 import azure.functions as func
@@ -21,9 +24,13 @@ from assets import (
     load_assets,
     normalise_tag,
 )
+from mcp_server import handle, origins_from_setting
+from vendors import load_vendors
 
 app = func.FunctionApp(http_auth_level=func.AuthLevel.FUNCTION)
 ASSETS = load_assets()
+VENDORS = load_vendors()
+ALLOWED_ORIGINS = origins_from_setting(os.environ.get("MCP_ALLOWED_ORIGINS", ""))  # empty: no browser pages
 
 
 def _json(body: object, status: int = 200) -> func.HttpResponse:
@@ -57,3 +64,10 @@ def list_assets(req: func.HttpRequest) -> func.HttpResponse:
         return _json({"error": "Pass ?owner=<email>."}, 400)
     today = _today()
     return _json({"value": [a.to_response(today) for a in assets_for_owner(ASSETS, owner)]})
+
+
+@app.route(route="mcp", methods=["POST", "GET", "DELETE"])
+def vendor_mcp(req: func.HttpRequest) -> func.HttpResponse:
+    reply = handle(req.method, req.headers, req.get_body(), VENDORS, ALLOWED_ORIGINS)
+    body = None if reply.body is None else json.dumps(reply.body)
+    return func.HttpResponse(body, status_code=reply.status, headers=reply.headers, mimetype="application/json")

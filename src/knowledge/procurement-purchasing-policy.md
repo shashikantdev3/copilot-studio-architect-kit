@@ -12,7 +12,7 @@
 ## 2. Approval limits
 
 | Total value (excluding VAT) | Who approves |
-|---|---|
+| --- | --- |
 | Up to 500 EUR | Your line manager |
 | 500.01 to 5,000 EUR | Your line manager, then Procurement |
 | 5,000.01 to 50,000 EUR | Line manager, Procurement, then the Regional Director |
