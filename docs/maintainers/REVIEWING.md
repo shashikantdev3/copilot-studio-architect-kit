@@ -18,7 +18,7 @@ How to review learners' PRs: consistently, kindly, and like a real architecture 
 ## 2. Checklist
 
 | # | Check | How to check | Blocking? |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Cost and licence label present for the work, and for any new task or challenge | PR description; `**Cost:**` lines (CI checks modules) | Yes |
 | 2 | No secrets, keys, tokens, tenant IDs, environment URLs, connection IDs | CI check, plus read every changed JSON and YAML file | Yes |
 | 3 | No real organization, customer or people names; no internal documents; no personal data | Read the diff | Yes |
@@ -42,7 +42,7 @@ How to review learners' PRs: consistently, kindly, and like a real architecture 
 **Prefix every comment:**
 
 | Prefix | Meaning |
-|---|---|
+| --- | --- |
 | **must fix** | Blocks the merge. Say why, and what "fixed" looks like. |
 | **suggestion** | A better way. The author decides. |
 | **nit** | A tiny style point. Never blocks. |

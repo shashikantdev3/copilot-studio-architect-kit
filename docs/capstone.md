@@ -15,18 +15,18 @@ The capstone is the proof that you can do the job at your [level](role-levels.md
 Pick the tier that matches your level. Each tier includes the work of the tier before it.
 
 | | Tier 1: architect | Tier 2: senior architect | Tier 3: principal architect |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **Scope** | The replacement flow inside Fernhollow Help | Fernhollow Help plus a separate approvals agent, across dev, test and production | Device replacement as one use case in a programme of 10 to 20 agents |
 | **Must build** | Topic, prompt, tools and agent flow for the replacement, with the approval limit read from an environment variable | Multi-agent hand-off, Entra ID-protected asset API, ALM pipeline with an evaluation gate | Tier 2 working, plus a programme design: environment strategy, tool standard, licensing model, operating model |
 | **Main question you answer** | "Does it work, and is it the simplest design?" | "Can other teams build on it safely?" | "Should the organization run its agents this way, and what will it cost?" |
-| **Modules you need** | 00 to 07 | 00 to 14 | All, including the principal extension of module 16 |
+| **Modules you need** | 00 to 07 | 00 to 14 | All, including the principal work list of [module 16](../modules/16-architecture-practice/README.md) |
 
 ### Deliverables
 
 Every tier hands in the same five things. The depth grows with the tier.
 
 | Deliverable | Tier 1 | Tier 2 | Tier 3 |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **1. Working solution change** | A PR to `src/solutions` from a real export; CI green; a demo video or screenshots | Several solutions with deployment settings for each environment; a pipeline run | Tier 2, plus the reference setup other teams would copy |
 | **2. ADRs** | 2 or more (for example topic or flow, tool credentials) | 4 or more, including multi-agent and identity | 6 or more, including platform choice per use case and the licence model |
 | **3. Threat model delta** | New tools and their controls | New trust boundaries across agents and environments | Programme-level risks: orphaned agents, maker credentials at scale, data policy gaps |
@@ -52,7 +52,7 @@ A reviewer scores each criterion from 0 to 3:
 The **pass mark** differs per level. The criteria are the same, so you can see what "more senior" means.
 
 | # | Criterion | What a 3 looks like | Pass: architect | Pass: senior | Pass: principal |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 1 | **Fit to the problem** | The design solves the stated problem, and says what it does not solve | 2 | 2 | 3 |
 | 2 | **Logic placement** | Each piece is in the right place (instructions, topic, prompt, flow, tool, knowledge), with reasons | 2 | 3 | 3 |
 | 3 | **Tools and credentials** | Every tool has a precise description, safe input filling and recorded credentials | 2 | 3 | 3 |
@@ -126,10 +126,10 @@ These are smaller and come before the capstone. Each one fits in a weekend.
 
 ## 4. Mock interview scenarios
 
-Practise these out loud, 30 minutes each. Model answer outlines are in [interview prep](interview-prep.md#part-2-system-design-scenarios).
+Practise these out loud, 15 to 30 minutes each. Model answer outlines are in [interview prep](interview-prep.md#part-2-system-design-scenarios).
 
 | # | Scenario | Level | Model outline |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | 1 | Design an employee help agent for 1,800 staff, mostly field workers in Teams | architect | [Scenario 1](interview-prep.md#scenario-1-employee-help-agent-for-1800-staff-the-fernhollow-design) |
 | 2 | Copilot Studio or pro-code for a new use case, and when to combine them | senior | [Scenario 2](interview-prep.md#scenario-2-should-we-build-this-in-copilot-studio-or-pro-code) |
 | 3 | An autonomous agent that processes incoming purchase requests | senior | [Scenario 4](interview-prep.md#scenario-4-an-autonomous-agent-that-processes-incoming-purchase-requests) |

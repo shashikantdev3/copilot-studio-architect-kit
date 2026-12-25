@@ -43,7 +43,7 @@ git switch -c challenge/C02.1-sharepoint-knowledge
 Branch names:
 
 | Type | Pattern | Example |
-|---|---|---|
+| --- | --- | --- |
 | Challenge | `challenge/<ID>-<short-name>` | `challenge/C02.1-sharepoint-knowledge` |
 | Fix | `fix/<short-name>` | `fix/setup-script-device-code` |
 | Docs | `docs/<short-name>` | `docs/glossary-mcp` |
@@ -129,7 +129,7 @@ Every PR that changes the agent needs evidence. Attach at least one of these to 
 **PR title:** use a [conventional commit](https://www.conventionalcommits.org/) style. This title becomes the squashed commit message.
 
 | Change | Title |
-|---|---|
+| --- | --- |
 | Challenge | `feat(02): use SharePoint as knowledge (C02.1)` |
 | Fix | `fix(setup): handle device-code sign-in` |
 | Docs | `docs(glossary): explain MCP` |

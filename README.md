@@ -11,18 +11,26 @@
 
 This repo is two things at once:
 
-1. **A reference solution.** It is a working, governed Copilot Studio solution for a fictional company, Fernhollow Wind Services. It comes with architecture docs, ADRs, a threat model, a cost model and an evaluation set. You can import it into your own environment with one script.
-2. **A course.** There are 17 modules, from your first agent to multi-agent, MCP, Microsoft 365 Copilot, Azure fusion, ALM and governance. Each module explains the idea in plain English first, then at architect depth. Each one ends with **challenges**: open-ended features you build in your fork and send back as a pull request.
+1. **A reference solution.** It is a governed Copilot Studio solution for a made-up company, Fernhollow Wind Services. It comes with architecture docs, decision records, a threat model, a cost model and an evaluation set. A script imports it into your own environment. That import has not been proven in a real environment yet (see [what is proven](docs/verification.md)).
+2. **A course.** There are 17 modules, from your first agent to multi-agent, MCP, Microsoft 365 Copilot, Azure fusion, ALM and governance. Each module starts with the idea in plain English. The architect depth is in sections that you can skip on a first read. Each one ends with **challenges**: open-ended features you build in your fork and send back as a pull request.
 
-It is written for senior engineers who want to work as **AI engineers or AI architects on Copilot Studio and Power Platform**, and for anyone preparing for AB-620, AB-100 or the Copilot Studio Applied Skills.
+It is written for:
+
+- engineers who want to become **AI engineers or architects on Copilot Studio and Power Platform**;
+- technical leaders who know IT well, do not build in Power Platform every day, and want to explain and judge these solutions;
+- anyone preparing for AB-620, AB-100 or the Copilot Studio Applied Skills.
 
 The sibling repo **azure-ai-architect-kit** covers the pro-code side (Microsoft Foundry, RAG, Agent Framework, MCP on Azure). Module 11 here and module 16 there connect the two.
+
+**New here?** Start with [module 00](modules/00-setup/README.md) and go in order. Met a product name that you do not know? See [old names and new names](docs/names-old-and-new.md).
+
+**Just want to look around, with no account?** These need only Python and take a little over an hour together: [module 07](modules/07-mcp-tools/README.md) task 1, [module 12](modules/12-quality-and-observability/README.md) task 1 and [module 13](modules/13-responsible-ai-and-security/README.md) task 1.
 
 ---
 
 ## What you get
 
-- **"Fernhollow Help"**, an employee service agent for IT, HR and procurement requests. It grows from a single knowledge agent into a governed multi-agent solution.
+- **"Fernhollow Help"**, an employee service agent for IT, HR and procurement requests. It starts as one agent that answers from documents. In the modules you add tools, approvals, more agents and governance.
 - **Solutions in `src/` as readable source.** Every change shows up as a clean diff in a pull request.
 - **One script** (`scripts/setup.ps1` or `scripts/setup.sh`) that signs in with the Power Platform CLI, imports the solutions into your environment and prints the steps that still need the UI.
 - **`azd up`** for the Azure parts: an asset lookup API (Azure Functions) and a policy search index (Azure AI Search).
@@ -55,8 +63,8 @@ There is **no fully free path** for Copilot Studio itself today. Details and sou
 ### Power Platform and Copilot Studio
 
 | Path | What you need | Cost | Modules it supports |
-|---|---|---|---|
-| **Local only** (no tenant yet) | Git, Python 3.11 or later, optional .NET SDK 10 and `pac`, optional Azure Functions Core Tools | 0 | Read every module. Locally you can: edit, review and **pack** solution source (`pac solution pack` works offline); run the asset API and its tests; run the repo checks, the docs site and the eval set design; take module 16 and all `free-tier` challenges. The local MCP server joins in module 07. |
+| --- | --- | --- | --- |
+| **Local only** (no tenant yet) | Git, Python 3.12 or later, optional .NET SDK 10 and `pac`, optional Azure Functions Core Tools | 0 | Read every module. Locally you can: edit, review and **pack** solution source (`pac solution pack` works offline); run the asset API and its tests; run the repo checks, the docs site and the eval set design; take module 16 and all `free-tier` challenges. From module 07 on, the first tasks run on your laptop: the MCP server, the identity lab, the search lab, the evaluation report, the agent check, the settings check and the cost calculator. |
 | **Copilot Studio trial** | An organizational (Microsoft Entra ID) account, self sign-up allowed | 0 during the trial | 01 to 03 in the test pane. You cannot publish. |
 | **Trial environment** | A Power Apps or Power Automate trial licence | 0 for 30 days (one 30-day extension) | 00 to 06 while the trial lasts |
 | **Managed developer environment** (Developer Plan) | Environment routing turned on, or an admin who creates it; premium licence to run flows | Licence per user | 00 to 08, 11, 12; parts of 14 |
@@ -67,7 +75,7 @@ There is **no fully free path** for Copilot Studio itself today. Details and sou
 ### Azure
 
 | Path | What you need | Cost | How to point the kit at it |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **No Azure** | Nothing | 0 | Skip `azd`; run the asset API locally (`func start` in `src/azure/asset_api`) |
 | **New or free subscription** | An Azure account | About 0 with `DEPLOYMENT_PROFILE=free` | `azd up` |
 | **An existing team or enterprise subscription** | Contributor and RBAC Administrator on a resource group or subscription | Pay-as-you-go | `azd env set DEPLOYMENT_PROFILE payg`, then `azd up` |
@@ -81,7 +89,7 @@ The Copilot Studio side reads Azure endpoints from environment variables (`fhw_A
 Every task and challenge has a label:
 
 | Label | Meaning |
-|---|---|
+| --- | --- |
 | `free-tier` | No licence and no spend beyond a free tier |
 | `trial` | Works on a Copilot Studio or Power Platform trial |
 | `payg` | Uses pay-as-you-go Azure or Copilot Credits |
@@ -95,7 +103,7 @@ Challenges also have a **Level**: `architect`, `senior` or `principal`. See [Rol
 ## Learning path
 
 | # | Module | Topics | Cost | Time | Certification |
-|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- |
 | 00 | [Setup, licences and cost safety](modules/00-setup/README.md) | environments, licences, `pac`, setup script, `azd up` | `trial` `needs-licence` | 2 h | AB-620 |
 | 01 | [First agent](modules/01-first-agent/README.md) | instructions, model choice, generative orchestration, harnesses | `trial` | 2 h | AB-620, APL-6006 |
 | 02 | [Knowledge grounding and RAG](modules/02-knowledge-grounding/README.md) | files, websites, SharePoint, Dataverse, Azure AI Search, RAG concepts | `trial` | 3 h | AB-620, APL-6006 |
@@ -103,18 +111,20 @@ Challenges also have a **Level**: `architect`, `senior` or `principal`. See [Rol
 | 04 | [Tools](modules/04-tools/README.md) | connectors, agent flows, REST API tool, custom connector to an Azure Function | `needs-licence` | 4 h | AB-620, AB-410 |
 | 05 | [Dataverse data model and security](modules/05-dataverse-and-security/README.md) | tables, relationships, security roles, column security, Dataverse knowledge | `trial` `needs-licence` `needs-admin` | 3 h | AB-410, AB-620 |
 | 06 | [Automation and human in the loop](modules/06-automation-and-human-in-the-loop/README.md) | approvals, request for information, autonomous agents, event triggers | `trial` `needs-licence` | 4 h | AB-620 |
-| 07 | MCP tools in Copilot Studio | MCP servers, Streamable HTTP, auth, governance | `needs-licence` | 3 h | AB-620 |
-| 08 | Multi-agent | child agents, connected agents, A2A, Foundry agents | `needs-licence` | 4 h | AB-620, AB-100 |
-| 09 | Identity | Entra ID, authentication options, end-user vs maker credentials, Entra Agent ID | `needs-licence` `needs-admin` | 3 h | AB-100 |
-| 10 | Microsoft 365 Copilot extensibility | Teams and Microsoft 365 Copilot channel, declarative agents, Agents Toolkit, Copilot connectors | `needs-licence` `needs-admin` | 4 h | AB-620 |
-| 11 | Fusion with Azure | Azure AI Search knowledge, Foundry models, calling the pro-code RAG API and MCP server | `payg` | 4 h | AB-100 |
-| 12 | Quality and observability | test sets, agent evaluation, analytics, Application Insights | `needs-licence` | 3 h | AB-620 |
-| 13 | Responsible AI and security | moderation, prompt injection, threat detection, transcripts, Purview | `needs-licence` `needs-admin` | 3 h | AB-100 |
-| 14 | ALM | solutions, source format, environment variables, connection references, Pipelines, GitHub Actions | `needs-licence` `needs-admin` | 4 h | AB-620, AB-100 |
-| 15 | Governance | data policies, Managed Environments, inventory, Agent 365, a light CoE | `needs-admin` | 3 h | AB-100 |
-| 16 | [Architecture practice](modules/16-architecture-practice/README.md) (planned) | licensing and cost estimate, harness choice, design review, interview scenarios | `free-tier` | 4 h | AB-100 |
+| 07 | [MCP tools](modules/07-mcp-tools/README.md) | what MCP is, a small server you can run at home, sign-in, tool descriptions | `free-tier` `needs-licence` `needs-admin` | 3 h | AB-620 |
+| 08 | [Multi-agent](modules/08-multi-agent/README.md) | child agents, connected agents, A2A, routing tests | `free-tier` `needs-licence` | 4 h | AB-620, AB-100 |
+| 09 | [Identity](modules/09-identity/README.md) | who is asking, whose rights are used, on-behalf-of, Entra Agent ID | `free-tier` `needs-licence` `needs-admin` | 3 h | AB-100 |
+| 10 | [Microsoft 365 Copilot](modules/10-microsoft-365-copilot/README.md) | declarative agents, Agents Toolkit, Teams channel, Copilot connectors | `free-tier` `needs-licence` `needs-admin` | 4 h | AB-620 |
+| 11 | [Fusion with Azure](modules/11-fusion-with-azure/README.md) | keyword, vector and hybrid search, Azure AI Search knowledge, Foundry models and agents | `free-tier` `needs-licence` `payg` | 4 h | AB-100 |
+| 12 | [Quality and observability](modules/12-quality-and-observability/README.md) | test sets, evaluation, a release rule, analytics, Application Insights | `free-tier` `needs-licence` | 3 h | AB-620 |
+| 13 | [Responsible AI and security](modules/13-responsible-ai-and-security/README.md) | prompt injection, dangerous tool combinations, transcripts, Purview, the EU AI Act | `free-tier` `needs-licence` `needs-admin` | 3 h | AB-100 |
+| 14 | [ALM](modules/14-alm/README.md) | solutions, settings for each environment, Pipelines, GitHub Actions, rollback | `free-tier` `trial` `needs-licence` `needs-admin` | 4 h | AB-620, AB-100 |
+| 15 | [Governance](modules/15-governance/README.md) | data policies, Managed Environments, inventory, Agent 365, who decides | `free-tier` `needs-admin` | 3 h | AB-100 |
+| 16 | [Architecture practice](modules/16-architecture-practice/README.md) | cost estimate, harness choice, design review, explaining it to a manager | `free-tier` | 4 h, plus 6 h optional | AB-100 |
 
-Modules without a link are being written, one at a time. Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
+**Not in this course:** Power Apps, Power Pages, desktop flows, Power BI and voice. The [platform map](docs/platform-map.md) says in one page what they do and when they are the better answer.
+
+Want to help? See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ---
 
@@ -183,7 +193,7 @@ Good merged PRs are real, reviewed work you can point to in an interview.
 ## Certification mapping
 
 | Certification | Status (Dec 2026) | Modules |
-|---|---|---|
+| --- | --- | --- |
 | AB-620 AI Agent Builder Associate | Live, updated to the Microsoft Copilot harness on 18 Dec 2026 | 00 to 08, 10, 12, 14 |
 | AB-410 Intelligent Applications Builder Associate | Live | 04, 05 |
 | AB-100 Agentic AI Business Solutions Architect Expert | Live | 08, 09, 11, 13 to 16 |
@@ -201,12 +211,14 @@ src/solutions/      Power Platform solutions as source (packed by CI and by setu
 src/knowledge/      Fernhollow policy documents (knowledge files)
 src/connectors/     custom connector definitions
 src/data/           sample Dataverse rows, people, approval bands and role privileges
-src/azure/          Azure Functions code (asset lookup API)
+src/azure/          Azure Functions code (asset lookup API and MCP server)
+src/m365/           a declarative agent for Microsoft 365 Copilot
+src/governance/     agent register, data policy, cost assumptions, a sample inventory
 infra/              Bicep for azd (profiles: free, payg)
-eval/               evaluation test set, rubric and recorded results
-scripts/            setup, teardown and repo checks
+eval/               test questions, routing questions, release thresholds and results
+scripts/            setup, teardown, repo checks and the small labs of modules 07 to 16
 modules/            the course
-docs/               architecture, costs, glossary, interview prep, verification
+docs/               architecture, names, platform map, glossary, interview prep, verification
 ```
 
 ---

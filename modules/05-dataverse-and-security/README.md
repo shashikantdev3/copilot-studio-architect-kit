@@ -1,7 +1,7 @@
 # 05. Dataverse data model and security
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `free-tier` `trial` `needs-licence` `needs-admin` | 3 h | AB-410, AB-620 | 4 |
 
 **What you will be able to do:**
@@ -24,7 +24,7 @@
 **Why Dataverse:**
 
 - In module 04 the requests went into a SharePoint list. That was quick, but a list has weak types, no real relationships and coarse security.
-- **Dataverse** is the database behind Power Platform. It gives you:
+- **Dataverse** (Common Data Service, or CDS, until November 2020) is the database behind Power Platform. It gives you:
   - typed columns;
   - relationships (a request is *about* an asset);
   - **security roles** that control who can create, read, change or delete each row.
@@ -75,7 +75,7 @@ The flow writes rows through a **connection**. That connection's identity, not t
 - Set the requester from the signed-in user, so people only act for themselves.
 - Assign the new row to the requester, so "own rows" works in apps.
 
-Module 09 goes deeper into identity.
+[Module 09](../09-identity/README.md) goes deeper into identity.
 
 ### Dataverse as knowledge
 
@@ -89,7 +89,7 @@ From [Add Dataverse knowledge](https://learn.microsoft.com/en-us/microsoft-copil
 ### Licensing and cost
 
 | Item | What the docs say |
-|---|---|
+| --- | --- |
 | Dataverse connector in flows | Listed as **Premium** for Copilot Studio, Power Apps and Power Automate ([Dataverse connector](https://learn.microsoft.com/en-us/connectors/commondataserviceforapps/)). Trial environments and premium licences cover it. Microsoft 365 licences alone do not. |
 | Dataverse search for knowledge | Must be turned on by an admin, so the task is `needs-admin` in some team or enterprise environments |
 | Dataverse knowledge for users with only Microsoft 365 Copilot Chat | Needs pay-as-you-go or a Microsoft 365 Copilot licence ([research notes, 3.4](../../docs/research-notes.md)) |
@@ -238,7 +238,7 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Every privilege at Organization level | Everyone sees every request | Start from the narrowest level that works |
 | Wrong table ownership | You cannot give "own rows only" access, and it cannot be changed later | Decide ownership in the design, before you create the table |
 | Requester stored only as the row owner | The owner starts as the flow's identity, not the person | A separate Requested by column, then assign the row |
@@ -264,7 +264,7 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-410 | Design and create Dataverse tables, columns and relationships; configure security roles |
 | AB-620 | Add Dataverse knowledge; extend agents with Dataverse actions |
 | APL-6006 | Use knowledge sources and actions in an agent |

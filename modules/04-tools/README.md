@@ -1,7 +1,7 @@
 # 04. Tools: connectors, agent flows, REST API and a custom connector
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `trial` `free-tier` `needs-licence` | 4 h | AB-620, AB-410 | 3 |
 
 **What you will be able to do:**
@@ -21,7 +21,7 @@
 
 Knowledge lets the agent **read**. Tools let it **do**: look something up in a live system, create a record, send a message.
 
-**What a tool is:** a small, described action that the planner can call, with typed inputs and outputs. The planner reads the tool's **description** to decide when to call it, and fills its **inputs** from the conversation.
+**What a tool is** (older texts say "action" or "plugin action"): a small, described action that the planner can call, with typed inputs and outputs. The planner reads the tool's **description** to decide when to call it, and fills its **inputs** from the conversation.
 
 **The tool types** in Copilot Studio ([Add tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/add-tools-custom-agent), 2026-11-16):
 
@@ -30,8 +30,8 @@ Knowledge lets the agent **read**. Tools let it **do**: look something up in a l
 - **Agent flow:** a Power Automate style flow that the agent calls. Good for several steps in a fixed order.
 - **Prompt:** you built one in module 03.
 - **REST API:** your own API, added straight from an OpenAPI file. This tool is in **preview**.
-- **Model Context Protocol (MCP):** a server with many tools. Module 07.
-- **Computer use:** the agent operates a user interface. Not in this course yet.
+- **Model Context Protocol (MCP):** a server with many tools. [Module 07](../07-mcp-tools/README.md).
+- **Computer use:** the agent operates a user interface. Not in this course. The [platform map](../../docs/platform-map.md) says when it fits.
 
 **In Fernhollow:** after this module, Fernhollow Help can:
 
@@ -44,7 +44,7 @@ Knowledge lets the agent **read**. Tools let it **do**: look something up in a l
 ### Which tool type for which job
 
 | Need | Best tool type | Why |
-|---|---|---|
+| --- | --- | --- |
 | One call to a Microsoft or SaaS service that has a connector | Prebuilt connector | No code, supported, governed by data policies |
 | Several steps in a fixed order, a rule that must not be wrong, or a write to a system | Agent flow | Deterministic. The planner decides *whether* to run it, not *how* |
 | Your own API, reused by several agents or flows | Custom connector | Reusable, solution-aware, one place for auth and the definition |
@@ -64,14 +64,14 @@ Each input has **Fill using**:
 - **Dynamically fill with AI** (the default): the planner fills it from the conversation.
 - **Custom value:** you set it, for example from a variable.
 
-**The rule:** any input that decides *whose* data is read or written must not be AI-filled. If the owner email for "list my devices" is AI-filled, any user can type "list the devices of Malik Osei" and get them. Set it from the signed-in user instead (module 09 covers identity).
+**The rule:** any input that decides *whose* data is read or written must not be AI-filled. If the owner email for "list my devices" is AI-filled, any user can type "list the devices of Malik Osei" and get them. Set it from the signed-in user instead ([module 09](../09-identity/README.md) covers identity).
 
 ### Whose credentials does the tool use?
 
 A connector tool runs with one of two credentials ([Connector tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors), 2026-08-18):
 
 | Option | Who the call runs as | Use it when | Watch out |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | **End user credentials** (the default) | The person chatting | The user should see only what they may see, for example their own mailbox | Each user signs in to the connection on first use |
 | **Maker-provided credentials** | The connection the maker created | A shared service account or an API key, for example the asset API's function key | Every user gets the maker's access. Needs an authenticated channel |
 
@@ -87,6 +87,7 @@ From [Create an agent flow](https://learn.microsoft.com/en-us/microsoft-copilot-
 
 - **Trigger:** "When an agent calls the flow". **Reply:** the "Respond to the agent" action.
 - **100 seconds:** the flow must respond within the 100-second action limit. Actions after the response can keep running, up to the 30-day flow run limit.
+- **Newer option, asynchronous response:** in environments on Microsoft's new infrastructure, a flow can work longer and then send its answer back into the chat. It is supported in Teams, not in Microsoft Copilot or on the phone ([source](https://learn.microsoft.com/en-us/microsoft-copilot-studio/flow-asynchronous-response), 2026-10-17). This course uses "respond first", because it works everywhere.
 - The **Asynchronous response** setting of the respond action must be **Off** (under Networking).
 - **Cost:**
   - Every flow action uses Copilot Studio capacity: 13 credits per 100 actions ([Copilot Credits](https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management), 2026-11-24).
@@ -98,7 +99,7 @@ From [Create an agent flow](https://learn.microsoft.com/en-us/microsoft-copilot-
 ### Licensing: what you need for which tool
 
 | Tool | What the docs say |
-|---|---|
+| --- | --- |
 | Standard connectors (for example SharePoint, Office 365 Outlook) | "Included with all Copilot Studio plans" ([Connector tools](https://learn.microsoft.com/en-us/microsoft-copilot-studio/advanced-connectors)) |
 | Premium connectors | "Available in select Copilot Studio plans" (same page) |
 | Custom connectors in Power Automate flows | Need a premium licence; Microsoft 365 licences cover standard connectors only ([Power Automate licence types](https://learn.microsoft.com/en-us/power-platform/admin/power-automate-licensing/types)) |
@@ -139,7 +140,7 @@ Module 05 moves the requests from the SharePoint list to a Dataverse table. Modu
 2. Fill one row per tool: name, type, description (first draft), inputs and how each is filled, credentials, ask before running (yes or no), and estimated credits per call.
 
 | Tool | Type | Description | Inputs (fill using) | Credentials | Ask first | Credits per call |
-|---|---|---|---|---|---|---|
+| --- | --- | --- | --- | --- | --- | --- |
 | Check a device | Custom connector | | | | | |
 | Create request | Agent flow | | | | | |
 | Email a confirmation | Prebuilt connector | | | | | |
@@ -283,7 +284,7 @@ Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Tool description is just the operation name ("GetAsset") | The planner calls it for the wrong questions, or never | "Use this tool to ... Do not use it to ..." |
 | Owner or recipient filled by AI | A user reads or emails someone else's data | Set it as a custom value from the signed-in user |
 | GetAsset open to the planner | Anyone can read any device by its tag | Call it only from a topic that checks the owner |
@@ -304,7 +305,7 @@ Export and unpack the solution ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.md#
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Extend agents with tools: connectors, agent flows, REST API, custom connectors; authentication for tools |
 | AB-410 | Build automations and integrate data with connectors and custom connectors |
 | APL-6006 | Add actions to an agent |

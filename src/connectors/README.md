@@ -1,7 +1,7 @@
 # Custom connectors
 
 | Folder | API | Used in |
-|---|---|---|
+| --- | --- | --- |
 | [fernhollow-assets](fernhollow-assets/) | Fernhollow asset lookup API (`src/azure/asset_api`, deployed with `azd up`) | Module 04 |
 
 ## Files
@@ -9,7 +9,7 @@
 The files use the format of the Power Platform connector CLI (`paconn`) and of the connector import in the maker portal:
 
 | File | What it holds |
-|---|---|
+| --- | --- |
 | `apiDefinition.swagger.json` | The OpenAPI 2.0 definition. Custom connectors need OpenAPI 2.0. |
 | `apiProperties.json` | The connection parameters (the function key) and display settings. |
 

@@ -1,7 +1,7 @@
 # 06. Automation and human in the loop
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `free-tier` `trial` `needs-licence` | 4 h | AB-620 | 4 to 5 |
 
 **What you will be able to do:**
@@ -24,6 +24,8 @@
 - **Questions back:** a request for an unapproved vendor needs a reason, so the flow must ask the requester and wait.
 - **Work without a chat:** when a request arrives from anywhere (a form, an app, the agent), something should check it at once.
 
+The tool for this is **Power Automate** (Microsoft Flow until November 2019), and its sibling in Copilot Studio, the agent flow.
+
 **Human in the loop** means a person makes the decisions that matter, and the automation does the rest.
 
 **An autonomous agent** is an agent that starts from an **event trigger**: a new row, a file, a schedule. It runs without anyone chatting.
@@ -33,7 +35,7 @@
 ### The rule: agents prepare, people decide
 
 | Action | Who | Why |
-|---|---|---|
+| --- | --- | --- |
 | Collect and check request details | Agent | Repetitive, low risk |
 | Look up the device and vendor | Agent (tools) | Read-only |
 | Set a triage note and suggest urgency | Autonomous agent | Reversible, visible to the service desk |
@@ -97,7 +99,7 @@ From [Event triggers overview](https://learn.microsoft.com/en-us/microsoft-copil
 A triage run that reads one Request row, calls GetAsset once and writes one note:
 
 | Item | Credits |
-|---|---|
+| --- | --- |
 | The trigger payload, processed like a message (one generative answer) | 2 |
 | GetAsset tool call (agent action) | 5 |
 | Update the row (agent action) | 5 |
@@ -246,7 +248,7 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | Approval before "Respond to the agent" | The agent times out after 100 seconds | Respond first, approve after |
 | Approver typed into the flow | A new release every time Procurement changes | `fhw_ProcurementApprovers` |
 | Trigger on every row change | Credits multiply, and the agent reacts to its own updates | Filter on change type and status |
@@ -265,7 +267,7 @@ Export and unpack both solutions ([CONTRIBUTING.md, step 5](../../CONTRIBUTING.m
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Configure agent flows, approvals and human review; configure event triggers and autonomous agents |
 | AB-100 | Design human-in-the-loop and responsible autonomous solutions |
 | APL-6006 | Add actions and flows to an agent |

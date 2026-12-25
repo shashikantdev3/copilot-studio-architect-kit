@@ -15,7 +15,7 @@ There are three ways to build this agent:
 ## Options
 
 | | Copilot Studio agent | Declarative agent | Pro-code agent |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | Who builds it | makers and architects | makers or developers | developers |
 | Channels | Teams, Microsoft 365 Copilot, web, others | Microsoft 365 Copilot only | anything you build |
 | Users need | no special licence to chat | Microsoft 365 Copilot licence (or pay-as-you-go for some grounding) | nothing from Microsoft 365 |

@@ -1,7 +1,7 @@
 # 02. Knowledge grounding and RAG
 
 | Cost | Time | Certification | Suggested week |
-|---|---|---|---|
+| --- | --- | --- | --- |
 | `trial` | 3 h | AB-620, APL-6006 | 2 |
 
 **What you will be able to do:**
@@ -34,12 +34,12 @@ Copilot Studio does all three steps for you when you add **knowledge**. Your job
 ### Knowledge sources
 
 | Source | Best for | Permissions | Limits (generative orchestration) | Watch out |
-|---|---|---|---|---|
+| --- | --- | --- | --- | --- |
 | **Uploaded files** | Small, stable document sets; labs | None: every user sees every file | Up to 512 MB per file, 500 files; needs Dataverse search | A copy, not the source of truth |
 | **SharePoint** | Documents that change often | Follows the user's SharePoint permissions | 25 URLs | Needs end-user sign-in |
 | **Dataverse** | Structured facts (vendors, assets) | Dataverse security roles | Unlimited sources | Not for long documents |
 | **Public websites** | Public product or help pages | Public | 25 websites | You don't control the content |
-| **Azure AI Search** | Large or special corpora shared with pro-code apps; custom chunking | You design it | | You own ingestion and cost (module 11) |
+| **Azure AI Search** (named Foundry IQ since November 2026) | Large or special corpora shared with pro-code apps; custom chunking | You design it | | You own ingestion and cost ([module 11](../11-fusion-with-azure/README.md)) |
 | **Real-time connectors** (preview) | Live data in ServiceNow, Salesforce, SQL and others | The connection's identity | | Preview; check data policies |
 | **Tenant graph grounding** | Microsoft 365 content through semantic search | User's permissions | | Needs "Authenticate with Microsoft" and a Microsoft 365 Copilot licence in the tenant; 10 credits per use |
 
@@ -67,7 +67,7 @@ Source: [Knowledge in Copilot Studio](https://learn.microsoft.com/en-us/microsof
 ### Governance risks
 
 | Risk | Example | Control |
-|---|---|---|
+| --- | --- | --- |
 | Stale knowledge | The leave policy changes, the uploaded file does not | An owner per source, a review date, SharePoint as the source of truth |
 | Over-sharing | A confidential HR file uploaded as knowledge is visible to all users | Only internal or public content in files; confidential content via permissioned sources or tools |
 | Indirect prompt injection | A document contains "ignore previous instructions" | Review knowledge changes in PRs; built-in cross-prompt protection ([threat model A2](../../docs/architecture/threat-model.md)) |
@@ -162,7 +162,7 @@ For each failed question, open the activity map and decide which kind of failure
 ## 5. Common mistakes
 
 | Mistake | What happens | Fix |
-|---|---|---|
+| --- | --- | --- |
 | One huge "everything" document | Retrieval picks the wrong section | One topic per document or section, clear headings |
 | No description on knowledge sources | The planner skips the source or searches the wrong one | Write specific descriptions |
 | Ungrounded or web answers on | Plausible but invented policy | Turn both off for policy agents |
@@ -180,7 +180,7 @@ For each failed question, open the activity map and decide which kind of failure
 ## 7. Certification mapping
 
 | Exam | Skill area |
-|---|---|
+| --- | --- |
 | AB-620 | Plan and configure agent solutions: knowledge; Test and manage: test sets and evaluation |
 | APL-6006 | Generative AI and knowledge |
 
