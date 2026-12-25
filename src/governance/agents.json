@@ -1,0 +1,35 @@
+{
+  "note": "Fernhollow's list of agents and what each one can reach. scripts/check_agents.py reads it. All data is fictional.",
+  "agents": [
+    {
+      "name": "Fernhollow Help",
+      "owner": "IT service desk lead",
+      "backup_owner": "Platform team",
+      "environment": "fhw-prod",
+      "sign_in": true,
+      "channels": ["Microsoft Teams + Microsoft 365 Channel in Copilot Studio"],
+      "features": ["Application Insights in Copilot Studio"],
+      "tools": [
+        {"name": "Policy files", "connector": "", "reads": "shared"},
+        {"name": "Check my device", "connector": "Fernhollow assets", "reads": "personal"},
+        {"name": "Vendor catalogue (MCP)", "connector": "Fernhollow vendor catalogue", "reads": "shared"},
+        {"name": "Create Fernhollow request", "connector": "Microsoft Dataverse", "changes": true, "impact": "low"},
+        {"name": "Send an email (V2)", "connector": "Office 365 Outlook", "sends_out": true, "person_confirms": true}
+      ]
+    },
+    {
+      "name": "Fernhollow Request Triage",
+      "owner": "IT service desk lead",
+      "backup_owner": "Platform team",
+      "environment": "fhw-prod",
+      "sign_in": true,
+      "channels": [],
+      "features": ["Microsoft Copilot Studio", "Application Insights in Copilot Studio"],
+      "tools": [
+        {"name": "New request trigger", "connector": "Microsoft Dataverse", "reads": "untrusted"},
+        {"name": "GetAsset", "connector": "Fernhollow assets", "reads": "personal"},
+        {"name": "Write triage note", "connector": "Microsoft Dataverse", "changes": true, "impact": "low"}
+      ]
+    }
+  ]
+}

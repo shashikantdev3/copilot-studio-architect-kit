@@ -1,0 +1,26 @@
+{
+  "note": "Assumptions behind docs/architecture/cost-model.md. Change the numbers in a copy, then run scripts/credit_model.py.",
+  "rates": {
+    "source": "https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-messages-management",
+    "checked": "2026-12-04",
+    "generative_answer": 2,
+    "classic_answer": 1,
+    "agent_action": 5,
+    "tenant_graph_grounding": 10,
+    "flow_action": 0.13
+  },
+  "per_conversation": {
+    "generative_answer": 2.0,
+    "classic_answer": 0.5,
+    "agent_action": 0.5,
+    "tenant_graph_grounding": 0,
+    "flow_action": 3.0
+  },
+  "volume": {
+    "employees": 1800,
+    "active_share": 0.30,
+    "conversations_per_person": 6,
+    "not_charged_share": 0.083
+  },
+  "pack_credits": 25000
+}

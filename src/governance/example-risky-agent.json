@@ -1,0 +1,20 @@
+{
+  "note": "A made-up agent with typical design errors, for module 13 task 1 and module 15 task 2. Do not build it.",
+  "agents": [
+    {
+      "name": "Mailbox Helper",
+      "owner": "",
+      "backup_owner": "",
+      "environment": "fhw-prod",
+      "sign_in": false,
+      "channels": ["Direct Line channels in Copilot Studio"],
+      "features": [],
+      "tools": [
+        {"name": "Read the shared mailbox", "connector": "Office 365 Outlook", "reads": "untrusted"},
+        {"name": "Find an employee", "connector": "Office 365 Users", "reads": "personal"},
+        {"name": "Post on social media", "connector": "X", "sends_out": true},
+        {"name": "Approve the invoice", "connector": "Microsoft Dataverse", "changes": true, "impact": "high"}
+      ]
+    }
+  ]
+}

@@ -17,7 +17,7 @@ beginDialog:
       id: sendMessage_fhwGreet
       activity:
         text:
-          - Hello! I am Fernhollow Help. I can answer questions about IT, HR and procurement policies, and help you raise a request. What do you need?
+          - Hello! I am Fernhollow Help, an AI assistant. I can answer questions about IT, HR and procurement policies, and help you raise a request. What do you need?
 
     - kind: CancelAllDialogs
       id: cancelAllDialogs_fhwGreet

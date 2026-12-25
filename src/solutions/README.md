@@ -3,7 +3,7 @@
 Two Power Platform solutions, kept as **unpacked source** (the classic format that `pac solution unpack` produces). Why two? See [ADR 0005](../../docs/architecture/adr/0005-two-solutions-and-source-format.md).
 
 | Solution | Holds | Import order |
-|---|---|---|
+| --- | --- | --- |
 | [FernhollowCore](FernhollowCore/) | Publisher `Fernhollow` (prefix `fhw`), 3 environment variables. Tables and roles are built in module 05 and join from a real export (challenge C05.1). | 1 |
 | [FernhollowAgents](FernhollowAgents/) | The **Fernhollow Help** agent: instructions, conversation starters, topics (our own Conversation Start, Greeting and Escalate, plus the standard ones such as Fallback, On Error and Sign in) | 2 |
 
@@ -35,6 +35,10 @@ pac solution pack --zipfile out/FernhollowAgents.zip --folder src/solutions/Fern
 pac solution import --path out/FernhollowCore.zip --settings-file deployment-settings.json
 pac solution import --path out/FernhollowAgents.zip --publish-changes
 ```
+
+These commands make an **unmanaged** solution, for development. Test and production get a **managed** one, built once and moved by a pipeline. See [module 14](../../modules/14-alm/README.md).
+
+Before you import, check your settings file: `python scripts/check_settings.py deployment-settings.json`.
 
 ## Export your changes back to source
 
