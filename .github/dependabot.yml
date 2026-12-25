@@ -1,0 +1,34 @@
+# Dependabot version updates. Security alerts are set in the repo settings.
+# Power Platform solution files are not covered: Dependabot has no ecosystem for them.
+# Not updated by Dependabot: the Python versions and the Bicep, lychee and azd versions in the workflows.
+#
+# cooldown: a new version must be 7 days old before Dependabot proposes it. Most malicious releases are
+# found and removed in the first days. Security updates do not wait.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: [dependencies, ci]
+    groups:
+      actions:
+        patterns: ["*"]
+
+  # requirements-docs.txt (root), the files in scripts/, src/azure/asset_api/requirements.txt
+  - package-ecosystem: pip
+    directories:
+      - /
+      - /scripts
+      - /src/azure/asset_api
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    labels: [dependencies]
+    groups:
+      pip-minor-and-patch:
+        patterns: ["*"]
+        update-types: [minor, patch]
