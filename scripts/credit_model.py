@@ -25,7 +25,7 @@ def per_conversation(model: dict) -> float:
 
 def per_month(model: dict) -> float:
     v = model["volume"]
-    conversations = v["employees"] * v["active_share"] * v["conversations_per_person"]
+    conversations = v["people"] * v["active_share"] * v["conversations_per_person"]
     return conversations * (1 - v["not_charged_share"]) * per_conversation(model)
 
 

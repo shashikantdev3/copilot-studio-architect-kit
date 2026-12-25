@@ -17,7 +17,7 @@
     "flow_action": 3.0
   },
   "volume": {
-    "employees": 1800,
+    "people": 1800,
     "active_share": 0.30,
     "conversations_per_person": 6,
     "not_charged_share": 0.083

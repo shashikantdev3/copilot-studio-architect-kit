@@ -100,7 +100,7 @@ A **Copilot Credit** is the unit that Microsoft bills. A written answer (`genera
    Copy-Item src/governance/credit-model.json out/my-model.json
    ```
 
-   Open the copy and change four numbers. Under `per_conversation`: `agent_action` to 1. Under `volume`: `employees` to 600, `active_share` to 0.5, `conversations_per_person` to 10. Leave `rates` as it is. Save, and run:
+   Open the copy and change four numbers. Under `per_conversation`: `agent_action` to 1. Under `volume`: `people` to 600, `active_share` to 0.5, `conversations_per_person` to 10. Leave `rates` as it is. Save, and run:
 
    ```powershell
    python scripts/credit_model.py out/my-model.json
