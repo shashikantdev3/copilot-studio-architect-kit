@@ -6,19 +6,19 @@ This page says what has been **proven**, how, and when. It also lists what still
 
 ## A. Current status
 
-**Last updated:** 2026-12-24. The proofs below are for the commit in each row. Changes after that commit need a new CI run. **Real environment proof:** not yet run. **CI:** all jobs are green on `main` at `a656b56` ([CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47154418942), 2026-12-03). CI evidence below links the first fully green run that covers the item.
+**Last updated:** 2026-12-24. The proofs below are for the commit in each row. Changes after that commit need a new CI run. **Real environment proof:** not yet run. **CI:** all jobs are green on `main` at `0af1ade` ([CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351), 2026-12-24). CI evidence below links this run.
 
 | # | Item | How it is checked | Status | Date | Commit | Evidence |
 |---|---|---|---|---|---|---|
-| 1 | Asset API unit tests pass | `pytest`, local and CI | **Proven in CI** | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 2 | Repo checks (labels, secrets, env URLs, style) | `scripts/check_repo.py`, local and CI | **Proven in CI** | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 3 | Knowledge split into search documents | `index_knowledge.py --dry-run` | **Proven in CI** (dry run). 37 sections when run locally on 2026-12-24 | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 4 | Solution XML, JSON and CSV files parse | Python parsers, local and CI | **Proven in CI**, YAML included | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 5 | Setup and teardown scripts parse | PowerShell parser, `bash -n` | Passed locally (not part of CI) | 2026-12-13 | `a656b56` | local run |
-| 6 | Both solutions pack | `pac solution pack` (pac 2.16.1, Windows, portable copy); also in CI | **Proven in CI:** both solutions pack. Checked by hand on the local zips: the bot, 4 bot components and 2 environment variable definitions are inside. Packing is not proof of import (items 10 and 11) | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 7 | Bicep builds and lints | `bicep build` and `bicep lint` (Bicep 0.49.2, portable copy); also `az bicep build` in CI | **Proven in CI:** `az bicep build`. `bicep lint` passed locally only, with no warnings. This proves syntax and types, not that Azure accepts the deployment | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 8 | Markdown lint and links | markdownlint, lychee in CI | **Proven in CI** | 2026-12-03 | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562) |
-| 9 | Docs site builds | MkDocs in CI | **Proven in CI**, and the [site](https://shashikantdev3.github.io/copilot-studio-architect-kit/) is live | 2026-12-03 | `95976b7` | [Docs run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47033401159) |
+| 1 | Asset API unit tests pass | `pytest`, local and CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 2 | Repo checks (labels, secrets, env URLs, style) | `scripts/check_repo.py`, local and CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 3 | Knowledge split into search documents | `index_knowledge.py --dry-run` | **Proven in CI** (dry run), 37 sections locally | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 4 | Solution XML, JSON and CSV files parse | Python parsers, local and CI | **Proven in CI**, YAML included | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 5 | Setup and teardown scripts parse | PowerShell parser, `bash -n` | Passed locally (not part of CI) | 2026-12-24 | `0af1ade` | local run |
+| 6 | Both solutions pack | `pac solution pack` (pac 2.16.1, Windows, portable copy); also in CI | **Proven in CI:** both solutions pack. The contents of the new zips were not inspected (the older zips were, at `95976b7`). Packing is not proof of import (items 10 and 11) | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 7 | Bicep builds and lints | `bicep build` and `bicep lint` (Bicep 0.49.2, portable copy); also `az bicep build` in CI | **Proven in CI:** `az bicep build`. `bicep lint` passed locally only, with no warnings. This proves syntax and types, not that Azure accepts the deployment | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 8 | Markdown lint and links | markdownlint, lychee in CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 9 | Docs site builds | MkDocs in CI | **Proven in CI**, and the [site](https://shashikantdev3.github.io/copilot-studio-architect-kit/) is live | 2026-12-24 | `0af1ade` | [Docs run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107387) |
 | 10 | FernhollowCore imports | Real import | **Not yet proven** | | | |
 | 11 | FernhollowAgents imports; agent appears in Copilot Studio | Real import | **Not yet proven** | | | |
 | 12 | Agent answers the 3 smoke questions with citations | Test pane, after uploading knowledge | **Not yet proven** | | | |
@@ -37,18 +37,18 @@ This page says what has been **proven**, how, and when. It also lists what still
 | 25 | Module 04: agent flow reads `fhw_ApprovalLimitEur` and responds within 100 seconds | Real run | **Not yet proven** | | | |
 | 26 | Module 04: whether a Copilot Studio trial alone can run a custom connector tool (task 5 label) | Real run on a trial | **Not yet proven** | | | |
 | 27 | Module 04: what the REST API tool (preview) creates in the solution | Real run | **Not yet proven** | | | |
-| 28 | Sample data in `src/data` agrees with the asset API data and the approval rule | `pytest` (`test_sample_data.py`), local and CI | **Proven in CI** | 2026-12-03 | `a656b56` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47154418942) |
+| 28 | Sample data in `src/data` agrees with the asset API data and the approval rule | `pytest` (`test_sample_data.py`), local and CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
 | 29 | Module 05: the CSVs import into the three tables with the table **Import data** command, lookups mapped | Real run | **Not yet proven** | | | |
 | 30 | Module 05: security roles limit an Employee-only user to their own requests | Real run with a second test user | **Not yet proven** | | | |
 | 31 | Module 05: whether Dataverse knowledge answers respect the chatting user's roles (C05.3) | Real run with two test users | **Not yet proven** | | | |
-| 32 | FernhollowCore packs and imports with the third variable `fhw_ProcurementApprovers` | CI pack, then a real import | Pack: passes in CI, contents of the zip not inspected. Import: **not yet proven** | 2026-12-03 | `a656b56` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47154418942) |
+| 32 | FernhollowCore packs and imports with the third variable `fhw_ProcurementApprovers` | CI pack, then a real import | Pack: passes in CI, contents of the zip not inspected. Import: **not yet proven** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
 | 33 | Module 06: approval after "Respond to the agent" updates the row and emails the requester | Real run | **Not yet proven** | | | |
 | 34 | Module 06: Request for information form reaches the requester and the flow resumes | Real run | **Not yet proven** | | | |
 | 35 | Module 06: Dataverse trigger with a Status = New filter starts the triage agent, and the credits charged per run | Real run, then the credit usage report | **Not yet proven** | | | |
 | 36 | Module 06: whether event triggers work on a Copilot Studio trial (task 4 label) | Real run on a trial | **Not yet proven** | | | |
-| 37 | People, approval bands, security roles, prices and evaluation answers agree with the policies | `pytest` (`test_sample_data.py`), local and CI | Passed locally; CI runs with the pull request | 2026-12-24 | | local run |
-| 38 | Solution source is consistent: names, parents and topic links | `scripts/check_repo.py solutions`, local and CI | Passed locally; CI runs with the pull request | 2026-12-24 | | local run |
-| 39 | Asset API loads on Python 3.14 with the locked packages | CI import test | **Not yet proven:** first CI run is with the pull request | | | |
+| 37 | People, approval bands, security roles, prices and evaluation answers agree with the policies | `pytest` (`test_sample_data.py`), local and CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 38 | Solution source is consistent: names, parents and topic links | `scripts/check_repo.py solutions`, local and CI | **Proven in CI** | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
+| 39 | Asset API loads on Python 3.14 with the locked packages | CI import test | **Proven in CI:** the app loads and its routes are found. Running in Azure is item 17 | 2026-12-24 | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351) |
 | 40 | Module 05: the agent flow identity can set the Asset and Vendor lookups, and write but not read the two note columns | Real run | **Not yet proven** | | | |
 | 41 | Module 05: the flow assigns the new row to the requester, who then sees it and cannot change Status | Real run with a second test user | **Not yet proven** | | | |
 | 42 | Module 06: whether Basic User plus Fernhollow Agent Service is enough for the Dataverse trigger (Callback Registration table) | Real run | **Not yet proven** | | | |
@@ -175,6 +175,7 @@ Add newest first. Never delete old entries.
 
 | Date | Step | Result | Commit | Notes and evidence |
 |---|---|---|---|---|
+| 2026-12-24 | C0.1 | Passed again after the data, security, setup and azd changes: all CI jobs green, with the new solutions check and the Python 3.14 import test | `0af1ade` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107351), [Docs run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/51560107387) |
 | 2026-12-03 | C0.1 | Passed: all CI jobs green, items 6 to 9 included | `95976b7` | [CI run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47032848562), [Docs run](https://github.com/shashikantdev3/copilot-studio-architect-kit/actions/runs/47033401159) |
 
 ## E. Known risks for the first import
